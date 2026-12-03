@@ -1,0 +1,352 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>种树的男人 - 让·季奥诺 - 微雪博客</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="南国微雪的博客">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <!-- <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css"> -->
+        <!--  -->
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/customized/style-062644ea.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <!-- Baidu Site Analytics -->
+        <meta name="baidu-site-verification" content="code-he9gAvXT8G" />
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9324YLFBW"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-P9324YLFBW');
+        </script>
+
+        <!-- Doc Search：UI 用 DocSearch 默认外观（按钮 + 弹窗）
+             查询清洗与「优先搜按词属性」都在 theme/customized/search.js 里，走官方
+             transformSearchClient 注入，不碰它的外观 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3.9.0/dist/style.css" />
+        <link rel="preconnect" href="https://GX9RTL51BH-dsn.algolia.net" crossorigin />
+        
+
+        <!-- Provide site root to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-f946e294.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <div id="docsearch" style="align-self: center;"></div>
+                    </div>
+
+                    <h1 class="menu-title">微雪博客</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/TinySnow/TinySnow.github.io" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    // Get viewed page store
+                    var viewed_key = 'mdbook-viewed';
+                    var viewed_map = {};
+                    try {
+                        var viewed_storage = localStorage.getItem(viewed_key);
+                        if (viewed_storage) {
+                            viewed_map = JSON.parse(viewed_storage)
+                        }
+                    } catch (e) { }
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                        
+                        // Apply viewed style
+                        if (viewed_map[link.pathname]) {
+                            link.classList.add('md-viewed')
+                        }
+                    }); 
+                    // Mark viewed after 30s
+                    setTimeout(function() {
+                        viewed_map[location.pathname] = 1;
+                        localStorage.setItem(viewed_key, JSON.stringify(viewed_map));
+                    }, 30000)
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <!-- Page table of contents -->
+                    <div class="sidetoc"><nav class="pagetoc"></nav></div>
+                    <main>
+                        <h1 id="种树的男人"><a class="header" href="#种树的男人">种树的男人</a></h1>
+<p><em>让·季奥诺</em></p>
+<p>　　要想真正了解一个人是不是品行出众，你得花数年的时间，还要有好的运气和机会去观察他的行为。如果他的行为没有私心，动机无比慷慨，心中没有存着求回报的念头，而且他还在大地上留下了明显的印记，那么由此认定他是一个品行出众的人，基本错不了。</p>
+<p>　　1913 年的一天，我长途跋涉，来到了一个不为人知的高原，那是一个位于法国东南部阿尔卑斯山附近被称为普罗旺斯的地方。当我走过这座毫无生机的高原的时候，看见的除了野熏衣草外，就是一片荒山与黄土了。</p>
+<p>　　我当时正要穿越高原最宽广的地带，3 天后，才发现那是一处荒芜的地域。我来到一个破落村庄的废墟附近，搭起帐篷过夜。我的水两天前就用完了，现在得补充一点。想必村落内会有一口水井，或是一道泉水。我真的找到一处泉水的遗迹，不过早已干涸了。</p>
+<p>　　骄阳高照的 6 月，我站在这处没有绿荫的高地上，高空的风猛烈地吹下来，没有人能顶得住。风吹袭着这些破旧的房屋，仿佛狮子吃东西时受到干扰而发出的吼叫，我只好另寻他处。</p>
+<p>　　我走了 5 个小时，还是找不到水源，看来是没有指望了。高地上到处都很干燥，还有很多杂草。我看到远处有一个耸立的黑色影子，像一株孤立的树干。在没有更好选择的情况下，我走向那个黑影子，那是一个站立着的牧羊人。在被太阳烤干的地上，还躺着 30 只绵羊。那个牧羊人递给我一个水壶，我喝了一口。过了一会儿，他领我去山坳中他住的地方，然后从一个天然井中汲出水，水质清澈可口。在这个井口上方，他安装了一个简陋的辘轳。牧羊人话很少，这原是独居人都有的特点，但我感觉他是一个充满自信、意志果断的人。在这荒凉的高地，这还真是一番奇遇。这不是一间简陋的木屋，而是一间完全用石块砌成的房子，到处有他自建的痕迹，有他抵达这高原后修复废墟的血汗。屋顶很牢，而且中规中矩，风吹过屋顶的瓦片，发出仿佛海浪冲击岸边的声音。</p>
+<p>　　屋内的东西摆得很整齐，碗盘洗得干干净净，地板擦得发亮，长枪上过油，火炉上的汤正在滚着。我这个时候才注意到他的胡子刮得干干净净，衣服的扣子很牢固，衣服也被他一针一线仔细缝过，看不出补缝来。他请我喝汤，过了一会儿，我递上烟草袋，他说他不抽烟。他的狗也很安静，友善却不谄媚。</p>
+<p>　　从见面的那一刻起，我就知道，根本不需要跟他说我得在此过夜。</p>
+<p>　　牧羊人拿出一个小袋子，从中倒出一堆橡实，散在桌上。他开始一粒一粒地拣着，心无旁骛地把好果实挑出来。我吸着烟斗，有意帮他挑选，他说这是他的工作。事实上，看他专注地工作，我也无从插手，我们的谈话也到此为止。他挑出一大堆好的橡实后，便十粒十粒地数着，同时更仔细地淘汰小粒的与龟裂的。他一共精挑细选了 100 粒完好无缺的橡实，然后我们各自就寝。</p>
+<p>　　跟这位牧羊人在一起真是平和极了。第二天，我请求在这里再住一夜，他表示同意。我感觉他像是对一切都泰然处之的人。再待一天并非必要，我只是受了好奇心的驱使，想要多了解他一点而已。他打开围栏，放羊吃草，并且把昨夜精挑细选的橡实连同袋子浸到一桶水中，然后才背着桶离开屋子。</p>
+<p>　　我看到他带了一根铁棒，约拇指般粗，1.5 米长。我安步当车地沿着一条与他平行的路径走着。牧羊的草地在一块河谷中，他让牧羊犬看着羊群，自己便朝我伫立的山坡走来。我心中怕他要来告诉我该离开了，以免我不识相地烦着他。事实上却不然，他邀我同行，可能怕我无事可干。我们爬了大约 90 米山路后抵达山脊。</p>
+<p>　　然后，他用铁棒向下扎一个洞，放入一粒橡实，再覆上泥土。就这样，他种下一粒又一粒的橡实。我问他，这是你的地吗？他说不是。那么你知不知道是谁的地呢？他说也不知道。他猜是公有的，或者是被弃置不管的私有地，他也不想知道地主是谁。他小心翼翼地种着那 100 粒橡实。午饭后，他又继续播种。或许由于我不断地询问，他终于说出，他在荒山野地已播种了 3 年，撒下了 10 万粒种子。这 10 万粒橡实中，两万粒发了芽。这两万棵小苗，大概有一半会因为地鼠或普罗旺斯高地变幻难料的自然环境而无法存活，而剩下的一万棵终会在这光秃秃的高原上生长起来。</p>
+<p>　　我这时想知道他的年纪：他看起来有 50 岁以上。他说他 55 岁了，他的名字叫艾尔则阿布非耶。他以前在平原有一个农庄，也是在那里生活过的人；后来独生子及妻子相继过世，他便隐居到这块荒芜的高地，带着他的羊群与牧羊犬，自由自在地过着日子。他认为，这块高原因为缺树而正走向死亡。他又加上一句，因为没有事业的压力，他便可以担起拯救大地的任务。</p>
+<p>　　那个时候的我，年纪虽然不大，却也过着离群索居的生活，多少也懂得如何与一颗孤寂的心亲切地沟通。但因为年轻的缘故，我不得不为自己的前途做些打算，去追寻起码的幸福。我告诉他，30 年后，这一万棵橡树必能成为壮观的森林。他却简短地回答，如果上帝助他一臂之力，30 年后，他种植的树的数量一定十分惊人，而这已植的一万棵树不过是沧海一粟。</p>
+<p>　　除了橡树之外，他还在研究种植山毛榉的方法。在他房子附近的一个苗圃里，他用山毛榉的种子培育着小苗。这些树苗的四周有铁丝围篱保护着，不让羊群靠近，目前长势良好。他还打算在山谷种桦树，山谷地下有水，可以种桦树树苗。</p>
+<p>　　第三天，我们道别。</p>
+<p>　　这样过了一年，第一次世界大战（1914 年）爆发，我也被卷进去 5 年。一个陆军步兵怎么可能再记得种树的事情？说句实话，我早已淡忘了。</p>
+<p>　　大战结束后，我领了一小笔退役金，渴望能过上一段呼吸新鲜空气的日子。1920 年的一天，并没有特定的目的，我再度漫游到那条通往光秃秃的高原的路上。</p>
+<p>　　乡景如昔。但是，在没有人烟的村庄远处，有一片灰蒙蒙的雾气，罩在不太远的山头，仿佛平铺了一层毛毡。在前一天，我记起了那位牧羊种树的男人。“一万棵橡树”，我的反应是：“也确确实实占有一个不小的空间呢！”在过去 5 年的日子里，我眼看许多人在战场上倒下，谁会认为艾尔则阿布非耶还活着？想想看，在 20 岁年轻人的眼中，一个 50 多岁的老人，除了等死外，还能做什么事呢？但是，牧羊人还活着。事实上，他的身体更矫健了。他换了职业，只剩下 4 只羊，却多了 100 个蜂巢。他不再牧羊，只因为怕羊群会啃掉他种的树苗。他告诉我，战争根本没有影响到他，他一直在心无旁骛地种树。</p>
+<p>　　1910 年种的橡树已有 10 岁了，长得比我们都高，看起来非常壮观，我惊讶得实在说不出话来，而他也默然不语，我们两人竟用了一天的时间在他的森林中无言地走着。我们走过的 3 个地带，全长 11 公里，最宽的地方有 3 公里。请别忘记，这些森林是从这个男人的双手及心灵中创造出来的，没有任何技术支持。</p>
+<p>　　他执行了他的计划，那些山毛榉已与我的肩齐高了。我望向双目所及的远处，他执行得真够彻底。他带我去看 4 年前种的桦树丛，那时我正在参加凡尔登战役（1916 年）。他把桦树苗全种在他认为地表湿润的山谷里，结果证实他的猜测是正确的。这些桦树已亭亭玉立，犹如少女，而且蔚然成林。</p>
+<p>　　创造有如一种连锁效应。他心中没有任何负担，他以最单纯的想法，按部就班地执行计划；但是，在我们回头往村庄走的途中，却发现原本干涸的河床，现在居然水流淙淙了。这是连锁效应中令人印象最深刻的一幕。</p>
+<p>　　风也会传播种子。当水重回大地，柳树、灯芯草；草原、菜圃、花园，种种生命的意志，均会一一复现。这些不知不觉的变化，已变成常规的一部分，似乎再自然不过了。人们虽然会看到突然从地上冒出来的矮树丛，却把它们当作是大自然一时兴起之作。这便是没有人打搅布非耶种树的原因了。如果早就有人发现他在高原上，事情或许就不一样了。但是没有人知道他在这里。在城镇或行政单位办公的人，谁能想到会有这么一个不顾自己的利益一心坚持的人？</p>
+<p>　　1933 年，一名森林巡逻员来到他的住所，递上一纸命令，不准他在户外生火，以免殃及这块“自然”的森林。那是他第一次听到这么一句天真的话：“一片森林会自然生成！”那个时候，布非耶正在离家 12 公里的地方种植山毛榉。为了省掉往返的麻烦他已是 75 岁的高龄了便打算在那片土地旁砌一幢石屋。第二年，他完成了。</p>
+<p>　　1935 年，官方派一群人来巡察这片“天然林”，其中包括林务署的高级官员及许多技术员。但是他们废话连篇，讨论的结果是对这块“天然林”做一点必要的处置。幸好除了只做了一件有益的事情之外，他们没有采取任何其他措施，那便是把这片林地列管在省里的保护之下，一概不准有制炭业出现。</p>
+<p>　　这些林业官员中有一位是我的朋友，我跟他谈起这件奇事。一星期后的某天，我们两人一起去探望布非耶他正在距离官员巡察林地的 10 公里之外，努力地种着树。</p>
+<p>　　这位林务官不因是我朋友的缘故才来，他是懂得自然的人，他知道不能张扬。我们三人在野地默默的沉思中共进午餐。</p>
+<p>　　我们走过覆盖着树林的山坡，林木已有七八米高了。我还记得 1913 年这里的景象：弥漫着一片荒凉。这位心平气和、不辞辛劳的长者，住在有益健康的山风中，过着俭朴的生活，再加上与世无争的宁静心灵，老天赐给他令人敬畏的健壮体魄。</p>
+<p>　　临走前，那位朋友留下几条种植的建议，但是也没有过分强调它们的重要性。他在回去的路上告诉我：“布非耶显然比我懂得多。”这样又走了一个小时，他若有所思地补上一句：“他比大家都更懂种树的道理，他已悟出幸福之路。”</p>
+<p>　　唯一曾可能威胁这些树木的事，发生在第二次世界大战期间。那时候，有些车的引擎是靠烧木柴发动的，然而木柴普遍缺货。1940 年开始砍伐橡木林了，然而这个高地远离火车运行路线，木材商评估，在这里伐木不利，最后放弃了。这位牧羊人根本不在乎这件事。他已深入内陆 30 公里，心平气和地继续工作着，他根本不理会 1939 年的世界大战，跟不理会 1914 年的世界大战一样。</p>
+<p>　　我最后一次看到艾尔则阿布非耶是在 1945 年的 6 月，他当时已是 87 岁高龄。我以前要靠步行穿过那片荒凉的高地，如今，尽管战争在乡间留下满目疮痍，但在杜兰斯山谷与高地之间，已有公共汽车来往了。坐着快速的交通工具，我已不太认得昔日长途跋涉时看到的田野。出现在我眼中的，是一片崭新的大地。我只能从村庄的名字上确认这是以前的废墟与荒凉的故地。</p>
+<p>　　整个乡间散发着健康与富腴的光芒。1913 年还是一片废墟的高地，现在却是整齐的农庄、净洁的农舍，人们过着幸福与安适的生活。古老的溪流，被森林中的雨雪浇灌着，又有了流动的活力。溪流的水，用水渠引导着，流向每一个农庄、每一片枫林、每一片绿油油的薄荷田。原住在地价高涨的平原的居民，搬到这高地住下来，带来了朝气、干劲与冒险精神。沿途有友善的男男女女，小男孩与小女孩开心地笑着、闹着，人们终于又找回了野餐的乐趣。细数当年的人口，无法否认现在过着舒服日子的一万多人的幸福是来自艾尔则阿布非耶的赐予。他只靠身体力行与蕴藏的品德，就能够将荒凉的土地变成到处都是奶与蜜的“迦南地”。万物之中，唯有仁爱是值得崇拜的。</p>
+<p>　　1947 年，艾尔则阿布非耶安息于法国巴农的赡养院。</p>
+
+                        <script src="https://giscus.app/client.js"
+                            data-repo="TinySnow/TinySnow.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzNTAxOTA3Mjc="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFN98h84CTDEp"
+                            data-mapping="pathname"
+                            data-strict="0"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="preferred_color_scheme"
+                            data-lang="zh-CN"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../阅读/每日一文/每日一文.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../阅读/每日一文/智慧无关教义-阿兰·德波顿.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../阅读/每日一文/每日一文.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../阅读/每日一文/智慧无关教义-阿兰·德波顿.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-a0b12cfe.js"></script>
+
+
+        <script type="text/javascript" charset="utf-8">
+        var pagePath = "阅读/每日一文/种树的男人-让·季奥诺.md"
+        </script>
+
+
+        <!-- DocSearch：必须在 additional-js（theme/customized/search.js）之前同步加载 -->
+        <script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3.9.0/dist/umd/index.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../assets/custom-d0d8e44b.js"></script>
+        <script src="../../theme/customized/search-5b2be913.js"></script>
+
+
+    </div>
+    </body>
+</html>
