@@ -240,8 +240,82 @@
 <p>NOTICE: This content is presented as <code>git diff</code>.</p>
 </blockquote>
 <!-- LAST_UPDATED_ENTRY_START -->
-<h2 id="更新记录2026-12-24-120201-cmt-utc8--9008924029"><a class="header" href="#更新记录2026-12-24-120201-cmt-utc8--9008924029">更新记录（2026-12-24 12:02:01 CMT (UTC+8) | 9008924029）</a></h2>
+<h2 id="更新记录2026-12-24-192021-cmt-utc8--4a44c26d24"><a class="header" href="#更新记录2026-12-24-192021-cmt-utc8--4a44c26d24">更新记录（2026-12-24 19:20:21 CMT (UTC+8) | 4a44c26d24）</a></h2>
 <h3 id="summary"><a class="header" href="#summary">Summary</a></h3>
+<ul>
+<li>Generated at: <code>2026-12-24 19:20:21 CMT (UTC+8)</code></li>
+<li>Base commit: <code>4a44c26d24</code></li>
+<li>Diff source: <code>9008924029b561cf50310521ee8e7af11e55f95a..4a44c26d240d9dd319d2e5f5f62f4f8db608ed0a</code></li>
+<li>Changed files: <code>1</code></li>
+<li>Total lines: <code>+10 / -2</code></li>
+</ul>
+<h3 id="commit-messages"><a class="header" href="#commit-messages">Commit Messages</a></h3>
+<ul>
+<li><code>4a44c26d</code> 第二十章：触发器补充正文配图</li>
+</ul>
+<h3 id="index"><a class="header" href="#index">Index</a></h3>
+<ol>
+<li><a href="#f-2660990326-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十章-触发器-md-145588725">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十章：触发器.md</a> <code>+10 / -2</code></li>
+</ol>
+<h3 id="diffs"><a class="header" href="#diffs">Diffs</a></h3>
+<p><a id="f-2660990326-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十章-触发器-md-145588725"></a></p>
+<h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十章触发器md"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十章触发器md">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十章：触发器.md</a></h4>
+<details>
+<summary><code>+10 / -2</code> Click to expand diff</summary>
+<pre><code class="language-diff">diff --git "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md" "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
+index c21abf7a7f..9df45813a6 100644
+--- "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
++++ "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
+@@ -32,6 +32,8 @@
+ 
+ 　　问题在于：锁存器是 **电平敏感** 的——它看的是“使能是高还是低”；而我们想要的是 **边沿敏感**：只看“时钟有没有跳变”这一瞬间。电平敏感和边沿敏感，截然不同。单靠一个锁存器，改不出来。
+ 
++![同一组时钟和输入下，D 锁存器在高电平期间持续跟随 D 的波动，而触发器的 Q 只在上升沿更新](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/为什么不能把时钟直接接给D锁存器.png)
++
+ ### 一个锁存器做不到，那就用两个
+ 
+ 　　回头想想：锁存器之所以“透明”，是因为在使能期间，它一直把输入放行到输出。那么换一个思路—— **在它放行的时候，把后面死死挡住；等它挡住的时候，再把后面放开。** 从外面看，是不是就只剩下“交接的那一瞬间”了？
+@@ -48,6 +50,8 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
+ 
+ 　　注意两者的使能正好相反： **一个开门时，另一个必定关门。** 这样串起来的两级，整体上就不再是“电平敏感”的了。
+ 
++![主从两级锁存器的相反相位时钟连接，以及一个周期内 M 与 Q 的四阶段变化](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/主从两级如何把透明压缩成边沿.png)
++
+ ### 跟着时钟走一遍
+ 
+ 　　把时钟从低到高再走一圈，看看 Q 到底在什么时候变：
+@@ -61,10 +65,12 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
+ 
+ 　　看第一行：`CLK = 0` 时，从锁存器关着门，所以 Q 不动；与此同时，主锁存器正偷偷跟着 D。到了 **上升沿**，主锁存器“啪”地一下闭上——它把刚刚（边沿前一刻）D 的值锁住，而从锁存器这时打开，把这个值送到 Q。 **于是 Q 只在上升沿更新，且更新的正是边沿前站稳的那个 D。**
+ 
+-　　这正好应证上一章的结论： **D 必须在边沿前稳定一小段时间（建立时间），再在边沿后稳定一小段时间（保持时间）。** 主锁存器锁住的，就是这个早已站稳的 D；如果 D 恰好在边沿附近跳变，主锁存器锁到的就是“没站稳”的值，结果便不可靠。
++　　这正好印证上一章的结论： **D 必须在边沿前稳定一小段时间（建立时间），再在边沿后稳定一小段时间（保持时间）。** 主锁存器锁住的，就是这个早已站稳的 D；如果 D 恰好在边沿附近跳变，主锁存器锁到的就是“没站稳”的值，结果便不可靠。
+ 
+ 　　**主锁存器负责在边沿“拍照”，从锁存器负责把这张照片一直举在 Q 上。** 两级反相开合，把“开门的时间”从一整段，收窄成了一个点。
+ 
++![时序动图：主级在低电平跟随 D、在上升沿冻结 M，从级把主级冻结的 M 送到 Q](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/主从触发器怎样按边沿采样.gif)
++
+  **思考题 1** 
+ 
+ &gt; 　　主从结构里，两级锁存器为什么要用相反相位的时钟？如果两级用同一个时钟，会怎样？
+@@ -103,7 +109,9 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
+ 
+ 　　**“算”发生在周期里，“交”发生在边沿上。** 时间被整齐地切成一拍一拍，每一步都踩在点子上，这正是时钟想要的效果；把它落到电路上的，就是触发器。
+ 
+- **思考题 2** 
++![三级串联对照：锁存器链在半拍透明窗口内被连穿改写，触发器链每拍只推进一级](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/锁存器链的穿透与触发器的节拍交接.png)
++
++ **思考题 2**
+ 
+ &gt; 　　把时钟直接接到 D 锁存器的使能端，能得到“只在边沿更新”的效果吗？这样的锁存器拿去做多步计算，又会出什么问题？
+ 
+
+</code></pre>
+</details>
+<!-- LAST_UPDATED_ENTRY_END -->
+<!-- LAST_UPDATED_ENTRY_START -->
+<h2 id="更新记录2026-12-24-120201-cmt-utc8--9008924029"><a class="header" href="#更新记录2026-12-24-120201-cmt-utc8--9008924029">更新记录（2026-12-24 12:02:01 CMT (UTC+8) | 9008924029）</a></h2>
+<h3 id="summary-1"><a class="header" href="#summary-1">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-24 12:02:01 CMT (UTC+8)</code></li>
 <li>Base commit: <code>9008924029</code></li>
@@ -249,16 +323,16 @@
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+14 / -0</code></li>
 </ul>
-<h3 id="commit-messages"><a class="header" href="#commit-messages">Commit Messages</a></h3>
+<h3 id="commit-messages-1"><a class="header" href="#commit-messages-1">Commit Messages</a></h3>
 <ul>
 <li><code>90089240</code> 每日一文：我对毕业生的演讲 - 伍迪·艾伦</li>
 </ul>
-<h3 id="index"><a class="header" href="#index">Index</a></h3>
+<h3 id="index-1"><a class="header" href="#index-1">Index</a></h3>
 <ol>
 <li><a href="#f-3118000318-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-3118000318-src-阅读-每日一文-我对毕业生的演讲-伍迪-艾伦-md-1364898906">src/阅读/每日一文/我对毕业生的演讲-伍迪·艾伦.md</a> <code>+13 / -0</code></li>
 </ol>
-<h3 id="diffs"><a class="header" href="#diffs">Diffs</a></h3>
+<h3 id="diffs-1"><a class="header" href="#diffs-1">Diffs</a></h3>
 <p><a id="f-3118000318-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd"><a class="header" href="#srcsummarymd">src/SUMMARY.md</a></h4>
 <details>
@@ -307,7 +381,7 @@ index 0000000000..ce7e823ac4
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-12-060146-cmt-utc8--73f8072845"><a class="header" href="#更新记录2026-12-12-060146-cmt-utc8--73f8072845">更新记录（2026-12-12 06:01:46 CMT (UTC+8) | 73f8072845）</a></h2>
-<h3 id="summary-1"><a class="header" href="#summary-1">Summary</a></h3>
+<h3 id="summary-2"><a class="header" href="#summary-2">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-12 06:01:46 CMT (UTC+8)</code></li>
 <li>Base commit: <code>73f8072845</code></li>
@@ -315,16 +389,16 @@ index 0000000000..ce7e823ac4
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+68 / -0</code></li>
 </ul>
-<h3 id="commit-messages-1"><a class="header" href="#commit-messages-1">Commit Messages</a></h3>
+<h3 id="commit-messages-2"><a class="header" href="#commit-messages-2">Commit Messages</a></h3>
 <ul>
 <li><code>73f80728</code> 每日一文：一位短跑运动员的孤独 - 渡边浩二</li>
 </ul>
-<h3 id="index-1"><a class="header" href="#index-1">Index</a></h3>
+<h3 id="index-2"><a class="header" href="#index-2">Index</a></h3>
 <ol>
 <li><a href="#f-2549193651-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-2549193651-src-阅读-每日一文-一位短跑运动员的孤独-渡边浩二-md-211031192">src/阅读/每日一文/一位短跑运动员的孤独-渡边浩二.md</a> <code>+67 / -0</code></li>
 </ol>
-<h3 id="diffs-1"><a class="header" href="#diffs-1">Diffs</a></h3>
+<h3 id="diffs-2"><a class="header" href="#diffs-2">Diffs</a></h3>
 <p><a id="f-2549193651-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-1"><a class="header" href="#srcsummarymd-1">src/SUMMARY.md</a></h4>
 <details>
@@ -427,7 +501,7 @@ index 0000000000..e672021b4b
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-11-060213-cmt-utc8--f5c2522fa7"><a class="header" href="#更新记录2026-12-11-060213-cmt-utc8--f5c2522fa7">更新记录（2026-12-11 06:02:13 CMT (UTC+8) | f5c2522fa7）</a></h2>
-<h3 id="summary-2"><a class="header" href="#summary-2">Summary</a></h3>
+<h3 id="summary-3"><a class="header" href="#summary-3">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-11 06:02:13 CMT (UTC+8)</code></li>
 <li>Base commit: <code>f5c2522fa7</code></li>
@@ -435,16 +509,16 @@ index 0000000000..e672021b4b
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+40 / -0</code></li>
 </ul>
-<h3 id="commit-messages-2"><a class="header" href="#commit-messages-2">Commit Messages</a></h3>
+<h3 id="commit-messages-3"><a class="header" href="#commit-messages-3">Commit Messages</a></h3>
 <ul>
 <li><code>f5c2522f</code> 每日一文：市长扶贫 - 申平</li>
 </ul>
-<h3 id="index-2"><a class="header" href="#index-2">Index</a></h3>
+<h3 id="index-3"><a class="header" href="#index-3">Index</a></h3>
 <ol>
 <li><a href="#f-3331189280-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-3331189280-src-阅读-每日一文-市长扶贫-申平-md-1170526449">src/阅读/每日一文/市长扶贫-申平.md</a> <code>+39 / -0</code></li>
 </ol>
-<h3 id="diffs-2"><a class="header" href="#diffs-2">Diffs</a></h3>
+<h3 id="diffs-3"><a class="header" href="#diffs-3">Diffs</a></h3>
 <p><a id="f-3331189280-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-2"><a class="header" href="#srcsummarymd-2">src/SUMMARY.md</a></h4>
 <details>
@@ -519,7 +593,7 @@ index 0000000000..7ac83a95b1
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-10-060203-cmt-utc8--425be4a794"><a class="header" href="#更新记录2026-12-10-060203-cmt-utc8--425be4a794">更新记录（2026-12-10 06:02:03 CMT (UTC+8) | 425be4a794）</a></h2>
-<h3 id="summary-3"><a class="header" href="#summary-3">Summary</a></h3>
+<h3 id="summary-4"><a class="header" href="#summary-4">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-10 06:02:03 CMT (UTC+8)</code></li>
 <li>Base commit: <code>425be4a794</code></li>
@@ -527,16 +601,16 @@ index 0000000000..7ac83a95b1
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+122 / -0</code></li>
 </ul>
-<h3 id="commit-messages-3"><a class="header" href="#commit-messages-3">Commit Messages</a></h3>
+<h3 id="commit-messages-4"><a class="header" href="#commit-messages-4">Commit Messages</a></h3>
 <ul>
 <li><code>425be4a7</code> 每日一文：误解 - P.G.伍德豪斯</li>
 </ul>
-<h3 id="index-3"><a class="header" href="#index-3">Index</a></h3>
+<h3 id="index-4"><a class="header" href="#index-4">Index</a></h3>
 <ol>
 <li><a href="#f-719938509-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-719938509-src-阅读-每日一文-误解-p-g-伍德豪斯-md-477051848">src/阅读/每日一文/误解-P.G.伍德豪斯.md</a> <code>+121 / -0</code></li>
 </ol>
-<h3 id="diffs-3"><a class="header" href="#diffs-3">Diffs</a></h3>
+<h3 id="diffs-4"><a class="header" href="#diffs-4">Diffs</a></h3>
 <p><a id="f-719938509-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-3"><a class="header" href="#srcsummarymd-3">src/SUMMARY.md</a></h4>
 <details>
@@ -693,7 +767,7 @@ index 0000000000..ea6d48ccd8
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-09-060211-cmt-utc8--7dc34e5603"><a class="header" href="#更新记录2026-12-09-060211-cmt-utc8--7dc34e5603">更新记录（2026-12-09 06:02:11 CMT (UTC+8) | 7dc34e5603）</a></h2>
-<h3 id="summary-4"><a class="header" href="#summary-4">Summary</a></h3>
+<h3 id="summary-5"><a class="header" href="#summary-5">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-09 06:02:11 CMT (UTC+8)</code></li>
 <li>Base commit: <code>7dc34e5603</code></li>
@@ -701,16 +775,16 @@ index 0000000000..ea6d48ccd8
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+26 / -0</code></li>
 </ul>
-<h3 id="commit-messages-4"><a class="header" href="#commit-messages-4">Commit Messages</a></h3>
+<h3 id="commit-messages-5"><a class="header" href="#commit-messages-5">Commit Messages</a></h3>
 <ul>
 <li><code>7dc34e56</code> 每日一文：海的坟墓 - 赫·布洛魁仁</li>
 </ul>
-<h3 id="index-4"><a class="header" href="#index-4">Index</a></h3>
+<h3 id="index-5"><a class="header" href="#index-5">Index</a></h3>
 <ol>
 <li><a href="#f-3452524815-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-3452524815-src-阅读-每日一文-海的坟墓-赫-布洛魁仁-md-2886932420">src/阅读/每日一文/海的坟墓-赫·布洛魁仁.md</a> <code>+25 / -0</code></li>
 </ol>
-<h3 id="diffs-4"><a class="header" href="#diffs-4">Diffs</a></h3>
+<h3 id="diffs-5"><a class="header" href="#diffs-5">Diffs</a></h3>
 <p><a id="f-3452524815-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-4"><a class="header" href="#srcsummarymd-4">src/SUMMARY.md</a></h4>
 <details>
@@ -771,7 +845,7 @@ index 0000000000..98cea2e8c8
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-08-060145-cmt-utc8--21698ead5a"><a class="header" href="#更新记录2026-12-08-060145-cmt-utc8--21698ead5a">更新记录（2026-12-08 06:01:45 CMT (UTC+8) | 21698ead5a）</a></h2>
-<h3 id="summary-5"><a class="header" href="#summary-5">Summary</a></h3>
+<h3 id="summary-6"><a class="header" href="#summary-6">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-08 06:01:45 CMT (UTC+8)</code></li>
 <li>Base commit: <code>21698ead5a</code></li>
@@ -779,16 +853,16 @@ index 0000000000..98cea2e8c8
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+56 / -0</code></li>
 </ul>
-<h3 id="commit-messages-5"><a class="header" href="#commit-messages-5">Commit Messages</a></h3>
+<h3 id="commit-messages-6"><a class="header" href="#commit-messages-6">Commit Messages</a></h3>
 <ul>
 <li><code>21698ead</code> 每日一文：但是你没有 - 佚名</li>
 </ul>
-<h3 id="index-5"><a class="header" href="#index-5">Index</a></h3>
+<h3 id="index-6"><a class="header" href="#index-6">Index</a></h3>
 <ol>
 <li><a href="#f-3383502681-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-3383502681-src-阅读-每日一文-但是你没有-佚名-md-1451640886">src/阅读/每日一文/但是你没有-佚名.md</a> <code>+55 / -0</code></li>
 </ol>
-<h3 id="diffs-5"><a class="header" href="#diffs-5">Diffs</a></h3>
+<h3 id="diffs-6"><a class="header" href="#diffs-6">Diffs</a></h3>
 <p><a id="f-3383502681-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-5"><a class="header" href="#srcsummarymd-5">src/SUMMARY.md</a></h4>
 <details>
@@ -879,7 +953,7 @@ index 0000000000..478d8745c4
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-08-002438-cmt-utc8--08f81e2afc"><a class="header" href="#更新记录2026-12-08-002438-cmt-utc8--08f81e2afc">更新记录（2026-12-08 00:24:38 CMT (UTC+8) | 08f81e2afc）</a></h2>
-<h3 id="summary-6"><a class="header" href="#summary-6">Summary</a></h3>
+<h3 id="summary-7"><a class="header" href="#summary-7">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-08 00:24:38 CMT (UTC+8)</code></li>
 <li>Base commit: <code>08f81e2afc</code></li>
@@ -887,7 +961,7 @@ index 0000000000..478d8745c4
 <li>Changed files: <code>7</code></li>
 <li>Total lines: <code>+1576 / -2006</code></li>
 </ul>
-<h3 id="commit-messages-6"><a class="header" href="#commit-messages-6">Commit Messages</a></h3>
+<h3 id="commit-messages-7"><a class="header" href="#commit-messages-7">Commit Messages</a></h3>
 <ul>
 <li>
 <p><code>08f81e2a</code> 年度总结：冰泉冷涩弦凝绝 - 2026 年度总结</p>
@@ -938,7 +1012,7 @@ index 0000000000..478d8745c4
 </blockquote>
 </li>
 </ul>
-<h3 id="index-6"><a class="header" href="#index-6">Index</a></h3>
+<h3 id="index-7"><a class="header" href="#index-7">Index</a></h3>
 <ol>
 <li><a href="#f-407273297-assets-wechat-origin-md-2464248456">assets/wechat-origin.md</a> <code>+709 / -31</code></li>
 <li><a href="#f-407273297-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
@@ -948,7 +1022,7 @@ index 0000000000..478d8745c4
 <li><a href="#f-407273297-src-梦想清单-md-3807666982">src/梦想清单.md</a> <code>+1 / -1</code></li>
 <li><a href="#f-407273297-src-生活碎笔-文章与写作-冰泉冷涩弦凝绝-2026年度总结-md-681101689">src/生活碎笔/文章与写作/冰泉冷涩弦凝绝-2026年度总结.md</a> <code>+852 / -0</code></li>
 </ol>
-<h3 id="diffs-6"><a class="header" href="#diffs-6">Diffs</a></h3>
+<h3 id="diffs-7"><a class="header" href="#diffs-7">Diffs</a></h3>
 <p><a id="f-407273297-assets-wechat-origin-md-2464248456"></a></p>
 <h4 id="assetswechat-originmd"><a class="header" href="#assetswechat-originmd">assets/wechat-origin.md</a></h4>
 <details>
@@ -4679,7 +4753,7 @@ index 0000000000..314d4034b1
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-07-060146-cmt-utc8--893166e3ae"><a class="header" href="#更新记录2026-12-07-060146-cmt-utc8--893166e3ae">更新记录（2026-12-07 06:01:46 CMT (UTC+8) | 893166e3ae）</a></h2>
-<h3 id="summary-7"><a class="header" href="#summary-7">Summary</a></h3>
+<h3 id="summary-8"><a class="header" href="#summary-8">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-07 06:01:46 CMT (UTC+8)</code></li>
 <li>Base commit: <code>893166e3ae</code></li>
@@ -4687,16 +4761,16 @@ index 0000000000..314d4034b1
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+80 / -0</code></li>
 </ul>
-<h3 id="commit-messages-7"><a class="header" href="#commit-messages-7">Commit Messages</a></h3>
+<h3 id="commit-messages-8"><a class="header" href="#commit-messages-8">Commit Messages</a></h3>
 <ul>
 <li><code>893166e3</code> 每日一文：地铁里的狗 - 伊丽莎白·罗巴德</li>
 </ul>
-<h3 id="index-7"><a class="header" href="#index-7">Index</a></h3>
+<h3 id="index-8"><a class="header" href="#index-8">Index</a></h3>
 <ol>
 <li><a href="#f-169340591-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-169340591-src-阅读-每日一文-地铁里的狗-伊丽莎白-罗巴德-md-3318313383">src/阅读/每日一文/地铁里的狗-伊丽莎白·罗巴德.md</a> <code>+79 / -0</code></li>
 </ol>
-<h3 id="diffs-7"><a class="header" href="#diffs-7">Diffs</a></h3>
+<h3 id="diffs-8"><a class="header" href="#diffs-8">Diffs</a></h3>
 <p><a id="f-169340591-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-7"><a class="header" href="#srcsummarymd-7">src/SUMMARY.md</a></h4>
 <details>
@@ -4811,7 +4885,7 @@ index 0000000000..227a36419a
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-06-060202-cmt-utc8--e684e6c76d"><a class="header" href="#更新记录2026-12-06-060202-cmt-utc8--e684e6c76d">更新记录（2026-12-06 06:02:02 CMT (UTC+8) | e684e6c76d）</a></h2>
-<h3 id="summary-8"><a class="header" href="#summary-8">Summary</a></h3>
+<h3 id="summary-9"><a class="header" href="#summary-9">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-06 06:02:02 CMT (UTC+8)</code></li>
 <li>Base commit: <code>e684e6c76d</code></li>
@@ -4819,16 +4893,16 @@ index 0000000000..227a36419a
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+20 / -0</code></li>
 </ul>
-<h3 id="commit-messages-8"><a class="header" href="#commit-messages-8">Commit Messages</a></h3>
+<h3 id="commit-messages-9"><a class="header" href="#commit-messages-9">Commit Messages</a></h3>
 <ul>
 <li><code>e684e6c7</code> 每日一文：殉 - 林海音</li>
 </ul>
-<h3 id="index-8"><a class="header" href="#index-8">Index</a></h3>
+<h3 id="index-9"><a class="header" href="#index-9">Index</a></h3>
 <ol>
 <li><a href="#f-906387374-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-906387374-src-阅读-每日一文-殉-林海音-md-2187847838">src/阅读/每日一文/殉-林海音.md</a> <code>+19 / -0</code></li>
 </ol>
-<h3 id="diffs-8"><a class="header" href="#diffs-8">Diffs</a></h3>
+<h3 id="diffs-9"><a class="header" href="#diffs-9">Diffs</a></h3>
 <p><a id="f-906387374-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-8"><a class="header" href="#srcsummarymd-8">src/SUMMARY.md</a></h4>
 <details>
@@ -4877,78 +4951,6 @@ index 0000000000..97113256c5
 +　　新的潮流早已冲到许多古老的家庭里了，像她差不多年纪的女学生，早就听说有反抗家庭婚姻的啦！她也是被赞扬的，贞洁和孝顺。
 +
 +　　家麟一去七年，回来时带回来了二奶奶和孩子，确实也给她带来了一些不安。后来二奶奶过继给她的女儿芸儿，终于给她的生活带来了关键性的安慰，直到女儿准备出嫁，她又有了第二次相同感受的不安。
-
-</code></pre>
-</details>
-<!-- LAST_UPDATED_ENTRY_END -->
-<!-- LAST_UPDATED_ENTRY_START -->
-<h2 id="更新记录2026-12-05-060145-cmt-utc8--f3599d0ef9"><a class="header" href="#更新记录2026-12-05-060145-cmt-utc8--f3599d0ef9">更新记录（2026-12-05 06:01:45 CMT (UTC+8) | f3599d0ef9）</a></h2>
-<h3 id="summary-9"><a class="header" href="#summary-9">Summary</a></h3>
-<ul>
-<li>Generated at: <code>2026-12-05 06:01:45 CMT (UTC+8)</code></li>
-<li>Base commit: <code>f3599d0ef9</code></li>
-<li>Diff source: <code>5c29fd6e6911dc17084dc3cba66b07bfa159014e..f3599d0ef9e2438e2fe36bcb7e1335b3902c5f1d</code></li>
-<li>Changed files: <code>2</code></li>
-<li>Total lines: <code>+20 / -0</code></li>
-</ul>
-<h3 id="commit-messages-9"><a class="header" href="#commit-messages-9">Commit Messages</a></h3>
-<ul>
-<li><code>f3599d0e</code> 每日一文：中国人来访 - 卡夫卡</li>
-</ul>
-<h3 id="index-9"><a class="header" href="#index-9">Index</a></h3>
-<ol>
-<li><a href="#f-2842706757-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
-<li><a href="#f-2842706757-src-阅读-每日一文-中国人来访-卡夫卡-md-308937067">src/阅读/每日一文/中国人来访-卡夫卡.md</a> <code>+19 / -0</code></li>
-</ol>
-<h3 id="diffs-9"><a class="header" href="#diffs-9">Diffs</a></h3>
-<p><a id="f-2842706757-src-summary-md-3501257646"></a></p>
-<h4 id="srcsummarymd-9"><a class="header" href="#srcsummarymd-9">src/SUMMARY.md</a></h4>
-<details>
-<summary><code>+1 / -0</code> Click to expand diff</summary>
-<pre><code class="language-diff">diff --git a/src/SUMMARY.md b/src/SUMMARY.md
-index 3c8333d683..0af4acdda4 100644
---- a/src/SUMMARY.md
-+++ b/src/SUMMARY.md
-@@ -1514,6 +1514,7 @@
-     - [所有女生要知道](阅读/其他/书籍/所有女生要知道.md)
-     - [意象的帝国：诗的写作课](阅读/其他/书籍/意象的帝国：诗的写作课.md)
- - [每日一文 | Daily Article](阅读/每日一文/每日一文.md)
-+  - [中国人来访 - 卡夫卡](阅读/每日一文/中国人来访-卡夫卡.md)
-   - [种树的男人 - 让·季奥诺](阅读/每日一文/种树的男人-让·季奥诺.md)
-   - [智慧无关教义 - 阿兰·德波顿](阅读/每日一文/智慧无关教义-阿兰·德波顿.md)
-   - [不是太早，就是太迟 - 林夕](阅读/每日一文/不是太早，就是太迟-林夕.md)
-
-</code></pre>
-</details>
-<p><a id="f-2842706757-src-阅读-每日一文-中国人来访-卡夫卡-md-308937067"></a></p>
-<h4 id="src阅读每日一文中国人来访-卡夫卡md"><a class="header" href="#src阅读每日一文中国人来访-卡夫卡md">src/阅读/每日一文/中国人来访-卡夫卡.md</a></h4>
-<details>
-<summary><code>+19 / -0</code> Click to expand diff</summary>
-<pre><code class="language-diff">diff --git "a/src/\351\230\205\350\257\273/\346\257\217\346\227\245\344\270\200\346\226\207/\344\270\255\345\233\275\344\272\272\346\235\245\350\256\277-\345\215\241\345\244\253\345\215\241.md" "b/src/\351\230\205\350\257\273/\346\257\217\346\227\245\344\270\200\346\226\207/\344\270\255\345\233\275\344\272\272\346\235\245\350\256\277-\345\215\241\345\244\253\345\215\241.md"
-new file mode 100644
-index 0000000000..1cc5d536f4
---- /dev/null
-+++ "b/src/\351\230\205\350\257\273/\346\257\217\346\227\245\344\270\200\346\226\207/\344\270\255\345\233\275\344\272\272\346\235\245\350\256\277-\345\215\241\345\244\253\345\215\241.md"
-@@ -0,0 +1,19 @@
-+# 中国人来访
-+
-+*卡夫卡*
-+
-+　　午饭后，我苍老地，通体鼓胀，心脏略有些不舒服，躺在床上，一只脚垂在地上，阅读着一本历史读物。姑娘走了进来，两只手指抵在翘起的嘴唇上，通报一位客人的到来。
-+
-+　　“谁啊？”我问道，在我等待下午的咖啡时来客使我感到烦恼。
-+
-+　　“一个中国人。”姑娘说，并且痉挛般地竭力把她的笑声压下去，以免给门外的客人听到。
-+
-+　　“一个中国人？到我这儿来？他是穿着中国服装吗？”
-+
-+　　姑娘点点头，还在强忍着笑。
-+
-+　　“把我的名字告诉他，再问问他，是不是真的找我，在左邻右舍中我都是默默无闻的，更别说在中国了。”
-+
-+　　姑娘悄悄走到我身边，轻声说道：“他只有一张名片，上面写着，他请求准许他进来。他不会说德语，说的是一种听不懂的语言，我不敢从他手里把名片接过来。”
-+
-+　　“让他进来！”我喊道，又陷入了由于心脏的毛病经常发生的激动之中，书掉在了地上，我诅咒着这女佣人办事的不力。我站了起来，从而撑直了巨大的身躯，我这身躯在这低矮的房间里每次都不可避免地把来访者吓得够呛，接着便向门口走去。果然，这个中国人一看见我，就赶紧往外溜。我仅仅追到过道里，就拽住了他，我小心翼翼地拉着他的丝绸腰带，把他拽进我的屋里来。他显然是个学者，又瘦又小，戴着一副角边眼镜，留着稀疏的、黑褐色的、硬邦邦的山羊胡子。这是个和善的小人儿，垂着脑袋，眯缝着眼睛微笑。
 
 </code></pre>
 </details>
