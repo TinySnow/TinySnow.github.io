@@ -277,7 +277,7 @@
 <pre><code class="language-text">A + (B XOR SUB) + SUB
 </code></pre>
 <p>　　代进去看看：<code>SUB = 0</code> 时，它是 <code>A + B</code>；<code>SUB = 1</code> 时，它是 <code>A + NOT B + 1</code>，也就是 <code>A + (-B)</code>，也就是 <code>A - B</code>。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E4%B8%80%E6%A0%B9SUB%E6%8E%A7%E5%88%B6%E7%BA%BF%E7%BB%9F%E4%B8%80%E5%8A%A0%E5%87%8F%E6%B3%95.png" alt="SUB 同时控制四个异或门和最低位 Cin，使一套四位加法器完成加法或减法"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E4%B8%80%E6%A0%B9SUB%E6%8E%A7%E5%88%B6%E7%BA%BF%E7%BB%9F%E4%B8%80%E5%8A%A0%E5%87%8F%E6%B3%95.png" alt="SUB 同时控制四个异或门和最低位 Cin，使一套四位加法器完成加法或减法"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter14/%E4%B8%80%E6%A0%B9SUB%E6%8E%A7%E5%88%B6%E7%BA%BF%E7%BB%9F%E4%B8%80%E5%8A%A0%E5%87%8F%E6%B3%95.png" alt="SUB 同时控制四个异或门和最低位 Cin，使一套四位加法器完成加法或减法"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter14/%E4%B8%80%E6%A0%B9SUB%E6%8E%A7%E5%88%B6%E7%BA%BF%E7%BB%9F%E4%B8%80%E5%8A%A0%E5%87%8F%E6%B3%95.png" alt="SUB 同时控制四个异或门和最低位 Cin，使一套四位加法器完成加法或减法"></span></label></p>
 <p>　　一根控制线，就让同一台机器学会了两种运算。比起另造一整套减法电路，这省事得多。</p>
 <h3 id="举个例子"><a class="header" href="#举个例子">举个例子</a></h3>
 <p>　　令 <code>A = 0110</code>（6），<code>B = 0011</code>（3），来算一次减法：</p>
@@ -286,7 +286,7 @@
 <li>最低位进位也设为 1</li>
 <li>加法器计算 <code>0110 + 1100 + 1 = 1 0011</code></li>
 </ul>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/4%E4%BD%8D%E5%8A%A0%E5%87%8F%E6%B3%95%E5%99%A8%E8%AE%A1%E7%AE%976%E5%87%8F3.png" alt="四位加减法器计算 6 减 3：减数取反、Cin 加一，再保留低四位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/4%E4%BD%8D%E5%8A%A0%E5%87%8F%E6%B3%95%E5%99%A8%E8%AE%A1%E7%AE%976%E5%87%8F3.png" alt="四位加减法器计算 6 减 3：减数取反、Cin 加一，再保留低四位"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter14/4%E4%BD%8D%E5%8A%A0%E5%87%8F%E6%B3%95%E5%99%A8%E8%AE%A1%E7%AE%976%E5%87%8F3.png" alt="四位加减法器计算 6 减 3：减数取反、Cin 加一，再保留低四位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter14/4%E4%BD%8D%E5%8A%A0%E5%87%8F%E6%B3%95%E5%99%A8%E8%AE%A1%E7%AE%976%E5%87%8F3.png" alt="四位加减法器计算 6 减 3：减数取反、Cin 加一，再保留低四位"></span></label></p>
 <p>　　丢掉最高位，得到 <code>0011</code>，也就是 3。6 - 3 = 3，正确。要是把 <code>SUB</code> 拨回 0，同一套电路立刻又变回加法器。</p>
 <p><strong>思考题 1</strong></p>
 <blockquote>

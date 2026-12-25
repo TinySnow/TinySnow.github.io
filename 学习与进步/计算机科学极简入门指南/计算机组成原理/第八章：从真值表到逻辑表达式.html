@@ -253,7 +253,7 @@
 <p>　　比如“设计一个电路，两个输入不同时输出 1，相同时输出 0”。光靠直觉硬试，越试越乱。</p>
 <p>　　好在，计算机科学家想出了一套通用的笨办法：先把需求列成真值表，再从真值表写出表达式，最后按表达式拼接逻辑门。</p>
 <p>　　先不管聪不聪明，笨不笨的，总得先设计出来能用才有资格说这些。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从需求到异或电路的设计流程.png" alt="从功能需求、真值表和布尔表达式到异或逻辑电路的完整设计流程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从需求到异或电路的设计流程.png" alt="从功能需求、真值表和布尔表达式到异或逻辑电路的完整设计流程"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/从需求到异或电路的设计流程.png" alt="从功能需求、真值表和布尔表达式到异或逻辑电路的完整设计流程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/从需求到异或电路的设计流程.png" alt="从功能需求、真值表和布尔表达式到异或逻辑电路的完整设计流程"></span></label></p>
 <h3 id="布尔表达式的记法"><a class="header" href="#布尔表达式的记法">布尔表达式的记法</a></h3>
 <p>　　这套方法用到的表达式，和初高中多项式长得很像，只是换了一套符号：</p>
 <ul>
@@ -261,7 +261,7 @@
 <li><strong>或</strong> 写成加法：<code>A + B</code> 表示“ A 或 B ”</li>
 <li><strong>非</strong> 在字母上加一横（本文用 <code>A̅</code> 表示 A 取反，也可以写成 <code>~A</code>）</li>
 </ul>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/布尔表达式三种记法.png" alt="与、或、非三种布尔表达式记法及组合示例"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/布尔表达式三种记法.png" alt="与、或、非三种布尔表达式记法及组合示例"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/布尔表达式三种记法.png" alt="与、或、非三种布尔表达式记法及组合示例"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/布尔表达式三种记法.png" alt="与、或、非三种布尔表达式记法及组合示例"></span></label></p>
 <p>　　例如 <code>Y = AB + CD</code>（Y 是输出，A、B、C、D 是输入）读作：</p>
 <ul>
 <li>只要 <code>AB</code> 为 1，<strong>或者</strong> <code>CD</code> 为 1，Y 就为 1</li>
@@ -299,7 +299,7 @@
 <li>写成与项再或起来：<code>Y = AB + AB</code></li>
 <li>有输入为 0 的就加非号：<code>Y = A̅B + AB̅</code>（第一项 B=1、A=0 → <code>A</code> 取反；第二项 A=1、B=0 → <code>B</code> 取反）</li>
 </ol>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/真值表到逻辑表达式四步法.png" alt="从真值表中找出输出为一的行并写成布尔表达式的四步法"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/真值表到逻辑表达式四步法.png" alt="从真值表中找出输出为一的行并写成布尔表达式的四步法"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/真值表到逻辑表达式四步法.png" alt="从真值表中找出输出为一的行并写成布尔表达式的四步法"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/真值表到逻辑表达式四步法.png" alt="从真值表中找出输出为一的行并写成布尔表达式的四步法"></span></label></p>
 <p>　　注意，图跟文本两种描述，在加非号时，顺序不太一样，这个不关键，可以先写出与项，再加非号或起来，也可以先写出与项再或起来之后加非号，性质一样。只要别忘了加非号就行。</p>
 <p>　　看不懂 <code>Y = A̅B + AB̅</code> 这种式子也没关系，它只是一种简单的符号描述，跟真值表等效。有了表达式，接电路就是下一步的事了。</p>
 <h3 id="从表达式拼接逻辑门"><a class="header" href="#从表达式拼接逻辑门">从表达式拼接逻辑门</a></h3>
@@ -310,7 +310,7 @@
 <li>把所有与门的输出，接进一个 <strong>或门</strong></li>
 </ol>
 <p>　　以上面的 <code>Y = A̅B + AB̅</code> 为例：两个与门分别算 <code>A̅B</code> 和 <code>AB̅</code>，它们的输出再进一个或门，Y 就出来了。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从逻辑表达式到逻辑门电路.png" alt="将两个与项分别实现后再通过或门组合为逻辑电路的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从逻辑表达式到逻辑门电路.png" alt="将两个与项分别实现后再通过或门组合为逻辑电路的过程"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/从逻辑表达式到逻辑门电路.png" alt="将两个与项分别实现后再通过或门组合为逻辑电路的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/从逻辑表达式到逻辑门电路.png" alt="将两个与项分别实现后再通过或门组合为逻辑电路的过程"></span></label></p>
 <h3 id="表达式化简"><a class="header" href="#表达式化简">表达式化简</a></h3>
 <p>　　上面写出的表达式叫“与或式”，它一定能用，但往往不是最简的。<strong>表达式能化简，就能少用门，电路也就更快、更省、更可靠。</strong></p>
 <p>　　化简靠的是一条朴素的规律：<strong>一个信号和它的反相“或”起来，永远是 1。也即 <code>B + B̅</code> 恒为 <code>1</code>（<code>B + B̅ = 1</code>）。</strong></p>
@@ -338,7 +338,7 @@ ABC̅ + ABC = AB
 = AB + AC + BC
 </code></pre>
 <p>　　只需 3 个与门、1 个或门，输入也少了很多。<strong>这就是化简的价值。</strong>（更系统的化简方法属于数字电路、离散数学和布尔代数，本指南不深入。）</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/多数表决器化简前后对比.png" alt="多数表决器化简前后的表达式、逻辑门数量与电路结构对比"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/多数表决器化简前后对比.png" alt="多数表决器化简前后的表达式、逻辑门数量与电路结构对比"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/多数表决器化简前后对比.png" alt="多数表决器化简前后的表达式、逻辑门数量与电路结构对比"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter08/多数表决器化简前后对比.png" alt="多数表决器化简前后的表达式、逻辑门数量与电路结构对比"></span></label></p>
 <p><strong>思考题</strong></p>
 <blockquote>
 <p>　　试着为“三个输入全为 1 时才输出 1”写表达式。然后想一想：它还能再化简吗？</p>

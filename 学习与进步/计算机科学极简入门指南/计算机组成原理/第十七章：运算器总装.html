@@ -258,7 +258,7 @@
            控制码
 </code></pre>
 <p>　　把 A、B 送进去，再给一组控制码，ALU 就给出结果和几盏标志灯。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E8%BF%90%E7%AE%97%E5%99%A8%E7%9A%84%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF%E4%B8%8E%E6%8E%A7%E5%88%B6%E9%80%9A%E8%B7%AF.png" alt="运算器中蓝色数据通路承载 A、B 和结果，橙色控制通路传递控制码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E8%BF%90%E7%AE%97%E5%99%A8%E7%9A%84%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF%E4%B8%8E%E6%8E%A7%E5%88%B6%E9%80%9A%E8%B7%AF.png" alt="运算器中蓝色数据通路承载 A、B 和结果，橙色控制通路传递控制码"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter17/%E8%BF%90%E7%AE%97%E5%99%A8%E7%9A%84%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF%E4%B8%8E%E6%8E%A7%E5%88%B6%E9%80%9A%E8%B7%AF.png" alt="运算器中蓝色数据通路承载 A、B 和结果，橙色控制通路传递控制码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter17/%E8%BF%90%E7%AE%97%E5%99%A8%E7%9A%84%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF%E4%B8%8E%E6%8E%A7%E5%88%B6%E9%80%9A%E8%B7%AF.png" alt="运算器中蓝色数据通路承载 A、B 和结果，橙色控制通路传递控制码"></span></label></p>
 <ul>
 <li>比如控制码设成加法，输入 <code>0000 0101</code>（5）与 <code>0000 0011</code>（3），出口得到 <code>0000 1000</code>（8）；</li>
 <li>把控制码改成按位与，同样的输入，出口就变成 <code>0000 0001</code>(1)。</li>
@@ -278,7 +278,7 @@ ALU
   ↓
 运算器
 </code></pre>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E4%BB%8E%E9%80%BB%E8%BE%91%E9%97%A8%E5%88%B0%E8%BF%90%E7%AE%97%E5%99%A8.png" alt="从逻辑门、加法器到 ALU，再到完整运算器的装配路径"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/%E4%BB%8E%E9%80%BB%E8%BE%91%E9%97%A8%E5%88%B0%E8%BF%90%E7%AE%97%E5%99%A8.png" alt="从逻辑门、加法器到 ALU，再到完整运算器的装配路径"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter17/%E4%BB%8E%E9%80%BB%E8%BE%91%E9%97%A8%E5%88%B0%E8%BF%90%E7%AE%97%E5%99%A8.png" alt="从逻辑门、加法器到 ALU，再到完整运算器的装配路径"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter17/%E4%BB%8E%E9%80%BB%E8%BE%91%E9%97%A8%E5%88%B0%E8%BF%90%E7%AE%97%E5%99%A8.png" alt="从逻辑门、加法器到 ALU，再到完整运算器的装配路径"></span></label></p>
 <p>　　还记得前面那张计算机的草图吗？它由运算器、存储器、控制器、输入和输出组成。现在，第一大块“运算器”终于完成了。拼图完成了最中心的一片。</p>
 <h3 id="但它仍然只有一瞬间"><a class="header" href="#但它仍然只有一瞬间">但它仍然只有一瞬间</a></h3>
 <p>　　别高兴太早。这台运算器有一个致命短板：它记不住任何东西。</p>

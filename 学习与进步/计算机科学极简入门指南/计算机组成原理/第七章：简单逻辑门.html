@@ -253,10 +253,10 @@
 <p>　　而处理的最基础单位，就是今天所要学习的逻辑门。</p>
 <p>　　逻辑门就像是电路中的“决策者”，它们根据输入的 0 和 1，按照特定的规则输出 0 或 1。看起来很抽象，觉得这没什么用，但我们将在后面看到，逻辑门怎样通过特定的连接方式，一步步变成半加器、全加器、算术逻辑单元 ALU 直至中央处理器 CPU。</p>
 <p>　　最基本的三个逻辑门是：与门（and）、或门（or）和非门（not）。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/逻辑门：构建计算机的二进制决策者.png" alt="逻辑门接收二进制输入并按规则输出结果，以及由逻辑门组合成计算机的层级"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/逻辑门：构建计算机的二进制决策者.png" alt="逻辑门接收二进制输入并按规则输出结果，以及由逻辑门组合成计算机的层级"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/逻辑门：构建计算机的二进制决策者.png" alt="逻辑门接收二进制输入并按规则输出结果，以及由逻辑门组合成计算机的层级"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/逻辑门：构建计算机的二进制决策者.png" alt="逻辑门接收二进制输入并按规则输出结果，以及由逻辑门组合成计算机的层级"></span></label></p>
 <p>　　注意， <strong>与或非三种门，其实并不能直接获得</strong> ，需要用晶体管搭建。但由于晶体管电路太过复杂，超出了本指南范围，为简化说明，本指南 <strong>认为与或非三门可以直接获得</strong> 。读者若有兴趣可以查看本章最后的补充模块，晶体管属于集成电路内容，如无兴趣略过即可，不影响后续学习。</p>
 <h3 id="基本逻辑门"><a class="header" href="#基本逻辑门">基本逻辑门</a></h3>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/三种基本逻辑门信息图.png" alt="与门、或门和非门的逻辑符号、真值表与生活中的例子"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/三种基本逻辑门信息图.png" alt="与门、或门和非门的逻辑符号、真值表与生活中的例子"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/三种基本逻辑门信息图.png" alt="与门、或门和非门的逻辑符号、真值表与生活中的例子"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/三种基本逻辑门信息图.png" alt="与门、或门和非门的逻辑符号、真值表与生活中的例子"></span></label></p>
 <h4 id="与门and"><a class="header" href="#与门and">与门（AND）</a></h4>
 <p>　　与门的特点是：只有当所有输入都为 1 时，输出才为 1。“全票才通过”。</p>
 <ul>
@@ -330,7 +330,7 @@
 </tbody>
 </table>
 </div>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/与非门和或非门逻辑图解.png" alt="与非门和或非门如何在与门、或门输出端取反，以及对应的真值表"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/与非门和或非门逻辑图解.png" alt="与非门和或非门如何在与门、或门输出端取反，以及对应的真值表"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/与非门和或非门逻辑图解.png" alt="与非门和或非门如何在与门、或门输出端取反，以及对应的真值表"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/与非门和或非门逻辑图解.png" alt="与非门和或非门如何在与门、或门输出端取反，以及对应的真值表"></span></label></p>
 <h3 id="逻辑门的应用"><a class="header" href="#逻辑门的应用">逻辑门的应用</a></h3>
 <p>　　这些基本逻辑门可以组合起来完成更复杂的功能，在后面我们将会看到：</p>
 <ol>
@@ -338,7 +338,7 @@
 <li>数据比较：使用多个逻辑门可以比较两个数的大小</li>
 <li>数据运算：使用逻辑门的组合可以实现加法器</li>
 </ol>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从逻辑门到计算机.png" alt="从基础逻辑门、组合模块和加法器逐层构成 ALU 与 CPU 的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从逻辑门到计算机.png" alt="从基础逻辑门、组合模块和加法器逐层构成 ALU 与 CPU 的过程"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/从逻辑门到计算机.png" alt="从基础逻辑门、组合模块和加法器逐层构成 ALU 与 CPU 的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/从逻辑门到计算机.png" alt="从基础逻辑门、组合模块和加法器逐层构成 ALU 与 CPU 的过程"></span></label></p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
@@ -367,7 +367,7 @@
 <p>以下内容涉及晶体管，属于集成电路范畴。零基础读者可以完全跳过，不影响后续学习。</p>
 </blockquote>
 <p>　　CMOS（互补式金属氧化物半导体）晶体管搭建基础逻辑门的电路图如下。图中也展示了与门由 NAND 加 NOT、或门由 NOR 加 NOT 构成的关系：</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/CMOS逻辑门示意图%20التعليمية.png" alt="PMOS 和 NMOS 如何构成非门、与非门，以及由它们组合得到与门和或门"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/CMOS逻辑门示意图%20التعليمية.png" alt="PMOS 和 NMOS 如何构成非门、与非门，以及由它们组合得到与门和或门"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/CMOS逻辑门示意图%20التعليمية.png" alt="PMOS 和 NMOS 如何构成非门、与非门，以及由它们组合得到与门和或门"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter07/CMOS逻辑门示意图%20التعليمية.png" alt="PMOS 和 NMOS 如何构成非门、与非门，以及由它们组合得到与门和或门"></span></label></p>
 <p>　　在晶体管的层面，最基础的逻辑门其实是 nand 或者 nor，并非 and、or、not 三门。</p>
 <p>　　and 在晶体管层面上其实是 nand + not。or 同理（nor + not），不过也可以用 nand 搭建。</p>
 <p>　　not 最简单，和 nand/nor 一样可以直接用晶体管搭出来。not 使用 2 个晶体管，而 nand/nor 使用 4 个。</p>

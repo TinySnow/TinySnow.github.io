@@ -261,7 +261,7 @@
 <li>常见的标点、空格、换行，也都各占一个号</li>
 </ul>
 <p>　　所以，<code>65</code> 这个数字，到底是“数值 65”还是“字母 A”，取决于你怎么解读——后面讲有符号数时“同一串二进制既可能是正数也可能是负数”也是一样：<strong>编码只是一层人为约定。</strong></p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从字符到二进制的存储之旅.png" alt="字符经过 ASCII 编号和二进制表示后存入计算机的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从字符到二进制的存储之旅.png" alt="字符经过 ASCII 编号和二进制表示后存入计算机的过程"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter05/从字符到二进制的存储之旅.png" alt="字符经过 ASCII 编号和二进制表示后存入计算机的过程"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter05/从字符到二进制的存储之旅.png" alt="字符经过 ASCII 编号和二进制表示后存入计算机的过程"></span></label></p>
 <h3 id="英文不够用怎么办"><a class="header" href="#英文不够用怎么办">英文不够用怎么办</a></h3>
 <p>　　ASCII 只有 128 个位置，英文够用，可中文有成千上万个汉字，日语、韩语、阿拉伯语也各有各的字符。128 个编号显然不够。</p>
 <p>　　于是出现了更大的字符集 <strong>Unicode</strong>。它给全世界已知的文字都编了号，容量大到几十万，每个字符对应一个唯一编号（叫“码点”，例如汉字“中”的码点是 <code>U+4E2D</code>）。</p>
@@ -275,7 +275,7 @@
 </ul>
 <p>　　英文文本不浪费，中文也能存下。“一个汉字占 3 个字节”，说的就是 UTF-8。同一段文字，用不同编码保存，文件大小会不一样。一段纯英文文本，用 ASCII 编码，可能就比 UTF-8 小得多。</p>
 <p>　　而这个时候，互联网上常见的“乱码”，也就能说的通了。比如经典的“烫烫烫”，“锟斤拷”之类。这是读的一方用错了约定。网上还有人专门总结了用 A 编码打开 B 编码的文件会出现什么样的乱码，可以搜一下，很有意思。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从%20ASCII%20到%20Unicode%20与%20UTF-8.png" alt="ASCII、Unicode 与 UTF-8 分别解决字符编号和存储的问题"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从%20ASCII%20到%20Unicode%20与%20UTF-8.png" alt="ASCII、Unicode 与 UTF-8 分别解决字符编号和存储的问题"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter05/从%20ASCII%20到%20Unicode%20与%20UTF-8.png" alt="ASCII、Unicode 与 UTF-8 分别解决字符编号和存储的问题"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter05/从%20ASCII%20到%20Unicode%20与%20UTF-8.png" alt="ASCII、Unicode 与 UTF-8 分别解决字符编号和存储的问题"></span></label></p>
 <p><strong>思考题</strong></p>
 <blockquote>
 <p>　　数字 <code>65</code> 在内存里就是二进制 <code>0100 0001</code>。如果一段数据里出现了 <code>0100 0001</code>，你怎么知道它表示的是“数值 65”还是“字符 A”？</p>

@@ -262,7 +262,7 @@
 </ul>
 <p>　　需要说明的是，这里不一定需要抽出最高位，抽哪一位都可以，抽出最高位只是一种约定俗成的惯例，而且在后续的电路设计中方便一点。不然想想，抽出左起第二位，到时候 <code>0000</code> 表示 <code>+0</code>，<code>0100</code> 表示 <code>-0</code>，<code>0</code> 看起来都这么麻烦，别说其他数字表示出来该有多么反人类了。</p>
 <p>　　这种“符号位 + 数值绝对值”的二进制码，叫 <strong>原码</strong> 。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/原码的结构与两个零.png" alt="四位原码由符号位和数值位组成，并存在正零与负零两种编码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/原码的结构与两个零.png" alt="四位原码由符号位和数值位组成，并存在正零与负零两种编码"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/原码的结构与两个零.png" alt="四位原码由符号位和数值位组成，并存在正零与负零两种编码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/原码的结构与两个零.png" alt="四位原码由符号位和数值位组成，并存在正零与负零两种编码"></span></label></p>
 <h3 id="原码的问题"><a class="header" href="#原码的问题">原码的问题</a></h3>
 <p>　　原码直观，但问题很大：</p>
 <p><strong>问题一：零有两个编码。</strong></p>
@@ -277,7 +277,7 @@
 </ul>
 <p>　　为什么？因为加法器把最高位当成了普通的数值位去进位，可它偏偏是符号位，一进位符号就乱了。</p>
 <p>　　不能直接算，计算机就没法正常工作，更别提帮助我们解决庞大而重复的工作了。我们需要一种 <strong>能直接参与计算的有符号数编码</strong> 。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/原码为什么不能直接相加.png" alt="普通加法器将原码按无符号数相加，导致结果被错误解读"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/原码为什么不能直接相加.png" alt="普通加法器将原码按无符号数相加，导致结果被错误解读"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/原码为什么不能直接相加.png" alt="普通加法器将原码按无符号数相加，导致结果被错误解读"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/原码为什么不能直接相加.png" alt="普通加法器将原码按无符号数相加，导致结果被错误解读"></span></label></p>
 <h3 id="第一次尝试反码"><a class="header" href="#第一次尝试反码">第一次尝试：反码</a></h3>
 <p>　　要复用现有的加法器，负数的编码最好有一个性质：把一个正数和它的负数按普通二进制相加时，二进制应当尽量彼此抵消，回归 <code>0000</code>。原码做不到这一点，因为它只是把符号位改成 1，数值位仍保留原样。</p>
 <p>　　于是可以换一个思路：负数仍用符号位 1，但把数值位逐位取反。以 <code>+2</code> 和 <code>-2</code> 为例：</p>
@@ -311,7 +311,7 @@
   0011  = 3
 </code></pre>
 <p>　　这种把溢出进位绕回低位的做法叫 <strong>回卷进位</strong>。现在看来，反码的问题是最高位产生进位时，需要额外处理，而且仍然有 <code>+0</code> 和 <code>-0</code> 两种编码。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/反码的回卷进位.png" alt="反码加法需要将最高位溢出的进位回卷到最低位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/反码的回卷进位.png" alt="反码加法需要将最高位溢出的进位回卷到最低位"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/反码的回卷进位.png" alt="反码加法需要将最高位溢出的进位回卷到最低位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter12/反码的回卷进位.png" alt="反码加法需要将最高位溢出的进位回卷到最低位"></span></label></p>
 <p><strong>思考题</strong></p>
 <blockquote>
 <p>　　原码的“符号位”其实也是普通二进制位。加法器在算 <code>0010 + 1001</code> 时，它“以为”自己在算什么？为什么会得出 <code>1011</code>？</p>

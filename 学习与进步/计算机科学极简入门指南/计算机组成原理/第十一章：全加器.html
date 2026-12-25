@@ -261,7 +261,7 @@
 <li>次低位：1 + 0 + 1（来自低位的进位）= 10₂</li>
 </ol>
 <p>　　我们需要一个能处理三个输入的全加器。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/全加器比半加器多了什么.png" alt="全加器比半加器多了来自低位的进位输入 Cin"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/全加器比半加器多了什么.png" alt="全加器比半加器多了来自低位的进位输入 Cin"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/全加器比半加器多了什么.png" alt="全加器比半加器多了来自低位的进位输入 Cin"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/全加器比半加器多了什么.png" alt="全加器比半加器多了来自低位的进位输入 Cin"></span></label></p>
 <h3 id="加法器的真值表"><a class="header" href="#加法器的真值表">加法器的真值表</a></h3>
 <p>　　全加器有三个输入：两个加数（A 和 B）和一个进位输入（Cin，Carry in），两个输出：和（Sum）和进位输出（Cout，Carry out）。为了方便观察，将几个中间值也纳入真值表里：</p>
 <ul>
@@ -331,7 +331,7 @@
 </ul>
 </li>
 </ol>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/全加器由两个半加器与或门组成.png" alt="全加器由两个半加器与一个或门构成"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/全加器由两个半加器与或门组成.png" alt="全加器由两个半加器与一个或门构成"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/全加器由两个半加器与或门组成.png" alt="全加器由两个半加器与一个或门构成"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/全加器由两个半加器与或门组成.png" alt="全加器由两个半加器与一个或门构成"></span></label></p>
 <p>　　或者我们也可以直接用前面讲过的“从真值表写表达式”的方法，根据真值表书写表达式，再化简，再拼接基础逻辑门，效果等同。为方便书写，下面用 C 表示 Cin。</p>
 <ol>
 <li>找出所有输出为真（即输出为 1）的输入组合</li>
@@ -382,7 +382,7 @@ Cout = AB + AC + BC
 <p>　　有了全加器，我们就可以构建多位加法器了。</p>
 <p>　　将多位加法问题泛化：计算 A₃A₂A₁A₀ + B₃B₂B₁B₀（一个字母代表一个比特位）。产生 4 个子问题：A₃ + B₃，A₂ + B₂，A₁ + B₁，A₀ + B₀。因为不知道哪个问题会产生进位，所以均需要加上进位构成全加器。</p>
 <p>　　比如 4 位加法器。从上往下，每一位都用一个全加器，前一个全加器的进位输出连接到下一个全加器的进位输入。注意，图中的低位在左边，高位在右边。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/四位行波进位加法器.png" alt="四位行波进位加法器中进位由低位逐级传向高位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/四位行波进位加法器.png" alt="四位行波进位加法器中进位由低位逐级传向高位"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/四位行波进位加法器.png" alt="四位行波进位加法器中进位由低位逐级传向高位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter11/四位行波进位加法器.png" alt="四位行波进位加法器中进位由低位逐级传向高位"></span></label></p>
 <p>　　这种加法器叫做串行进位加法器（Ripple Carry Adder，简称 RCA，也称行波进位加法器）。</p>
 <p>　　如果需要计算 8 位，将加法器扩展成 8 位的样子即可，16、32、64 位同理。如果最高位（即二进制最左边的那一位）产生进位，代表超出了此计算机的数据范围。这里简单丢弃，后续再处理。</p>
 <p><strong>思考题 1</strong></p>

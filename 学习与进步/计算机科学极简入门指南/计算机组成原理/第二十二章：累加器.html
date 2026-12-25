@@ -251,7 +251,7 @@
 <p>　　两次。先算 <code>2 + 3</code>，再算 <code>5 + 4</code>。可照着上一章那张图接好线，我们打算算三次。多出来的一次加法用在哪儿？</p>
 <h3 id="第一个数从哪里进来"><a class="header" href="#第一个数从哪里进来">第一个数从哪里进来</a></h3>
 <p>　　仔细看，运算器的 <code>A</code> 端已经接给寄存器了。我们手里只剩一个 <code>B</code> 端，没法同时把 <code>2</code> 和 <code>3</code> 塞进去。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"></span></label></p>
 <p>　　好在任何数加上 0 都等于它自己。先把寄存器清零，让 <code>B</code> 端送进 <code>2</code>，算一次 <code>0 + 2</code>，就把第一个数装进去了。</p>
 <p>　　这个专门存放历次累加结果的寄存器，叫作 <strong>累加器</strong>（accumulator）。</p>
 <h3 id="盯住第二拍"><a class="header" href="#盯住第二拍">盯住第二拍</a></h3>
@@ -268,7 +268,7 @@
 </tbody>
 </table>
 </div>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"></span></label></p>
 <p>　　第二拍结束，<code>5</code> 刚刚回到 <code>A</code> 端。假如我换数的手慢了点，<code>B</code> 端还放着 <code>3</code>，那 ALU 岂不又算了一次 <code>5 + 3</code>？</p>
 <p>　　没错。手再慢一点，你甚至能在 ALU 的出口看见 <code>8</code>。可你去看累加器，里面仍然是 <code>5</code>。</p>
 <p>　　只要赶在下一个上升沿之前留足时间，把 <code>3</code> 换成 <code>4</code>，让新的和稳定下来，累加器收下的就是 <code>9</code>。</p>
@@ -279,7 +279,7 @@
 <h3 id="同样送进一个-3"><a class="header" href="#同样送进一个-3">同样送进一个 3</a></h3>
 <p>　　单看加法器，两个输入给定，和也就定了。这样的电路叫 <strong>组合逻辑电路</strong>。</p>
 <p>　　现在把寄存器和加法器圈在一起，从外面看，只留一个加数入口。往里送 <code>3</code>，你能说出下一拍会存下几吗？</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter22/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"></span></label></p>
 <p>　　还得先问一句，里面原来有几？原来有 <code>2</code> 就得到 <code>5</code>，有 <code>7</code> 就得到 <code>10</code>。电路把过去的运算结果留了下来，影响下一次运算。这样的电路叫 <strong>时序逻辑电路</strong>（sequential logic circuit）。</p>
 <p><strong>思考题 2</strong></p>
 <blockquote>

@@ -253,7 +253,7 @@
 <p>　　电路也一样。运算需要传播时间，存储需要明确的写入时刻。要是“什么时候算”“什么时候存”都自己决定，也不和别人协商，数据就会完全乱套（毕竟如果我还没算完就拿走了，结果不对也不能怪我）。</p>
 <p>　　所以，我们打算给整台机器约定一个共同的节奏，就像军训时候的口令那样：滴答，准备；滴答，交接。</p>
 <p>　　这个节奏就是 <strong>时钟</strong>（clock）。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/共同节拍下的数据交接.png" alt="同一根时钟线连接前后两个存储部件，让数据在周期内经过组合逻辑计算，并在下一次上升沿统一交接"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/共同节拍下的数据交接.png" alt="同一根时钟线连接前后两个存储部件，让数据在周期内经过组合逻辑计算，并在下一次上升沿统一交接"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/共同节拍下的数据交接.png" alt="同一根时钟线连接前后两个存储部件，让数据在周期内经过组合逻辑计算，并在下一次上升沿统一交接"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/共同节拍下的数据交接.png" alt="同一根时钟线连接前后两个存储部件，让数据在周期内经过组合逻辑计算，并在下一次上升沿统一交接"></span></label></p>
 <h3 id="一根反复跳变的线"><a class="header" href="#一根反复跳变的线">一根反复跳变的线</a></h3>
 <pre><code class="language-text">      ┌───┐   ┌───┐   ┌───┐
 CLK ──┘   └───┘   └───┘   └──
@@ -264,7 +264,7 @@ CLK ──┘   └───┘   └───┘   └──
 <p>　　一高一低走完一轮，叫一个 <strong>时钟周期</strong>；每秒完成多少个周期，叫作 <strong>频率</strong>，单位是赫兹（Hz）。</p>
 <p>　　频率可不能无限提高。组合逻辑需要时间让结果传播并稳定下来；下一次边沿来得太早，存储部件就可能收下一个还没算完的值。</p>
 <p>　　所以，<strong>时钟周期必须长到足以让数据走完最慢的那条计算路径，并在下一次采样前稳定下来。</strong> 频率越高，周期越短，但不能快到让下一次交接赶在计算完成之前。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/时钟周期不能短于计算时间.png" alt="组合逻辑需要 8 ns 才能稳定，而 5 ns 时到来的下一次上升沿会过早采到仍在传播的结果"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/时钟周期不能短于计算时间.png" alt="组合逻辑需要 8 ns 才能稳定，而 5 ns 时到来的下一次上升沿会过早采到仍在传播的结果"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/时钟周期不能短于计算时间.png" alt="组合逻辑需要 8 ns 才能稳定，而 5 ns 时到来的下一次上升沿会过早采到仍在传播的结果"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/时钟周期不能短于计算时间.png" alt="组合逻辑需要 8 ns 才能稳定，而 5 ns 时到来的下一次上升沿会过早采到仍在传播的结果"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
 <p>　　如果一段组合逻辑要 8 ns 才能稳定，时钟周期却只有 5 ns，会有什么风险？</p>
@@ -291,7 +291,7 @@ Q    ─────────────────────────
 <p>　　用上面的图做例子：第 1 次上升沿到来时，D 稳定为 1，Q 原本也是 1，所以看起来没有变化。随后 D 在两个边沿之间变成 0，Q 仍保持 1。第 2 次上升沿到来时，D 已经稳定为 0，Q 过一小段时间才变成 0。再往后，D 在两沿之间变回 1，直到第 3 次上升沿过后，Q 才变回 1。</p>
 <p>　　这里有一个边界：D 不能恰好在采样边沿附近跳变。它需要在边沿 <strong>之前</strong> 稳定一小段时间，这叫 <strong>建立时间</strong>；在边沿 <strong>之后</strong> 继续稳定一小段时间，这叫 <strong>保持时间</strong>。如果 D 在这段窗口里变化，存储部件就不一定能可靠地判定该收下 0 还是 1，Q 也不能保证按图中的方式更新。</p>
 <p>　　<strong>Q 记住的是采样边沿附近保持稳定的 D，而不是边沿到来时碰巧正在变化的 D。</strong> 因此，前面的波形特意把 D 的两次跳变放在相邻上升沿之间，并给采样边沿留出距离。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/读边沿采样时序图.gif" alt="固定的 CLK、D、Q 波形中，指示线依次展示上升沿采样、边沿之间 D 改变而 Q 保持，以及 Q 在边沿后稍晚更新"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/读边沿采样时序图.gif" alt="固定的 CLK、D、Q 波形中，指示线依次展示上升沿采样、边沿之间 D 改变而 Q 保持，以及 Q 在边沿后稍晚更新"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/读边沿采样时序图.gif" alt="固定的 CLK、D、Q 波形中，指示线依次展示上升沿采样、边沿之间 D 改变而 Q 保持，以及 Q 在边沿后稍晚更新"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter19/读边沿采样时序图.gif" alt="固定的 CLK、D、Q 波形中，指示线依次展示上升沿采样、边沿之间 D 改变而 Q 保持，以及 Q 在边沿后稍晚更新"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
 <p>　　为什么 D 可以在两个采样边沿之间改变，却不能恰好在采样边沿附近改变？</p>

@@ -263,7 +263,7 @@
 (1)0000   ← 第 5 位进位溢出，直接丢弃，得到 0000
 </code></pre>
 <p>　　正好是 <code>0</code>。成了。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/补码如何提前处理回卷进位.png" alt="补码将反码需要回卷的进位预先加入负数编码，使溢出进位可直接丢弃"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/补码如何提前处理回卷进位.png" alt="补码将反码需要回卷的进位预先加入负数编码，使溢出进位可直接丢弃"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/补码如何提前处理回卷进位.png" alt="补码将反码需要回卷的进位预先加入负数编码，使溢出进位可直接丢弃"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/补码如何提前处理回卷进位.png" alt="补码将反码需要回卷的进位预先加入负数编码，使溢出进位可直接丢弃"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
 <p>　　看起来一切都很顺利，但是有一个疑虑我们之前还没消灭：补码解决了正负零的问题了吗？</p>
@@ -306,7 +306,7 @@
 </li>
 <li>所以右边的低位不变、左边全部翻转。</li>
 </ul>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/快速求补码.png" alt="从右往左找到第一个一，保留它及右边的位并将左边取反即可快速求补码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/快速求补码.png" alt="从右往左找到第一个一，保留它及右边的位并将左边取反即可快速求补码"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/快速求补码.png" alt="从右往左找到第一个一，保留它及右边的位并将左边取反即可快速求补码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/快速求补码.png" alt="从右往左找到第一个一，保留它及右边的位并将左边取反即可快速求补码"></span></label></p>
 <p><strong>思考题 3</strong></p>
 <blockquote>
 <p>　　为什么 <code>1000₂</code>（补码）是 <code>-8₁₀</code>？</p>
@@ -314,7 +314,7 @@
 <h3 id="一个特殊的数"><a class="header" href="#一个特殊的数">一个特殊的数</a></h3>
 <p>　　4 位补码一共有 2⁴ = 16 种位模式，所有加法都按模 16 回绕。<code>0000</code> 到 <code>0111</code> 表示 0 到 +7，<code>1000</code> 到 <code>1111</code> 表示 -8 到 -1。<code>1000</code> 是一个特殊值：它表示 -8，而 -8 的相反数 +8 超出了 4 位补码的范围，所以对它再求补，仍会得到 <code>1000</code>。</p>
 <p>　　也就是说，以 <code>0111</code> 和 <code>1000</code> 之间为边界，正数和负数分别排在模 16 的两侧。用图表示，大概是这种感觉：</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/四位补码回绕数轴.png" alt="四位补码在模十六回绕数轴上表示零到正七和负八到负一"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/四位补码回绕数轴.png" alt="四位补码在模十六回绕数轴上表示零到正七和负八到负一"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/四位补码回绕数轴.png" alt="四位补码在模十六回绕数轴上表示零到正七和负八到负一"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter13/四位补码回绕数轴.png" alt="四位补码在模十六回绕数轴上表示零到正七和负八到负一"></span></label></p>
 <p>　　所以 4 位补码能表示的范围是 <code>1000</code>（-8）到 <code>0111</code>（+7）。8 位就是 <code>1000 0000</code>（-128）到 <code>0111 1111</code>（+127）。 <strong>负数的范围比正数多一个</strong>。</p>
 <p><strong>思考题 4</strong></p>
 <blockquote>

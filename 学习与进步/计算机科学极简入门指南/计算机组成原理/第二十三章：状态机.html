@@ -267,7 +267,7 @@
 </table>
 </div>
 <p>　　注意最后一列。把三个加数换掉，这一列就得重算。控制电路却一处都不用改。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/状态寄存器记住步骤编号.png" alt="状态寄存器输出的两位当前状态直接接多路选择器选择线，按 00、01、10、11 依次选到 2、3、4 并在 11 关掉写使能，下一状态逻辑每拍写回编号"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/状态寄存器记住步骤编号.png" alt="状态寄存器输出的两位当前状态直接接多路选择器选择线，按 00、01、10、11 依次选到 2、3、4 并在 11 关掉写使能，下一状态逻辑每拍写回编号"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/状态寄存器记住步骤编号.png" alt="状态寄存器输出的两位当前状态直接接多路选择器选择线，按 00、01、10、11 依次选到 2、3、4 并在 11 关掉写使能，下一状态逻辑每拍写回编号"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/状态寄存器记住步骤编号.png" alt="状态寄存器输出的两位当前状态直接接多路选择器选择线，按 00、01、10、11 依次选到 2、3、4 并在 11 关掉写使能，下一状态逻辑每拍写回编号"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
 <p>　　如果只给你看累加器里的和，能不能知道加到了第几步？把三个加数都换成 <code>0</code> 试试。</p>
@@ -289,11 +289,11 @@
 </ul>
 <p>　　这里的 <code>+</code> 表示逻辑或。把前两个结果接回状态寄存器的输入，让它每拍都写入。最后一根线接累加器。两个寄存器共用时钟。</p>
 <p>　　再看第三拍。边沿前，编号是 <code>10</code>，选中 <code>4</code>，允许写入。边沿到来时，累加器收下 <code>9</code>，状态寄存器同时收下 <code>11</code>。等新编号传到写使能线上，开关就关了。最后那个 <code>4</code> 一点也没少加。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从真值表推出控制电路.png" alt="把状态表只看当前状态与下一状态就得到真值表：D₁ = Q₁ + Q₀ 用或门，D₀ = Q̅₀ + Q₁ 用非门加或门，LOAD = NOT(Q₁Q₀) 用与非门接累加器写使能"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/从真值表推出控制电路.png" alt="把状态表只看当前状态与下一状态就得到真值表：D₁ = Q₁ + Q₀ 用或门，D₀ = Q̅₀ + Q₁ 用非门加或门，LOAD = NOT(Q₁Q₀) 用与非门接累加器写使能"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/从真值表推出控制电路.png" alt="把状态表只看当前状态与下一状态就得到真值表：D₁ = Q₁ + Q₀ 用或门，D₀ = Q̅₀ + Q₁ 用非门加或门，LOAD = NOT(Q₁Q₀) 用与非门接累加器写使能"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/从真值表推出控制电路.png" alt="把状态表只看当前状态与下一状态就得到真值表：D₁ = Q₁ + Q₀ 用或门，D₀ = Q̅₀ + Q₁ 用非门加或门，LOAD = NOT(Q₁Q₀) 用与非门接累加器写使能"></span></label></p>
 <h3 id="想再算一次呢"><a class="header" href="#想再算一次呢">想再算一次呢</a></h3>
 <p>　　加个开始按钮。在 <code>11</code> 时，没人按就继续等，有人按便在下一个上升沿把编号和累加器一起清零。我们先假定按钮的信号已经处理好，按一次只送来一拍的 <code>1</code>。给两个寄存器加上同步清零端，让清零优先于保持，就能办到。</p>
 <p>　　像这样，把有限的几种状态列出来，约定在各个条件下怎样从一种状态转到另一种状态，就得到了 <strong>有限状态机</strong>（FSM，Finite State Machine）。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/有限状态机的循环与重启.gif" alt="状态机四个状态依次转移：00、01、10 每拍累加 2、3、4 得到 9，到 11 后没人按开始按钮就自循环保持 9，按下 START 后在下一上升沿同步清零回 00 和 0"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/有限状态机的循环与重启.gif" alt="状态机四个状态依次转移：00、01、10 每拍累加 2、3、4 得到 9，到 11 后没人按开始按钮就自循环保持 9，按下 START 后在下一上升沿同步清零回 00 和 0"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/有限状态机的循环与重启.gif" alt="状态机四个状态依次转移：00、01、10 每拍累加 2、3、4 得到 9，到 11 后没人按开始按钮就自循环保持 9，按下 START 后在下一上升沿同步清零回 00 和 0"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter23/有限状态机的循环与重启.gif" alt="状态机四个状态依次转移：00、01、10 每拍累加 2、3、4 得到 9，到 11 后没人按开始按钮就自循环保持 9，按下 START 后在下一上升沿同步清零回 00 和 0"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
 <p>　　把表里 <code>11</code> 的下一状态直接改成 <code>00</code>，不清累加器。再走完第二轮，和是多少？</p>

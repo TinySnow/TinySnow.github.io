@@ -261,7 +261,7 @@
 <li>16 个 bit 为 Halfword，半字，用 H 表示（字和半字的概念以后会讲）</li>
 <li>32 个 bit 为 Word，字，用 W 表示（字和半字的概念以后会讲）</li>
 </ul>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/bit、Byte、Word%20关系信息图.png" alt="bit、Byte、Halfword 与 Word 的逐级关系"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/bit、Byte、Word%20关系信息图.png" alt="bit、Byte、Halfword 与 Word 的逐级关系"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/bit、Byte、Word%20关系信息图.png" alt="bit、Byte、Halfword 与 Word 的逐级关系"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/bit、Byte、Word%20关系信息图.png" alt="bit、Byte、Halfword 与 Word 的逐级关系"></span></label></p>
 <p>　　注意区分大小写：<code>b</code> 是比特，<code>B</code> 是字节，二者相差 8 倍。以后看到网络带宽写着 100 Mbps 时，要记得除以 8 才是每秒多少字节。</p>
 <h3 id="更大的单位"><a class="header" href="#更大的单位">更大的单位</a></h3>
 <p>　　字节仍然太小，一个文本文件动辄几 kB。数据大小有两套常用单位：</p>
@@ -279,12 +279,12 @@
 </table>
 </div>
 <p>　　十进制单位的前缀还可继续到 PB、EB、ZB；二进制单位对应 PiB、EiB、ZiB。日常交流常把 KB、MB、GB 误用于 1024 进位，遇到容量时要留意它实际采用的是哪套单位。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/十进制与二进制数据单位对比.png" alt="十进制数据单位按 1000 进位与二进制数据单位按 1024 进位的对照"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/十进制与二进制数据单位对比.png" alt="十进制数据单位按 1000 进位与二进制数据单位按 1024 进位的对照"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/十进制与二进制数据单位对比.png" alt="十进制数据单位按 1000 进位与二进制数据单位按 1024 进位的对照"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/十进制与二进制数据单位对比.png" alt="十进制数据单位按 1000 进位与二进制数据单位按 1024 进位的对照"></span></label></p>
 <h3 id="厂商的-1000-与计算机的-1024"><a class="header" href="#厂商的-1000-与计算机的-1024">厂商的 1000 与计算机的 1024</a></h3>
 <p>　　存储厂商通常使用十进制单位：1 GB 就是 1000 MB。若系统使用二进制单位换算，同一块硬盘显示出来的 GiB 数值就会更小；有些系统仍把这个数值标成“GB”，更容易让人误会硬盘“缩水”。也有系统在硬盘容量表示时，全程使用十进制单位，因此显示值会更接近厂商标注。</p>
 <p>　　严格来说，以 1000 为底的叫 kB、MB、GB；以 1024 为底的叫 KiB、MiB、GiB（Ki 读作“二进制千”）。记住单位名和底数是一对。</p>
 <p>　　归根结底，“硬盘缩水”是一种“假象”。存储厂商按照 1024 计量的话，也会多花成本。是不是偷懒和想多赚钱，我们不知道，反正这个习惯就这样穿下来了，成为了传统。</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/为什么500GB硬盘显示约466GiB%20velibaba.png" alt="500 GB 硬盘按二进制单位换算后约为 466 GiB 的原因"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/为什么500GB硬盘显示约466GiB%20velibaba.png" alt="500 GB 硬盘按二进制单位换算后约为 466 GiB 的原因"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/为什么500GB硬盘显示约466GiB%20velibaba.png" alt="500 GB 硬盘按二进制单位换算后约为 466 GiB 的原因"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter04/为什么500GB硬盘显示约466GiB%20velibaba.png" alt="500 GB 硬盘按二进制单位换算后约为 466 GiB 的原因"></span></label></p>
 <h3 id="思考题"><a class="header" href="#思考题">思考题</a></h3>
 <blockquote>
 <p>　　你买了一块标注 500 GB 的硬盘，插上采用二进制换算的电脑后，系统显示约 466 GiB（有些系统仍会把它标成 GB）。</p>
