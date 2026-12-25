@@ -243,63 +243,55 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>累加器保存当前结果，让多步加法连续进行</li>
-<li>时序逻辑的输出同时取决于当前输入和过去状态</li>
-<li>组合逻辑负责计算，寄存器负责把结果留到下一拍</li>
+<li>把上一次的和送回 ALU，就可以接着加下一个数</li>
+<li>新和算出来以后，要等允许写入的时钟边沿才会替换旧和</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　这一章，来完成前面一直做不到的那道题：</p>
-<pre><code class="language-text">2 + 3 + 4
-</code></pre>
-<p>　　我们已经有了会算的 ALU，也有了会记的寄存器，是时候把两者接起来了。</p>
-<h3 id="把中间结果留在手里"><a class="header" href="#把中间结果留在手里">把中间结果留在手里</a></h3>
-<p>　　准备一个寄存器，专门保存“到目前为止的和”，把它接到 ALU 的 A 端。新的加数接到 B 端，ALU 的输出再绕回寄存器的输入：</p>
-<pre><code class="language-text">             ┌──────────┐
-新加数 ─────&gt;│ B      结果├────┐
-             │   ALU     │    │
-        ┌───&gt;│ A         │    │
-        │    └──────────┘    │
-        │                     ▼
-        └───────────────[寄存器]
-</code></pre>
-<p>　　这个专门保存当前总和的寄存器，叫作<strong>累加器</strong>（accumulator）。它就像我们做竖式加法时，手边一直记着的那一栏“已算之和”。</p>
-<h3 id="三拍算完"><a class="header" href="#三拍算完">三拍算完</a></h3>
-<p>　　先把累加器清成 0，之后每一拍送进一个加数：</p>
+<p>　　<code>2 + 3 + 4</code>，你会算几次加法？</p>
+<p>　　两次。先算 <code>2 + 3</code>，再算 <code>5 + 4</code>。可照着上一章那张图接好线，我们打算算三次。多出来的一次加法用在哪儿？</p>
+<h3 id="第一个数从哪里进来"><a class="header" href="#第一个数从哪里进来">第一个数从哪里进来</a></h3>
+<p>　　仔细看，运算器的 <code>A</code> 端已经接给寄存器了。我们手里只剩一个 <code>B</code> 端，没法同时把 <code>2</code> 和 <code>3</code> 塞进去。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器把结果接回来.png" alt="新加数送入 ALU 的 B 端，ALU 结果送入累加器入口，累加器把当前总和经反馈线送回 A 端，并只在时钟边沿更新"></span></label></p>
+<p>　　好在任何数加上 0 都等于它自己。先把寄存器清零，让 <code>B</code> 端送进 <code>2</code>，算一次 <code>0 + 2</code>，就把第一个数装进去了。</p>
+<p>　　这个专门存放历次累加结果的寄存器，叫作 <strong>累加器</strong>（accumulator）。</p>
+<h3 id="盯住第二拍"><a class="header" href="#盯住第二拍">盯住第二拍</a></h3>
+<p>　　清零以后，把 ALU 的控制码拨到 <code>00</code>，允许累加器写入。每拍换一次加数，等电路算稳了再迎来上升沿。</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: center">时钟边沿</th><th style="text-align: center">新加数</th><th style="text-align: left">ALU 计算</th><th style="text-align: center">边沿后的累加器</th></tr>
+<tr><th>拍次</th><th>边沿前的旧和</th><th>送入的数</th><th>ALU 算出的数</th><th>边沿后保存的数</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: center">第 1 拍</td><td style="text-align: center">2</td><td style="text-align: left">0 + 2</td><td style="text-align: center">2</td></tr>
-<tr><td style="text-align: center">第 2 拍</td><td style="text-align: center">3</td><td style="text-align: left">2 + 3</td><td style="text-align: center">5</td></tr>
-<tr><td style="text-align: center">第 3 拍</td><td style="text-align: center">4</td><td style="text-align: left">5 + 4</td><td style="text-align: center">9</td></tr>
+<tr><td>1</td><td>0</td><td>2</td><td>0 + 2 = 2</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>3</td><td>2 + 3 = 5</td><td>5</td></tr>
+<tr><td>3</td><td>5</td><td>4</td><td>5 + 4 = 9</td><td>9</td></tr>
 </tbody>
 </table>
 </div>
-<p>　　每个周期里，累加器稳定地提供旧结果，ALU 用它算出新结果；到下一个边沿，累加器再把新结果收进来。旧结果不会在半路消失，新结果也不会在同一拍里反复绕圈。<strong>一拍算一步，三步就得到了 9。</strong></p>
-<p>　　这正是前面缺的那块拼图：中间结果 5 终于有了安身之处，不再随着输入变化而消失。</p>
-<h3 id="过去开始影响现在"><a class="header" href="#过去开始影响现在">过去开始影响现在</a></h3>
-<p>　　留意一个奇妙的现象：同样输入一个 3，累加器原来装的是 2，结果就得到 5；原来装的是 7，结果就得到 10。输出不再只看当前输入，还要看寄存器里保存的过去。</p>
-<p>　　这种电路叫作<strong>时序逻辑电路</strong>（sequential logic）。相比之下，半加器、ALU 属于组合逻辑：输入相同，输出就相同，完全不管上一拍发生过什么。</p>
-<p>　　可以说，从这一刻起，电路第一次有了“记忆带来的个性”——它的反应，取决于它曾经经历过什么。</p>
-<h3 id="还差一个自动指挥者"><a class="header" href="#还差一个自动指挥者">还差一个自动指挥者</a></h3>
-<p>　　累加器已经能保存中间结果，但目前仍需要有人在每一拍手动更换加数。要想让机器自己完成“检查、累加、移位、继续”，它还得记住当前走到了哪一步，并据此自动决定下一步该干嘛。</p>
-<p>　　下一章，我们让机器把步骤也存进寄存器。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/累加器三拍算出9.gif" alt="先把累加器清成 0，随后三拍依次送入 2、3、4：每拍 ALU 先用当前总和算出新和，上升沿写入累加器，总和依次变为 2、5、9"></span></label></p>
+<p>　　第二拍结束，<code>5</code> 刚刚回到 <code>A</code> 端。假如我换数的手慢了点，<code>B</code> 端还放着 <code>3</code>，那 ALU 岂不又算了一次 <code>5 + 3</code>？</p>
+<p>　　没错。手再慢一点，你甚至能在 ALU 的出口看见 <code>8</code>。可你去看累加器，里面仍然是 <code>5</code>。</p>
+<p>　　只要赶在下一个上升沿之前留足时间，把 <code>3</code> 换成 <code>4</code>，让新的和稳定下来，累加器收下的就是 <code>9</code>。</p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　为什么只把 ALU 的输出接回输入还不够，必须在反馈路径中加入寄存器？</p>
+<p>　　假如实在来不及换数，但来得及把 <code>LOAD</code> 置为 <code>0</code>，这一拍过后怎么办？</p>
 </blockquote>
+<h3 id="同样送进一个-3"><a class="header" href="#同样送进一个-3">同样送进一个 3</a></h3>
+<p>　　单看加法器，两个输入给定，和也就定了。这样的电路叫 <strong>组合逻辑电路</strong>。</p>
+<p>　　现在把寄存器和加法器圈在一起，从外面看，只留一个加数入口。往里送 <code>3</code>，你能说出下一拍会存下几吗？</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/同样的输入为什么结果不同.png" alt="同样输入 3，累加器原值是 2 时得到 5、原值是 7 时得到 10；时序逻辑取决于当前输入与过去状态，组合逻辑只看当前输入"></span></label></p>
+<p>　　还得先问一句，里面原来有几？原来有 <code>2</code> 就得到 <code>5</code>，有 <code>7</code> 就得到 <code>10</code>。电路把过去的运算结果留了下来，影响下一次运算。这样的电路叫 <strong>时序逻辑电路</strong>（sequential logic circuit）。</p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　累加器算 <code>2 + 3 + 4</code> 需要三拍。如果换成先算 <code>3 + 4</code> 再算 <code>2 + 5</code>，拍数会变吗？这说明累加器的运算顺序有什么特点？</p>
+<p>　　已经存下了 <code>9</code>，<code>B</code> 端还放着 <code>4</code>。要是没人管，写使能也一直开着，再过两拍会怎样？</p>
 </blockquote>
+<p>　　看来，算完了还得有人关开关。要偷这个懒，得让电路自己记住，<code>2</code>、<code>3</code>、<code>4</code> 已经加到哪一个了。</p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>累加器保存并反馈当前运算结果</li>
-<li>时序逻辑会受到过去状态影响</li>
-<li>寄存器让反馈结果只在时钟边沿更新</li>
+<li>累加器的输出接 ALU 的一个输入，运算结果再送回累加器</li>
+<li>一个周期里 ALU 的输出可以变化多次，累加器只在指定边沿采样</li>
+<li>时序逻辑可以用寄存器保存过去的信息</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -308,9 +300,9 @@
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　如果没有寄存器，ALU 的新输出会立刻绕回输入，再次改变输出，信号可能在同一个周期里不断变化，永远稳定不下来。寄存器把结果锁到下一个时钟边沿，才把连续运算切成清楚的一步一步。</p>
+<p>　　累加器仍保存 <code>5</code>。下一拍送入 <code>4</code>，重新允许写入，等上升沿到来就能存下 <code>9</code>。多花了一拍。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　拍数一样，都是三拍（包括从 0 开始的那一拍）。因为累加器每一拍只做一次“旧和 + 新加数”，无论先加哪个数，都只是换了相加的先后。正常加法满足交换律和结合律，所以最终结果相同。这也提醒我们：<strong>累加器的本质，是把一串加法拆成固定节奏的若干拍。</strong></p>
+<p>　　先存下 <code>13</code>，再存下 <code>17</code>。这里按 8 位无符号数计算。电路并不知道题目到 <code>4</code> 就结束了。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
