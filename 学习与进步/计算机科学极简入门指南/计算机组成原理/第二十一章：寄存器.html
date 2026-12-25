@@ -243,48 +243,44 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>多只触发器共用一个时钟，就组成一个寄存器</li>
-<li>8 位寄存器可以保存一个 8 位数</li>
-<li>写使能决定本次时钟边沿要写入还是继续保持</li>
+<li>八只 D 触发器共用时钟，可以一起记下一个字节</li>
+<li>选择器把旧值送回去，就能保留原值</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　一只触发器只能记 0 或 1。可我们想记住 ALU 算出的 <code>00101101</code>，一只怎么够？</p>
-<p>　　答案很朴素：既然一位不够，那就排成一队。</p>
+<p>　　上一章末尾，我们说，要记一个 8 位数，摆上 8 只触发器就行。那就摆吧。</p>
 <h3 id="八只一起拍照"><a class="header" href="#八只一起拍照">八只一起拍照</a></h3>
-<p>　　把 8 只 D 触发器并排，让它们共用同一根时钟线。时钟上升沿到来时，每只触发器各自收下自己那一位：</p>
-<pre><code class="language-text">D7 D6 D5 D4 D3 D2 D1 D0
- ↓  ↓  ↓  ↓  ↓  ↓  ↓  ↓
-[触发器 × 8]  ← 同一个时钟
- ↓  ↓  ↓  ↓  ↓  ↓  ↓  ↓
-Q7 Q6 Q5 Q4 Q3 Q2 Q1 Q0
-</code></pre>
-<p>　　这组排好队的触发器，就叫作<strong>寄存器</strong>（register）。8 只保存 8 位，32 只保存 32 位。</p>
-<p>　　这里的关键词是“共用”：<strong>所有位必须在同一个时钟边沿一起更新。</strong> 要是各自为政，一个数就可能一半是刚写进来的新值、一半还是上一拍的旧值，变成一个谁也不认识的杂种数字。</p>
-<h3 id="不是每一拍都要改"><a class="header" href="#不是每一拍都要改">不是每一拍都要改</a></h3>
-<p>　　如果每次时钟上升沿都无条件写入，寄存器里的值会被入口不断覆盖，根本存不住东西。所以还得再给它加一根写使能线 <code>LOAD</code>：</p>
-<ul>
-<li><code>LOAD = 1</code>：本次边沿收下新的 D</li>
-<li><code>LOAD = 0</code>：本次边沿继续保存旧的 Q</li>
-</ul>
-<p>　　实现方法仍然是那位老朋友——多路选择器。它在“新输入 D”和“旧输出 Q”之间二选一，把胜者送进触发器。这和前面加法器用多路选择器切换功能，是同一个套路。<strong>在计算机里，没有什么问题是一层选择加一层解决不了的。</strong></p>
-<h3 id="离-alu-最近的记事本"><a class="header" href="#离-alu-最近的记事本">离 ALU 最近的记事本</a></h3>
-<p>　　寄存器很快，因为它直接由触发器拼成，只在边沿动作；代价是每一位都要花掉不少电路。因此，寄存器适合暂存眼前马上就要用的数据，而不是保存成千上万份文件——那是后面存储器要操心的规模问题。</p>
-<p>　　但对眼下的问题，它已经足够了。只要把一个寄存器接到 ALU 的输出，再把寄存器的输出绕回 ALU 的输入，运算结果就能在下一拍继续参与运算。</p>
-<p>　　下一章，我们终于让 <code>2 + 3 + 4</code> 不靠人重新抄写中间结果，自己一步步算完。</p>
+<p>　　假设运算器算出了 <code>0010 1101</code>。从右往左，第一只触发器的 <code>D</code> 端接最低位，第二只接倒数第二位，依此类推。再把 8 只触发器的时钟端接在一起。</p>
+<p>　　等输入稳定，上升沿一到，第一只记下 <code>1</code>，第二只记下 <code>0</code>，第三只记下 <code>1</code>……等输出稳定，把 8 个 <code>Q</code> 端按原来的顺序读出来，正好是 <code>0010 1101</code>。</p>
+<p>　　这样能把一组比特一起存下来的部件，叫作 <strong>寄存器</strong>（register）。</p>
+<p>　　这里的关键词是“共用”。 <strong>所有位必须在同一个时钟边沿一起更新。</strong> 要是各自为政，一个数就可能一半是刚写进来的新值、一半还是上一拍的旧值，变成一个谁也不认识的混合数字。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/八只触发器共用一个时钟.png" alt="8 只 D 触发器接收 D7 到 D0，在同一根时钟线的上升沿一起更新 Q7 到 Q0，对比各用各的时钟导致新旧位混杂"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/八只触发器共用一个时钟.png" alt="8 只 D 触发器接收 D7 到 D0，在同一根时钟线的上升沿一起更新 Q7 到 Q0，对比各用各的时钟导致新旧位混杂"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　寄存器里原来是 <code>0101</code>。下一次上升沿到来时输入为 <code>1010</code>，但 <code>LOAD = 0</code>。边沿之后寄存器保存什么？</p>
+<p>　　把 <code>0111</code> 换成 <code>1000</code>。假如最高位先换，其余三位还没换，这时读到的是几？</p>
 </blockquote>
+<h3 id="下一拍怎么办"><a class="header" href="#下一拍怎么办">下一拍怎么办</a></h3>
+<p>　　好，现在数记住了。我们撤掉输入，让入口全变成 <code>0</code>。再来一个上升沿呢？</p>
+<p>　　全清零了。</p>
+<p>　　总不能每次想保留一个数，就让整台计算机停下来。触发器每到上升沿都要收下一个数。要让它收完以后和原来一样，给它什么最省事？</p>
+<p>　　<strong>把它自己刚才存的数再给它一次。</strong></p>
+<p>　　给每只触发器配一个多路选择器。一路接外面送来的新数据，另一路接这只触发器自己的 <code>Q</code> 端，出口接 <code>D</code> 端。8 个选择器共用一根选择线，叫作 <strong>写使能</strong>（<code>LOAD</code>）。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/写使能LOAD与多路选择器.png" alt="写使能 LOAD 通过多路选择器在新输入 D 与旧输出 Q 之间二选一，LOAD 等于 0 时原值 0101 保持不被 1010 覆盖"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/写使能LOAD与多路选择器.png" alt="写使能 LOAD 通过多路选择器在新输入 D 与旧输出 Q 之间二选一，LOAD 等于 0 时原值 0101 保持不被 1010 覆盖"></span></label></p>
+<p>　　图里只画了 4 位。<code>LOAD = 0</code> 时，外面尽管送来了 <code>1010</code>，选择器选中的却是绕回去的 <code>0101</code>。上升沿一到，寄存器又记了一遍 <code>0101</code>。把 <code>LOAD</code> 拨到 <code>1</code>，才轮到新数据进去。</p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　为什么寄存器必须让所有位“共用一个时钟”？如果每一位各用各的时钟，会出什么问题？</p>
+<p>　　只在两个上升沿之间把 <code>LOAD</code> 拨到 <code>1</code>，又拨回 <code>0</code>，能把 <code>1010</code> 存进去吗？</p>
 </blockquote>
+<h3 id="把那道加法题找回来"><a class="header" href="#把那道加法题找回来">把那道加法题找回来</a></h3>
+<p>　　之前算 <code>2 + 3 + 4</code>，我们卡在了 <code>5</code> 上。现在能把 <code>5</code> 存在寄存器里，下一步得把它拿出来，重新送到运算器的一个入口。</p>
+<p>　　拿出来？<code>Q</code> 端一直就有这个数，接根线过去不就好了？</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/寄存器与ALU的闭环.png" alt="ALU 输出接寄存器 D 端、寄存器 Q 端绕回 ALU 的 A 端，写使能 LOAD 控制写入，让 2 加 3 加 4 一拍一步算下去"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/寄存器与ALU的闭环.png" alt="ALU 输出接寄存器 D 端、寄存器 Q 端绕回 ALU 的 A 端，写使能 LOAD 控制写入，让 2 加 3 加 4 一拍一步算下去"></span></label></p>
+<p>　　下一章，我们就照着这张图接。</p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>多只触发器并排组成多位寄存器</li>
-<li>所有位必须在同一时钟边沿更新</li>
-<li>写使能控制写入或保持</li>
+<li>共用时钟让各位在同一边沿采样，读取时还要等输出稳定</li>
+<li>写使能决定送到触发器入口的是新数据还是原值</li>
+<li>读寄存器可以直接用它的输出，读完原值仍在</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -293,9 +289,9 @@ Q7 Q6 Q5 Q4 Q3 Q2 Q1 Q0
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　仍然是 <code>0101</code>。<code>LOAD = 0</code> 时，多路选择器把旧输出送回输入，因此本次边沿只是把原值再次保存，入口的新值 <code>1010</code> 被挡在门外。</p>
+<p>　　最高位已经变成 <code>1</code>，低三位仍是 <code>111</code>，合起来是 <code>1111</code>，按无符号数读就是 15。原来是 7，要写的是 8，偏偏读出了 15。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　因为一个多位数据必须作为一个整体被读写。若各位时钟不同步，有的位已经更新、有的位还停留在旧值，中间就会出现一个毫无意义的混合结果，后续电路读到的就是错的。统一时钟正是为了让所有位在同一瞬间一起换值。</p>
+<p>　　不能。到采样的时候，选择器早已选回旧值了。要让新数据在上升沿前后稳定地出现在触发器的 <code>D</code> 端。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
