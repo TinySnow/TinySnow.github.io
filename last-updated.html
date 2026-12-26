@@ -240,8 +240,220 @@
 <p>NOTICE: This content is presented as <code>git diff</code>.</p>
 </blockquote>
 <!-- LAST_UPDATED_ENTRY_START -->
-<h2 id="更新记录2026-12-26-225030-cmt-utc8--0748ac76c4"><a class="header" href="#更新记录2026-12-26-225030-cmt-utc8--0748ac76c4">更新记录（2026-12-26 22:50:30 CMT (UTC+8) | 0748ac76c4）</a></h2>
+<h2 id="更新记录2026-12-27-002812-cmt-utc8--e06ac03819"><a class="header" href="#更新记录2026-12-27-002812-cmt-utc8--e06ac03819">更新记录（2026-12-27 00:28:12 CMT (UTC+8) | e06ac03819）</a></h2>
 <h3 id="summary"><a class="header" href="#summary">Summary</a></h3>
+<ul>
+<li>Generated at: <code>2026-12-27 00:28:12 CMT (UTC+8)</code></li>
+<li>Base commit: <code>e06ac03819</code></li>
+<li>Diff source: <code>0748ac76c443126e075bdac378851cbf511d88e5..e06ac038197625dc0b5470eb445e540a8f23e58d</code></li>
+<li>Changed files: <code>1</code></li>
+<li>Total lines: <code>+100 / -36</code></li>
+</ul>
+<h3 id="commit-messages"><a class="header" href="#commit-messages">Commit Messages</a></h3>
+<ul>
+<li><code>e06ac038</code> docs(计算机组成原理): 定稿第二十五章除法器正文与配图引用</li>
+</ul>
+<h3 id="index"><a class="header" href="#index">Index</a></h3>
+<ol>
+<li><a href="#f-2155660984-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十五章-除法器-md-203378651">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十五章：除法器.md</a> <code>+100 / -36</code></li>
+</ol>
+<h3 id="diffs"><a class="header" href="#diffs">Diffs</a></h3>
+<p><a id="f-2155660984-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十五章-除法器-md-203378651"></a></p>
+<h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十五章除法器md"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十五章除法器md">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十五章：除法器.md</a></h4>
+<details>
+<summary><code>+100 / -36</code> Click to expand diff</summary>
+<pre><code class="language-diff">diff --git "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\344\272\224\347\253\240\357\274\232\351\231\244\346\263\225\345\231\250.md" "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\344\272\224\347\253\240\357\274\232\351\231\244\346\263\225\345\231\250.md"
+index 6db1549278..2bcb9c97fa 100644
+--- "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\344\272\224\347\253\240\357\274\232\351\231\244\346\263\225\345\231\250.md"
++++ "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\344\272\224\347\253\240\357\274\232\351\231\244\346\263\225\345\231\250.md"
+@@ -8,68 +8,132 @@
+ 
+ ## TL;DR
+ 
+-- 除法可以拆成移位、比较与多次减法
+-- 每一轮只回答“这一次够不够减”
+-- 商记录每轮的答案，最后没有分完的部分就是余数
++- 二进制长除法从最高位开始，每带下一位就能定一位商
++- 试减发生借位时，商填 0，保留试减前的数
+ 
+ ## 正文
+ 
+-　　乘法是在问“要加几份”，除法则是在问“最多能拿走几份”。
++　　`13 ÷ 3`。拿 13 连着减 3，减到 1，数一数，减了四次。倒也能除。
+ 
+-　　比如 `13 ÷ 3`。在十进制里，我们知道能拿走 4 份，还剩 1。可电路不会凭感觉就猜出 4——它不会感觉，但它会减法，也会判断一个数够不够减。只要把这两个本事用对，除法就能一步步试出来。
++　　可上次刚嫌乘法一遍遍加太慢，现在又一遍遍减，似乎有点说不过去。把小学的除法竖式也搬过来试试。
+ 
+-### 一位一位试
++### 先遮住后三位
+ 
+-　　把 13 写成二进制 `1101`，3 写成 `0011`。我们从高位开始，把被除数逐位“带下来”，就像做十进制长除法：
++　　把 `1101` 的后三位遮起来，只露出一个 `1`。1 里面有几个 3？一个也没有，商写 `0`，剩下 1。
+ 
+-1. 当前只有 `1`，比 3 小，商这一位写 0
+-2. 再带下一位，得到 `11`，刚好够减 3，商写 1，余数变 0
+-3. 带下 `0`，仍然不够减，商写 0
+-4. 带下最后的 `1`，仍然不够减，商写 0，余数留下 1
++　　把下一位 `1` 放下来，和之前剩下的 `1` 拼成 `11`。正好是 3，商写 `1`，减完剩 0。
+ 
+-　　得到的商是 `0100`，也就是 4；余数是 1。验证一下：`3 × 4 + 1 = 13`。
++　　且慢。我们明明只减了一次 3，怎么最后会得到 4？
+ 
+-　　竖式里的每一步，电路都可以用同一个问题概括：
++|带下的位|拼出来的数（二进制）|够减 3 吗|到目前为止的商|余数（二进制）|
++|---|---|---|---|---|
++|`1`|`1`|不够|`0`|`1`|
++|`1`|`11`|够|`01`|`0`|
++|`0`|`0`|不够|`010`|`0`|
++|`1`|`1`|不够|`0100`|`1`|
+ 
+-&gt; 当前部分够不够减去除数？
++　　再往后填两位，那个 `1` 就跑到权值为 4 的位置了。验算一下，`3 × 4 + 1 = 13`。
+ 
+-　　够，就减并在商里写 1；不够，就保留原数并写 0。然后移一位，继续问下一轮。
++![二进制长除法 1101÷0011（13÷3）的四步表：从最高位起每带下一位拼出 2×余数+该位，够减 3 商 1 并减去 3，不够商 0 并保留原数；商逐位写成 0、01、010、0100（即 4），余数 1，验算 3×4+1=13](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/二进制长除法怎样一位定商.png)
+ 
+-### 除法器需要什么
++### 万一够减两次呢
+ 
+-　　于是，一个最简单的除法器只要会做这些事：
++　　要真够减两次，这一位岂不要填个 `2`？二进制里可没这个数码。
+ 
+-- 用减法器试减
+-- 根据结果决定保留原数还是减后的数
+-- 把商左移并补进新的 0 或 1
+-- 重复固定次数
++　　除以 3，每次算完，余数最多是 2。带下一位，相当于把余数乘 2 再加上新来的一位。哪怕来的是 1，最多也只有 `2 × 2 + 1 = 5`。刚好够减两次的 6，碰不到。
+ 
+-　　你可能已经发现：乘法器和除法器长得非常像。它们都没有发明新的基本运算，只是让加减法器配合移位，一轮一轮地工作。**机器做复杂运算的秘诀，多半是把一个难题拆成一串它已经会做的小动作。**
++ **思考题 1**
+ 
+-### 一个不能算的数
++&gt; 　　把除数换成 5，带下一位后最大能得到几？
+ 
+-　　除数如果是 0，“够不够减”就永远没有意义。因为任何有限的商乘 0 都得不到原来的被除数，试下去也永远不会有结果。所以控制电路必须在运算开始前检测并报告**除零**，而不是让状态机无休止地试下去。
++### 先减了再说
+ 
+-　　这其实是除法比乘法更麻烦的地方：它多了一种“合法输入却无法计算”的情况。处理它的方式，是提前检查、提前报错——这个思路以后还会反复出现。
++　　再看上面那张表，最麻烦的是“够减 3 吗”这一栏。第一行只有 1，不够。第二行凑出了 3，刚好够。我们看一眼就知道了，电路怎么看？
+ 
+-　　乘法器和除法器已经证明，ALU、寄存器、时钟与状态机可以合作完成多步任务。下一章，我们把少量寄存器扩展成能按地址保存许多数据的存储器。
++　　要不，拿刚才拼出来的数， **先减一次 3 试试？**
+ 
+- **思考题 1** 
++　　拿 1 减 3，个位不够减，得向十位借。拿 3 减 3，刚好减完，用不着借。要是减法器能告诉我们借没借位，表里这一栏就有人填了。
+ 
+-&gt; 　　计算 `1110 ÷ 0011`。商和余数分别是多少？如何用“除数 × 商 + 余数”检查答案？
++#### 减法器怎么告诉我们
+ 
+- **思考题 2** 
++　　先拿十进制试试。假设你兜里只有几块钱，想买支 3 元的笔。不管你带的钱够不够，我都先借给你 10 元。买完笔，你还能当场还我 10 元吗？
+ 
+-&gt; 　　为什么除法器必须在开始前检查除数是不是 0，而乘法器却不需要类似的操作？
++```text
++  1 + 10 - 3 =  8
++  3 + 10 - 3 = 10
++```
++
++　　你原来只有 1 元，付完只剩 8 元，还差 2 元才能还清。你原来有 3 元，付完还剩 10 元，刚好能还我。要是原来有 5 元呢？付完剩 12 元，还我 10 元，自己还剩 2 元。
++
++　　垫上 10 元再花掉 3 元，合起来就是加 7。你原来的钱只有个位数， **加上 7，看看有没有向十位进位** ，就知道你原来的钱够不够买笔了。进了位，十位上的 1 还给我，个位上就是你买完笔剩的钱。
++
++　　还记得[前面做的减法器](./第十四章：减法器.md)吗？它恰好就在做这件事。
++
++　　换回二进制。除数有 4 位，余数比除数小，留 4 位就够了。右边再带下来一位，我们就用 5 位做试减。5 位最多写到 `11111`（31），凑满 32 才会向第 6 位进位。刚才垫了 10，这回就垫 32。
++
++　　垫上 32 再减 3，合起来就是加 29，也就是加 `11101`。巧了，把除数 `00011` 逐位取反，得到 `11100`，再加 1，正好就是 `11101`。这一步，减法器已经替我们做了。
++
++```text
++    00001              00011
++  + 11101            + 11101
++  -------            -------
++  0 11110            1 00000
++  ↑                  ↑
++```
++
++　　看箭头指着的那一位。左边算 `1 - 3`，没有进位，不够减。右边算 `3 - 3`，有进位，够减。再回头看竖式，前两次商填的是什么？
++
++　　`0` 和 `1`。 **减法器的进位线，恰好给出了这一位商。**
++
++![为什么借位线就是商位：十进制「垫 10 元买 3 元笔」等价于加 7，看进位判断够不够减；换成 5 位二进制垫 32 减 3 等价于加 29（11101），00001+11101 无进位商 0，00011+11101 有进位商 1](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/为什么借位线就是商位.png)
++
++#### 试减失败，余数怎么办
++
++　　左边那道加法的低 5 位是 `11110`，按无符号数读就是 30。要是把它当成余数，下一步可就没法算了。纸上做除法时，第一行不够减，我们留下的明明是 1。这个 1 还找得回来吗？
++
++　　看看减法器的入口，`00001` 还在那儿呢。把这组线分一路出来，接到多路选择器的 0 号口。减法器算出的差接到 1 号口。用哪根线来选？
++
++　　还是刚才那根进位线。第一拍它是 `0`，选中入口的 `00001`，余数留下 1。第二拍它是 `1`，选中算出来的 `00000`，余数变成 0。
++
++![试减失败余数怎么留：5 位试减展开为竖式（00001+11101=0 11110），最高位移出是进位 C、低 5 位是差；标准 2 选 1 多路选择器的 0 号口接试减前的数 T、1 号口接差，选择端接进位 C；第一拍 C=0 选 0 号口留下 00001（1），第二拍 C=1 选 1 号口收下差 00000（0）](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/试减失败余数怎么留.png)
++
++#### 把下一位带下来
++
++　　给商配一个 4 位寄存器，开始时清零。每次往商的右边添一位，跟上一章的左移一样，只是空出来的最低位改接进位线。
++
++　　余数也用一个寄存器保存，开始时同样清零。为了把选择器送来的 5 位直接接进去，我们给它也留 5 位。每次存下来的余数只用得着低 4 位，最高位总是 0。
++
++　　还差一步。第一拍留下的 `1`，和第二拍带下来的 `1`，怎么拼成 `11`？
++
++　　先把余数 `00001` 左移一位，得到 `00010`。最右边那个补上去的 `0`，换成刚带下来的 `1`，就得到了 `00011`。接线的时候，把余数寄存器的低 4 位接到减法器输入的高 4 位，最右边那根线留给被除数。
++
++　　至于被除数 `1101`，我们从最左边开始读。读完一位，就让存放它的寄存器左移一位，右边补 0。这样，下一位又到了最左边。
++
++![除法器的完整接线：除数 D 取反加 1 得 11101；余数 R 的低 4 位与被除数最左位 A₃ 拼成 5 位试减数 T，试减输出低 5 位差与最左进位 C；C 一路补进商 Q 最低位、一路作 2 选 1 选择器的选择端（C=0 选 T、C=1 选差），选择器输出经绿色反馈环写回 R；A、R、Q 共用同一时钟同步更新](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/除法器的完整接线.png)
++
++　　每个上升沿，商和余数各自收下这一拍的结果，被除数同时左移。让状态机数满四拍，商依次写成 `0`、`01`、`010`、`0100`，余数最后留下 1。我们就这样做出了一台 **除法器**（divider）。
++
++![除法器四拍试减 13÷3 的动画：每拍先用 R[3:0] 与 A₃ 拼成 5 位试减数做试减，进位 C 定商位并作选择端（C=0 选 T、C=1 选差）决定新余数，同时补进商 Q 最低位，同一上升沿同步更新 A、R、Q，四拍后商 0100（4）、余数 00001（1）](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/除法器四拍试减.gif)
++
++ **思考题 2**
++
++&gt; 　　算 `1110 ÷ 0011`，最后一拍试减失败，余数该留几？
++
++### 除以 0 会怎样
++
++　　这台电路照样会走完四拍。每次减 0 都不借位，商竟然会填满四个 `1`。可余数得小于除数，哪里找得到一个小于 0 的非负余数？所以我们在装入时检查除数，若全为 0，亮起出错灯，跳过计算。
++
++![除以 0 会怎样：除数为 0000 时 5 位试减相当于 T 加 32，进位 C 恒为 1，四拍后商 Q=1111、余数 R=01101（13），却不存在小于 0 的非负余数；装入时检测除数全 0，亮出错灯并跳过计算](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter25/除以0会怎样.png)
++
++　　现在商和余数各占一个寄存器。要把全班同学每人一道题的结果都留下，难道得给每个人单独接一套线？
+ 
+ ## 小结
+ 
+ ### 知识点
+ 
+-- 二进制长除法
+-- 移位减法除法器
+-- 商与余数的来源
+-- 除零必须单独处理
++- 带下一位相当于把余数左移一位并填入该位
++- 试减的进位信号可以同时决定商位和余数的来源
++- 固定轮数的电路即便遇到除零也会结束，需要另行识别无效结果
+ 
+ ### 参考资料
+ 
+@@ -80,11 +144,11 @@
+ 
+ #### 思考题 1
+ 
+-　　`1110₂` 是 14，`0011₂` 是 3，所以商为 `0100`（4），余数为 `0010`（2）。检查：`3 × 4 + 2 = 14`。
++　　余数最多是 4，所以最大得到 `4 × 2 + 1 = 9`。一般地，除数为正整数 `d` 时，最大得到 `2(d - 1) + 1 = 2d - 1`，总差 1 才够减两次。
+ 
+ #### 思考题 2
+ 
+-　　因为乘法对任何除数都不会出现“无法计算”的情况，任意两个数相乘都有有限的结果；而除法的除数为 0 时，根本不存在满足条件的商。所以乘法器不必做额外检查，除法器则必须提前拦截这种输入。
++　　前三拍的余数依次是 1、0、1。末位带下 `0`，拼出 `10`，也就是 2。试减借位，留下 2，商为 `0100`。验算得 `3 × 4 + 2 = 14`。
+ 
+ ## 协议
+ 
+
+</code></pre>
+</details>
+<!-- LAST_UPDATED_ENTRY_END -->
+<!-- LAST_UPDATED_ENTRY_START -->
+<h2 id="更新记录2026-12-26-225030-cmt-utc8--0748ac76c4"><a class="header" href="#更新记录2026-12-26-225030-cmt-utc8--0748ac76c4">更新记录（2026-12-26 22:50:30 CMT (UTC+8) | 0748ac76c4）</a></h2>
+<h3 id="summary-1"><a class="header" href="#summary-1">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-26 22:50:30 CMT (UTC+8)</code></li>
 <li>Base commit: <code>0748ac76c4</code></li>
@@ -249,15 +461,15 @@
 <li>Changed files: <code>1</code></li>
 <li>Total lines: <code>+10 / -4</code></li>
 </ul>
-<h3 id="commit-messages"><a class="header" href="#commit-messages">Commit Messages</a></h3>
+<h3 id="commit-messages-1"><a class="header" href="#commit-messages-1">Commit Messages</a></h3>
 <ul>
 <li><code>0748ac76</code> docs(计算机组成原理): 定稿第二十四章乘法器正文与纸右移动画引用</li>
 </ul>
-<h3 id="index"><a class="header" href="#index">Index</a></h3>
+<h3 id="index-1"><a class="header" href="#index-1">Index</a></h3>
 <ol>
 <li><a href="#f-1859270584-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十四章-乘法器-md-4136157289">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十四章：乘法器.md</a> <code>+10 / -4</code></li>
 </ol>
-<h3 id="diffs"><a class="header" href="#diffs">Diffs</a></h3>
+<h3 id="diffs-1"><a class="header" href="#diffs-1">Diffs</a></h3>
 <p><a id="f-1859270584-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十四章-乘法器-md-4136157289"></a></p>
 <h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十四章乘法器md"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十四章乘法器md">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十四章：乘法器.md</a></h4>
 <details>
@@ -326,7 +538,7 @@ index f1a8e98087..2a2c922b8d 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-26-173611-cmt-utc8--d65686f946"><a class="header" href="#更新记录2026-12-26-173611-cmt-utc8--d65686f946">更新记录（2026-12-26 17:36:11 CMT (UTC+8) | d65686f946）</a></h2>
-<h3 id="summary-1"><a class="header" href="#summary-1">Summary</a></h3>
+<h3 id="summary-2"><a class="header" href="#summary-2">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-26 17:36:11 CMT (UTC+8)</code></li>
 <li>Base commit: <code>d65686f946</code></li>
@@ -334,7 +546,7 @@ index f1a8e98087..2a2c922b8d 100644
 <li>Changed files: <code>1</code></li>
 <li>Total lines: <code>+65 / -52</code></li>
 </ul>
-<h3 id="commit-messages-1"><a class="header" href="#commit-messages-1">Commit Messages</a></h3>
+<h3 id="commit-messages-2"><a class="header" href="#commit-messages-2">Commit Messages</a></h3>
 <ul>
 <li>
 <p><code>d65686f9</code> docs(计算机组成原理): 定稿第二十四章乘法器并补充配图</p>
@@ -356,11 +568,11 @@ index f1a8e98087..2a2c922b8d 100644
 </blockquote>
 </li>
 </ul>
-<h3 id="index-1"><a class="header" href="#index-1">Index</a></h3>
+<h3 id="index-2"><a class="header" href="#index-2">Index</a></h3>
 <ol>
 <li><a href="#f-1036605299-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十四章-乘法器-md-4136157289">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十四章：乘法器.md</a> <code>+65 / -52</code></li>
 </ol>
-<h3 id="diffs-1"><a class="header" href="#diffs-1">Diffs</a></h3>
+<h3 id="diffs-2"><a class="header" href="#diffs-2">Diffs</a></h3>
 <p><a id="f-1036605299-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十四章-乘法器-md-4136157289"></a></p>
 <h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十四章乘法器md-1"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十四章乘法器md-1">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十四章：乘法器.md</a></h4>
 <details>
@@ -544,7 +756,7 @@ index a15ecf1aa6..f1a8e98087 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-26-123645-cmt-utc8--46e3d52e66"><a class="header" href="#更新记录2026-12-26-123645-cmt-utc8--46e3d52e66">更新记录（2026-12-26 12:36:45 CMT (UTC+8) | 46e3d52e66）</a></h2>
-<h3 id="summary-2"><a class="header" href="#summary-2">Summary</a></h3>
+<h3 id="summary-3"><a class="header" href="#summary-3">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-26 12:36:45 CMT (UTC+8)</code></li>
 <li>Base commit: <code>46e3d52e66</code></li>
@@ -552,7 +764,7 @@ index a15ecf1aa6..f1a8e98087 100644
 <li>Changed files: <code>5</code></li>
 <li>Total lines: <code>+290 / -172</code></li>
 </ul>
-<h3 id="commit-messages-2"><a class="header" href="#commit-messages-2">Commit Messages</a></h3>
+<h3 id="commit-messages-3"><a class="header" href="#commit-messages-3">Commit Messages</a></h3>
 <ul>
 <li>
 <p><code>46e3d52e</code> refactor(学海计划/哲学): 定稿总论、哲学的问题与哲学的分支体系三篇</p>
@@ -568,7 +780,7 @@ index a15ecf1aa6..f1a8e98087 100644
 </blockquote>
 </li>
 </ul>
-<h3 id="index-2"><a class="header" href="#index-2">Index</a></h3>
+<h3 id="index-3"><a class="header" href="#index-3">Index</a></h3>
 <ol>
 <li><a href="#f-534279515-src-学习与进步-学海计划-哲学-总论-新增-哲学的问题-md-2385826117">src/学习与进步/学海计划/哲学/总论/【新增】哲学的问题.md</a> <code>+0 / -77</code></li>
 <li><a href="#f-534279515-src-学习与进步-学海计划-哲学-总论-新增-总论-md-1083514546">src/学习与进步/学海计划/哲学/总论/【新增】总论.md</a> <code>+0 / -77</code></li>
@@ -576,7 +788,7 @@ index a15ecf1aa6..f1a8e98087 100644
 <li><a href="#f-534279515-src-学习与进步-学海计划-哲学-总论-哲学的问题-md-2473750183">src/学习与进步/学海计划/哲学/总论/哲学的问题.md</a> <code>+105 / -0</code></li>
 <li><a href="#f-534279515-src-学习与进步-学海计划-哲学-总论-总论-md-3626394482">src/学习与进步/学海计划/哲学/总论/总论.md</a> <code>+97 / -0</code></li>
 </ol>
-<h3 id="diffs-2"><a class="header" href="#diffs-2">Diffs</a></h3>
+<h3 id="diffs-3"><a class="header" href="#diffs-3">Diffs</a></h3>
 <p><a id="f-534279515-src-学习与进步-学海计划-哲学-总论-新增-哲学的问题-md-2385826117"></a></p>
 <h4 id="src学习与进步学海计划哲学总论新增哲学的问题md"><a class="header" href="#src学习与进步学海计划哲学总论新增哲学的问题md">src/学习与进步/学海计划/哲学/总论/【新增】哲学的问题.md</a></h4>
 <details>
@@ -1135,7 +1347,7 @@ index 0000000000..fc9a8b8227
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-26-060212-cmt-utc8--88c2ec33bb"><a class="header" href="#更新记录2026-12-26-060212-cmt-utc8--88c2ec33bb">更新记录（2026-12-26 06:02:12 CMT (UTC+8) | 88c2ec33bb）</a></h2>
-<h3 id="summary-3"><a class="header" href="#summary-3">Summary</a></h3>
+<h3 id="summary-4"><a class="header" href="#summary-4">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-26 06:02:12 CMT (UTC+8)</code></li>
 <li>Base commit: <code>88c2ec33bb</code></li>
@@ -1143,16 +1355,16 @@ index 0000000000..fc9a8b8227
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+34 / -0</code></li>
 </ul>
-<h3 id="commit-messages-3"><a class="header" href="#commit-messages-3">Commit Messages</a></h3>
+<h3 id="commit-messages-4"><a class="header" href="#commit-messages-4">Commit Messages</a></h3>
 <ul>
 <li><code>88c2ec33</code> 每日一文：今天您施密特了吗 - 刘瑜</li>
 </ul>
-<h3 id="index-3"><a class="header" href="#index-3">Index</a></h3>
+<h3 id="index-4"><a class="header" href="#index-4">Index</a></h3>
 <ol>
 <li><a href="#f-1173606655-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-1173606655-src-阅读-每日一文-今天您施密特了吗-刘瑜-md-3114168600">src/阅读/每日一文/今天您施密特了吗-刘瑜.md</a> <code>+33 / -0</code></li>
 </ol>
-<h3 id="diffs-3"><a class="header" href="#diffs-3">Diffs</a></h3>
+<h3 id="diffs-4"><a class="header" href="#diffs-4">Diffs</a></h3>
 <p><a id="f-1173606655-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd"><a class="header" href="#srcsummarymd">src/SUMMARY.md</a></h4>
 <details>
@@ -1221,7 +1433,7 @@ index 0000000000..99843a983f
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-25-233049-cmt-utc8--eb2311b1a9"><a class="header" href="#更新记录2026-12-25-233049-cmt-utc8--eb2311b1a9">更新记录（2026-12-25 23:30:49 CMT (UTC+8) | eb2311b1a9）</a></h2>
-<h3 id="summary-4"><a class="header" href="#summary-4">Summary</a></h3>
+<h3 id="summary-5"><a class="header" href="#summary-5">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-25 23:30:49 CMT (UTC+8)</code></li>
 <li>Base commit: <code>eb2311b1a9</code></li>
@@ -1229,7 +1441,7 @@ index 0000000000..99843a983f
 <li>Changed files: <code>5</code></li>
 <li>Total lines: <code>+106 / -188</code></li>
 </ul>
-<h3 id="commit-messages-4"><a class="header" href="#commit-messages-4">Commit Messages</a></h3>
+<h3 id="commit-messages-5"><a class="header" href="#commit-messages-5">Commit Messages</a></h3>
 <ul>
 <li>
 <p><code>eb2311b1</code> refactor(学海计划/哲学): 重写哲学的分支体系 5 篇，平衡抽象与具体并去除官腔</p>
@@ -1239,7 +1451,7 @@ index 0000000000..99843a983f
 </blockquote>
 </li>
 </ul>
-<h3 id="index-4"><a class="header" href="#index-4">Index</a></h3>
+<h3 id="index-5"><a class="header" href="#index-5">Index</a></h3>
 <ol>
 <li><a href="#f-1301823108-src-学习与进步-学海计划-哲学-总论-哲学的分支体系-伦理学-md-631280546">src/学习与进步/学海计划/哲学/总论/哲学的分支体系/伦理学.md</a> <code>+21 / -29</code></li>
 <li><a href="#f-1301823108-src-学习与进步-学海计划-哲学-总论-哲学的分支体系-其他应用领域-md-762517127">src/学习与进步/学海计划/哲学/总论/哲学的分支体系/其他应用领域.md</a> <code>+23 / -29</code></li>
@@ -1247,7 +1459,7 @@ index 0000000000..99843a983f
 <li><a href="#f-1301823108-src-学习与进步-学海计划-哲学-总论-哲学的分支体系-认识论-md-1953803078">src/学习与进步/学海计划/哲学/总论/哲学的分支体系/认识论.md</a> <code>+20 / -60</code></li>
 <li><a href="#f-1301823108-src-学习与进步-学海计划-哲学-总论-哲学的分支体系-逻辑学-md-3532710367">src/学习与进步/学海计划/哲学/总论/哲学的分支体系/逻辑学.md</a> <code>+20 / -32</code></li>
 </ol>
-<h3 id="diffs-4"><a class="header" href="#diffs-4">Diffs</a></h3>
+<h3 id="diffs-5"><a class="header" href="#diffs-5">Diffs</a></h3>
 <p><a id="f-1301823108-src-学习与进步-学海计划-哲学-总论-哲学的分支体系-伦理学-md-631280546"></a></p>
 <h4 id="src学习与进步学海计划哲学总论哲学的分支体系伦理学md"><a class="header" href="#src学习与进步学海计划哲学总论哲学的分支体系伦理学md">src/学习与进步/学海计划/哲学/总论/哲学的分支体系/伦理学.md</a></h4>
 <details>
@@ -1764,7 +1976,7 @@ index ffae6c1b7e..fa7e4ebbc7 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-25-195753-cmt-utc8--119fb1fc38"><a class="header" href="#更新记录2026-12-25-195753-cmt-utc8--119fb1fc38">更新记录（2026-12-25 19:57:53 CMT (UTC+8) | 119fb1fc38）</a></h2>
-<h3 id="summary-5"><a class="header" href="#summary-5">Summary</a></h3>
+<h3 id="summary-6"><a class="header" href="#summary-6">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-25 19:57:53 CMT (UTC+8)</code></li>
 <li>Base commit: <code>119fb1fc38</code></li>
@@ -1772,11 +1984,11 @@ index ffae6c1b7e..fa7e4ebbc7 100644
 <li>Changed files: <code>23</code></li>
 <li>Total lines: <code>+71 / -71</code></li>
 </ul>
-<h3 id="commit-messages-5"><a class="header" href="#commit-messages-5">Commit Messages</a></h3>
+<h3 id="commit-messages-6"><a class="header" href="#commit-messages-6">Commit Messages</a></h3>
 <ul>
 <li><code>119fb1fc</code> 更新计算机组成原理第1-23章正文配图路径</li>
 </ul>
-<h3 id="index-5"><a class="header" href="#index-5">Index</a></h3>
+<h3 id="index-6"><a class="header" href="#index-6">Index</a></h3>
 <ol>
 <li><a href="#f-1283352699-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第一章-计算机的历史-md-2897493843">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第一章：计算机的历史.md</a> <code>+2 / -2</code></li>
 <li><a href="#f-1283352699-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第七章-简单逻辑门-md-3354075707">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第七章：简单逻辑门.md</a> <code>+5 / -5</code></li>
@@ -1802,7 +2014,7 @@ index ffae6c1b7e..fa7e4ebbc7 100644
 <li><a href="#f-1283352699-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第十章-半加器-md-1244496001">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第十章：半加器.md</a> <code>+2 / -2</code></li>
 <li><a href="#f-1283352699-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第四章-数据的大小与单位-md-241945858">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第四章：数据的大小与单位.md</a> <code>+3 / -3</code></li>
 </ol>
-<h3 id="diffs-5"><a class="header" href="#diffs-5">Diffs</a></h3>
+<h3 id="diffs-6"><a class="header" href="#diffs-6">Diffs</a></h3>
 <p><a id="f-1283352699-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第一章-计算机的历史-md-2897493843"></a></p>
 <h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第一章计算机的历史md"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第一章计算机的历史md">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第一章：计算机的历史.md</a></h4>
 <details>
@@ -2696,7 +2908,7 @@ index 8163054272..bd9c90b620 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-25-195215-cmt-utc8--47dc4d8179"><a class="header" href="#更新记录2026-12-25-195215-cmt-utc8--47dc4d8179">更新记录（2026-12-25 19:52:15 CMT (UTC+8) | 47dc4d8179）</a></h2>
-<h3 id="summary-6"><a class="header" href="#summary-6">Summary</a></h3>
+<h3 id="summary-7"><a class="header" href="#summary-7">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-25 19:52:15 CMT (UTC+8)</code></li>
 <li>Base commit: <code>47dc4d8179</code></li>
@@ -2704,15 +2916,15 @@ index 8163054272..bd9c90b620 100644
 <li>Changed files: <code>1</code></li>
 <li>Total lines: <code>+36 / -34</code></li>
 </ul>
-<h3 id="commit-messages-6"><a class="header" href="#commit-messages-6">Commit Messages</a></h3>
+<h3 id="commit-messages-7"><a class="header" href="#commit-messages-7">Commit Messages</a></h3>
 <ul>
 <li><code>47dc4d81</code> 第二十一章：寄存器补充正文配图与改写</li>
 </ul>
-<h3 id="index-6"><a class="header" href="#index-6">Index</a></h3>
+<h3 id="index-7"><a class="header" href="#index-7">Index</a></h3>
 <ol>
 <li><a href="#f-1945462074-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十一章-寄存器-md-3920396267">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十一章：寄存器.md</a> <code>+36 / -34</code></li>
 </ol>
-<h3 id="diffs-6"><a class="header" href="#diffs-6">Diffs</a></h3>
+<h3 id="diffs-7"><a class="header" href="#diffs-7">Diffs</a></h3>
 <p><a id="f-1945462074-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十一章-寄存器-md-3920396267"></a></p>
 <h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十一章寄存器md-1"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十一章寄存器md-1">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十一章：寄存器.md</a></h4>
 <details>
@@ -2840,7 +3052,7 @@ index d7d3e79d12..54225680ea 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-25-194528-cmt-utc8--9385827480"><a class="header" href="#更新记录2026-12-25-194528-cmt-utc8--9385827480">更新记录（2026-12-25 19:45:28 CMT (UTC+8) | 9385827480）</a></h2>
-<h3 id="summary-7"><a class="header" href="#summary-7">Summary</a></h3>
+<h3 id="summary-8"><a class="header" href="#summary-8">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-25 19:45:28 CMT (UTC+8)</code></li>
 <li>Base commit: <code>9385827480</code></li>
@@ -2848,7 +3060,7 @@ index d7d3e79d12..54225680ea 100644
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+87 / -76</code></li>
 </ul>
-<h3 id="commit-messages-7"><a class="header" href="#commit-messages-7">Commit Messages</a></h3>
+<h3 id="commit-messages-8"><a class="header" href="#commit-messages-8">Commit Messages</a></h3>
 <ul>
 <li>
 <p><code>93858274</code> 第二十二章：累加器补充正文配图与改写</p>
@@ -2860,12 +3072,12 @@ index d7d3e79d12..54225680ea 100644
 <p><code>6f7eba33</code> 第二十三章：状态机补充正文配图</p>
 </li>
 </ul>
-<h3 id="index-7"><a class="header" href="#index-7">Index</a></h3>
+<h3 id="index-8"><a class="header" href="#index-8">Index</a></h3>
 <ol>
 <li><a href="#f-712281381-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十三章-状态机-md-3345443926">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十三章：状态机.md</a> <code>+51 / -31</code></li>
 <li><a href="#f-712281381-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十二章-累加器-md-3531344563">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十二章：累加器.md</a> <code>+36 / -45</code></li>
 </ol>
-<h3 id="diffs-7"><a class="header" href="#diffs-7">Diffs</a></h3>
+<h3 id="diffs-8"><a class="header" href="#diffs-8">Diffs</a></h3>
 <p><a id="f-712281381-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十三章-状态机-md-3345443926"></a></p>
 <h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十三章状态机md-1"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十三章状态机md-1">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十三章：状态机.md</a></h4>
 <details>
@@ -3142,7 +3354,7 @@ index f71ed226e5..f13ffc8a60 100644
 <!-- LAST_UPDATED_ENTRY_END -->
 <!-- LAST_UPDATED_ENTRY_START -->
 <h2 id="更新记录2026-12-25-180202-cmt-utc8--8a198011cf"><a class="header" href="#更新记录2026-12-25-180202-cmt-utc8--8a198011cf">更新记录（2026-12-25 18:02:02 CMT (UTC+8) | 8a198011cf）</a></h2>
-<h3 id="summary-8"><a class="header" href="#summary-8">Summary</a></h3>
+<h3 id="summary-9"><a class="header" href="#summary-9">Summary</a></h3>
 <ul>
 <li>Generated at: <code>2026-12-25 18:02:02 CMT (UTC+8)</code></li>
 <li>Base commit: <code>8a198011cf</code></li>
@@ -3150,16 +3362,16 @@ index f71ed226e5..f13ffc8a60 100644
 <li>Changed files: <code>2</code></li>
 <li>Total lines: <code>+18 / -0</code></li>
 </ul>
-<h3 id="commit-messages-8"><a class="header" href="#commit-messages-8">Commit Messages</a></h3>
+<h3 id="commit-messages-9"><a class="header" href="#commit-messages-9">Commit Messages</a></h3>
 <ul>
 <li><code>8a198011</code> 每日一文：死亡与排场 - 米兰·昆德拉</li>
 </ul>
-<h3 id="index-8"><a class="header" href="#index-8">Index</a></h3>
+<h3 id="index-9"><a class="header" href="#index-9">Index</a></h3>
 <ol>
 <li><a href="#f-4146159709-src-summary-md-3501257646">src/SUMMARY.md</a> <code>+1 / -0</code></li>
 <li><a href="#f-4146159709-src-阅读-每日一文-死亡与排场-米兰-昆德拉-md-1220578310">src/阅读/每日一文/死亡与排场-米兰·昆德拉.md</a> <code>+17 / -0</code></li>
 </ol>
-<h3 id="diffs-8"><a class="header" href="#diffs-8">Diffs</a></h3>
+<h3 id="diffs-9"><a class="header" href="#diffs-9">Diffs</a></h3>
 <p><a id="f-4146159709-src-summary-md-3501257646"></a></p>
 <h4 id="srcsummarymd-1"><a class="header" href="#srcsummarymd-1">src/SUMMARY.md</a></h4>
 <details>
@@ -3206,80 +3418,6 @@ index 0000000000..430ac73a74
 +　　许多与谢林同代的大作家也都有过死亡、战争、恐怖、酷刑、流放的经验。但是这些可怕的经验，他们是在边界的另一边经历的，在正义的那一边，在未来战胜者的那一边，或是顶着光环的受害者（他们遭受某种不正义的残害）的那一边，简而言之，就是在光荣的那一边。“排场”，这种想要让人看见的自我满足，是那么自然而然地出现在他们所有的行为举止当中，因此他们无法察觉，也无法评断。可是谢林有二十年的时间和那些被定罪、被蔑视的人们同在，他在历史的垃圾桶里，他是罪人里的罪人。他周遭的一切被削减至静默，他是唯一发生诉说这种极其特殊经验的人——在这经验里，人们完全（被）没收了生命的排场。
 +
 +　　这经验让他得以不将虚荣视为一种缺陷，而是一种与人共存的特质，虚荣永远不会离弃人而去，即使在临终之际；而在这无法根绝的人类排场的背景前面，这经验让他看见一只母狗死去的庄严美丽。
-
-</code></pre>
-</details>
-<!-- LAST_UPDATED_ENTRY_END -->
-<!-- LAST_UPDATED_ENTRY_START -->
-<h2 id="更新记录2026-12-24-192021-cmt-utc8--4a44c26d24"><a class="header" href="#更新记录2026-12-24-192021-cmt-utc8--4a44c26d24">更新记录（2026-12-24 19:20:21 CMT (UTC+8) | 4a44c26d24）</a></h2>
-<h3 id="summary-9"><a class="header" href="#summary-9">Summary</a></h3>
-<ul>
-<li>Generated at: <code>2026-12-24 19:20:21 CMT (UTC+8)</code></li>
-<li>Base commit: <code>4a44c26d24</code></li>
-<li>Diff source: <code>9008924029b561cf50310521ee8e7af11e55f95a..4a44c26d240d9dd319d2e5f5f62f4f8db608ed0a</code></li>
-<li>Changed files: <code>1</code></li>
-<li>Total lines: <code>+10 / -2</code></li>
-</ul>
-<h3 id="commit-messages-9"><a class="header" href="#commit-messages-9">Commit Messages</a></h3>
-<ul>
-<li><code>4a44c26d</code> 第二十章：触发器补充正文配图</li>
-</ul>
-<h3 id="index-9"><a class="header" href="#index-9">Index</a></h3>
-<ol>
-<li><a href="#f-2660990326-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十章-触发器-md-145588725">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十章：触发器.md</a> <code>+10 / -2</code></li>
-</ol>
-<h3 id="diffs-9"><a class="header" href="#diffs-9">Diffs</a></h3>
-<p><a id="f-2660990326-src-学习与进步-计算机科学极简入门指南-计算机组成原理-第二十章-触发器-md-145588725"></a></p>
-<h4 id="src学习与进步计算机科学极简入门指南计算机组成原理第二十章触发器md-1"><a class="header" href="#src学习与进步计算机科学极简入门指南计算机组成原理第二十章触发器md-1">src/学习与进步/计算机科学极简入门指南/计算机组成原理/第二十章：触发器.md</a></h4>
-<details>
-<summary><code>+10 / -2</code> Click to expand diff</summary>
-<pre><code class="language-diff">diff --git "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md" "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
-index c21abf7a7f..9df45813a6 100644
---- "a/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
-+++ "b/src/\345\255\246\344\271\240\344\270\216\350\277\233\346\255\245/\350\256\241\347\256\227\346\234\272\347\247\221\345\255\246\346\236\201\347\256\200\345\205\245\351\227\250\346\214\207\345\215\227/\350\256\241\347\256\227\346\234\272\347\273\204\346\210\220\345\216\237\347\220\206/\347\254\254\344\272\214\345\215\201\347\253\240\357\274\232\350\247\246\345\217\221\345\231\250.md"
-@@ -32,6 +32,8 @@
- 
- 　　问题在于：锁存器是 **电平敏感** 的——它看的是“使能是高还是低”；而我们想要的是 **边沿敏感**：只看“时钟有没有跳变”这一瞬间。电平敏感和边沿敏感，截然不同。单靠一个锁存器，改不出来。
- 
-+![同一组时钟和输入下，D 锁存器在高电平期间持续跟随 D 的波动，而触发器的 Q 只在上升沿更新](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/为什么不能把时钟直接接给D锁存器.png)
-+
- ### 一个锁存器做不到，那就用两个
- 
- 　　回头想想：锁存器之所以“透明”，是因为在使能期间，它一直把输入放行到输出。那么换一个思路—— **在它放行的时候，把后面死死挡住；等它挡住的时候，再把后面放开。** 从外面看，是不是就只剩下“交接的那一瞬间”了？
-@@ -48,6 +50,8 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
- 
- 　　注意两者的使能正好相反： **一个开门时，另一个必定关门。** 这样串起来的两级，整体上就不再是“电平敏感”的了。
- 
-+![主从两级锁存器的相反相位时钟连接，以及一个周期内 M 与 Q 的四阶段变化](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/主从两级如何把透明压缩成边沿.png)
-+
- ### 跟着时钟走一遍
- 
- 　　把时钟从低到高再走一圈，看看 Q 到底在什么时候变：
-@@ -61,10 +65,12 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
- 
- 　　看第一行：`CLK = 0` 时，从锁存器关着门，所以 Q 不动；与此同时，主锁存器正偷偷跟着 D。到了 **上升沿**，主锁存器“啪”地一下闭上——它把刚刚（边沿前一刻）D 的值锁住，而从锁存器这时打开，把这个值送到 Q。 **于是 Q 只在上升沿更新，且更新的正是边沿前站稳的那个 D。**
- 
--　　这正好应证上一章的结论： **D 必须在边沿前稳定一小段时间（建立时间），再在边沿后稳定一小段时间（保持时间）。** 主锁存器锁住的，就是这个早已站稳的 D；如果 D 恰好在边沿附近跳变，主锁存器锁到的就是“没站稳”的值，结果便不可靠。
-+　　这正好印证上一章的结论： **D 必须在边沿前稳定一小段时间（建立时间），再在边沿后稳定一小段时间（保持时间）。** 主锁存器锁住的，就是这个早已站稳的 D；如果 D 恰好在边沿附近跳变，主锁存器锁到的就是“没站稳”的值，结果便不可靠。
- 
- 　　**主锁存器负责在边沿“拍照”，从锁存器负责把这张照片一直举在 Q 上。** 两级反相开合，把“开门的时间”从一整段，收窄成了一个点。
- 
-+![时序动图：主级在低电平跟随 D、在上升沿冻结 M，从级把主级冻结的 M 送到 Q](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/主从触发器怎样按边沿采样.gif)
-+
-  **思考题 1** 
- 
- &gt; 　　主从结构里，两级锁存器为什么要用相反相位的时钟？如果两级用同一个时钟，会怎样？
-@@ -103,7 +109,9 @@ D ──&gt; [ 主锁存器 ] ──&gt; [ 从锁存器 ] ──&gt; Q
- 
- 　　**“算”发生在周期里，“交”发生在边沿上。** 时间被整齐地切成一拍一拍，每一步都踩在点子上，这正是时钟想要的效果；把它落到电路上的，就是触发器。
- 
-- **思考题 2** 
-+![三级串联对照：锁存器链在半拍透明窗口内被连穿改写，触发器链每拍只推进一级](https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/锁存器链的穿透与触发器的节拍交接.png)
-+
-+ **思考题 2**
- 
- &gt; 　　把时钟直接接到 D 锁存器的使能端，能得到“只在边沿更新”的效果吗？这样的锁存器拿去做多步计算，又会出什么问题？
- 
 
 </code></pre>
 </details>
