@@ -251,7 +251,7 @@
 <p>　　先等等。小学列竖式算 <code>3 × 255</code> 的时候，我们好像也没写过两百五十五行的 3。</p>
 <h3 id="竖式里为什么要错开一位"><a class="header" href="#竖式里为什么要错开一位">竖式里为什么要错开一位</a></h3>
 <p>　　算 <code>3 × 25</code>，乘到十位上的 2，算出来的 6 要往左挪一位。写在十位上，它值 60。二进制的乘法也可以这么干，而且连乘法口诀表都省了。乘以 0 得 0，乘以 1 得原数。完了。</p>
-<p>　　先算个简单的，算 <code>3 × 5</code>。把 5 写成 <code>0101</code>，从左向右，四位各值 8、4、2、1 份。拿 3 去乘，备选的四行就有了。因为从左向右四位各值 8、4、2、1 份，所以实际上加进来的值是 24、12、6、3（因为是 3 × 8 份、3 × 4 份、3 × 2 份、3 × 1 份）</p>
+<p>　　先算 <code>3 × 25</code> 个位上的 5，也就是先算 <code>3 × 5</code>。十进制里一下就乘出来了，二进制里要把 <code>5</code> 补成 4 位 <code>0101</code> 来看。四位从低到高位权依次是 1、2、4、8，拿 3 去乘，对应的四行移位候选就是 3、6、12、24。不过每行到底加不加进来，还得看乘数那一位写的是 1 还是 0。</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -276,6 +276,7 @@
 <p>　　能不能只给被乘数留 4 位，另给积留 8 位？试试 <code>3 × 8</code>。</p>
 </blockquote>
 <h3 id="让乘数也动起来"><a class="header" href="#让乘数也动起来">让乘数也动起来</a></h3>
+<p>　　上面把 25 的个位 5，<code>3 × 5</code> 这一块算完了。接下来该算 <code>3 × 2</code> 了。不过注意，这个 2 在十位上（位权是 10），所以实际上是 <code>3 × 20</code>。说起来有点绕，直接看竖式。</p>
 <p>　　刚才我们一直盯着被乘数 3，看它怎么往左挪。现在把前面那道 <code>3 × 25</code> 的竖式写全，看看乘数 <code>25</code> 是怎么用的。</p>
 <pre><code class="language-text">     3
 ×   25
@@ -285,14 +286,15 @@
 ------
     75
 </code></pre>
-<p>　　拿手指点着个位上的 5，算完 <code>3 × 5</code>，再把手指往左挪一格，点着十位上的 2。这个 2 表示两个十，所以第二行算的是 <code>30 × 2</code>。</p>
+<p>　　拿手指点着个位上的 5，算完 <code>3 × 5</code>，再把手指往左挪一格，点着十位上的 2。这个 2 表示两个十，本来要算 <code>3 × 20</code>；我们看看下面怎么把这份“十”挪到被乘数身上，改算 <code>30 × 2</code>。</p>
 <p>　　我们手指可以往左挪一格，我们当然知道。但是机器怎么知道？而且万一乘数非常大，不是 25，而是 926494 呢？机器该怎么移动到那个位置上呢（比如万位上的 2）？</p>
 <p>　　换个思路，要是 <strong>手指不动，把纸往右挪一格呢？</strong></p>
 <p>　　原来指着 5 的地方，现在正好指着 2。把用过的 5 划掉，乘数就只剩下 2 了。可这时要是还拿 3 去乘 2，十位上的那个“十”不就丢了吗？</p>
-<p>　　别忘了，乘数 <code>25</code> 右移一位的同时，被乘数 <code>3</code> 也要左移一位，变成 30。那个“十”跑到 3 这边来了，第二行照旧算出 <code>30 × 2 = 60</code>，而不是原来的 <code>3 × 20 = 60</code>。无非是十的权重从乘数变成了被乘数，效果一样，变通一下嘛。</p>
+<p>　　别忘了，乘数 <code>25</code> 右移一位的同时，被乘数 <code>3</code> 也要左移一位，变成 30。那个“十”跑到 3 这边来了，第二行照旧算出 <code>30 × 2 = 60</code>，和原来的 <code>3 × 20 = 60</code> 结果一模一样。无非是十的权重从乘数搬到了被乘数，效果一样，变通一下嘛。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/手指不动把纸往右挪一格.gif" alt="手指不动把纸往右挪一格的动画：手指固定在读数位不动，乘数纸条右移一格使 5 划掉、2 来到手指下，被乘数同时左移一格由 3 变 30，「十」的权重从乘数搬到被乘数，第二行仍是 30 × 2 = 60，合计 75；最后对应到固定在 Q₀ 的读数线"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/手指不动把纸往右挪一格.gif" alt="手指不动把纸往右挪一格的动画：手指固定在读数位不动，乘数纸条右移一格使 5 划掉、2 来到手指下，被乘数同时左移一格由 3 变 30，「十」的权重从乘数搬到被乘数，第二行仍是 30 × 2 = 60，合计 75；最后对应到固定在 Q₀ 的读数线"></span></label></p>
 <p>　　换回二进制，更简单了。手指就是接在乘数最低位 <code>Q₀</code> 上的那根线。我们也就焊死了这根线，只乘这一位。算 <code>3 × 5</code>，乘数写成 <code>0101</code>。第一拍，<code>Q₀</code> 读到 1，加上 3。</p>
 <p>　　上升沿一到，乘数右移一位，高位补 0，<code>0101</code> 变成 <code>0010</code>。被乘数同时左移一位。十进制里左移一位是乘 10，二进制里是乘 2，所以 3 变成了 6。这时同一根线读到的是 0，跳过 6。再挪一次，读到 1，加上 12。</p>
-<p>　　当然，乘数也可以原地不动，接一个四选一的多路选择器，每拍换一位来读（但是弊端呢？像我们之前说的，万一乘数是 128 位呢？岂不是要一个 128 选 1 的多路选择器？）。</p>
+<p>　　当然，乘数也可以原地不动，接一个四选一的多路选择器，每拍换一位来读；只是位数一多选择器就得跟着变大，128 位乘数就得配一个 128 选 1 的多路选择器。</p>
 <p>　　我们这里让乘数右移，计算期间就可以一直用 <code>Q₀</code> 控制累加器的写使能。读到 <code>1</code> 就收下新算出的和，读到 <code>0</code> 就保留原值。</p>
 <div class="table-wrapper">
 <table>
@@ -309,6 +311,7 @@
 </div>
 <p>　　第二拍，累加器没写，两个移位寄存器可都动了。三只寄存器在同一个上升沿收下各自的新值，加法器用的是边沿前的数。</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/乘法器四拍边移边加.gif" alt="乘法器四拍计算 3 乘 5 的动画：被乘数左移、乘数右移补 0，最低位接累加器写使能，第二拍累加器保持 3 而两个移位寄存器照常移动，四拍后得到 15"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/乘法器四拍边移边加.gif" alt="乘法器四拍计算 3 乘 5 的动画：被乘数左移、乘数右移补 0，最低位接累加器写使能，第二拍累加器保持 3 而两个移位寄存器照常移动，四拍后得到 15"></span></label></p>
+<p>　　这样的话就简单了，无论是 <code>3 × 5</code> 还是 <code>13 × 9</code>，只要把乘数和被乘数都表示成 4 位二进制，被乘数往左移，乘数往右移，加起来就好了。</p>
 <p>　　状态机先装入两个数、清空累加器，接着依次走过四个计算状态，最后停在完成状态。上一章的两位编号不够用了，添一只触发器，三位就能区分八种状态。这个电路就是一台 <strong>乘法器</strong>（multiplier）。</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/状态机怎样指挥乘法.png" alt="乘法器状态机：000 装入并清零，001 到 100 四个计算状态依次执行，101 完成并保持；三位状态寄存器可区分八种状态，写窗口只在计算状态开放"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter24/状态机怎样指挥乘法.png" alt="乘法器状态机：000 装入并清零，001 到 100 四个计算状态依次执行，101 完成并保持；三位状态寄存器可区分八种状态，写窗口只在计算状态开放"></span></label></p>
 <p><strong>思考题 2</strong></p>
