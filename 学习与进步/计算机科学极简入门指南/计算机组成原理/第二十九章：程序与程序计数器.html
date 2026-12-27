@@ -243,57 +243,67 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>程序是一串按顺序执行的指令</li>
-<li>程序计数器 PC 保存下一条指令的地址</li>
-<li>顺序执行时 PC 加一，跳转时 PC 改成目标地址</li>
+<li>程序计数器保存下一次取指用的地址</li>
+<li>顺序执行时按指令长度前进，跳转时改写这个地址</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　把上一章的那些命令，依次放进存储器：</p>
+<p>　　读完地址 0，下一次应该读哪里？</p>
+<p>　　要是你答 1，漏了一步。第 0 格写着 <code>LOAD A, [20]</code>，还得去地址 20 把 3 读回来。可要是顺着 20 往下走，下一条指令就得去地址 21 找了。那里躺着一个 5。</p>
+<h3 id="单留一个地方记住-1"><a class="header" href="#单留一个地方记住-1">单留一个地方记住 1</a></h3>
+<p>　　我们给机器添一个 8 位寄存器，专门记下次去哪里取指令，叫 <strong>程序计数器</strong>（PC，Program Counter）。把要做的事按顺序写成指令，放进存储器，就有了一段 <strong>程序</strong>（program）。</p>
+<p>　　先让 <code>PC = 0</code>。每取回一条指令，就顺手用一个小加法器把 <code>PC</code> 加 1。执行指令时，存储器的地址尽管换，<code>PC</code> 留着别动。</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: center">地址</th><th style="text-align: left">指令</th></tr>
+<tr><th>取指用的地址</th><th>取回来的指令</th><th>取完后的 PC</th><th>执行时另访问的地址</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: center">0</td><td style="text-align: left">读取地址 20 到 A</td></tr>
-<tr><td style="text-align: center">1</td><td style="text-align: left">读取地址 21 到 B</td></tr>
-<tr><td style="text-align: center">2</td><td style="text-align: left">A 与 B 相加</td></tr>
-<tr><td style="text-align: center">3</td><td style="text-align: left">把结果写到地址 22</td></tr>
+<tr><td>0</td><td><code>LOAD A, [20]</code></td><td>1</td><td>读 20</td></tr>
+<tr><td>1</td><td><code>LOAD B, [21]</code></td><td>2</td><td>读 21</td></tr>
+<tr><td>2</td><td><code>ADD R, A, B</code></td><td>3</td><td>无</td></tr>
+<tr><td>3</td><td><code>STORE [22], R</code></td><td>4</td><td>写 22</td></tr>
+<tr><td>4</td><td><code>HALT</code></td><td>5</td><td>停止取指</td></tr>
 </tbody>
 </table>
 </div>
-<p>　　这一串排好队的指令，就是<strong>程序</strong>（program）。</p>
-<h3 id="指向下一条指令"><a class="header" href="#指向下一条指令">指向下一条指令</a></h3>
-<p>　　可是指令安静地躺在存储器里，谁来告诉机器“现在执行哪一条”？</p>
-<p>　　这就需要一根手指。我们增加一个专用寄存器，叫作<strong>程序计数器</strong>（PC，Program Counter），专门保存“下一条要执行的指令的地址”。开机时把 PC 清成 0，机器就这样循环工作：</p>
-<ol>
-<li>按 PC 给出的地址取出指令</li>
-<li>把 PC 加一，指向下一条</li>
-<li>执行刚才取出的指令</li>
-<li>回到第 1 步</li>
-</ol>
-<p>　　取完地址 0，PC 变成 1；取完地址 1，又变成 2。只要时钟继续，机器就会沿着程序一路自动走下去。这条“取指、执行、再取下一条”的循环，就是计算机最核心的心跳。</p>
-<h3 id="不总是往下走"><a class="header" href="#不总是往下走">不总是往下走</a></h3>
-<p>　　顺序执行只能完成一条直路。可我们想要“如果结果为零就结束”，或者“没有算完就再来一轮”，这些都需要让程序能够改变行走的路线。</p>
-<p>　　办法是允许指令<strong>修改 PC</strong>。例如一条“若 Z = 1，跳到地址 8”的指令：条件成立，就把 8 写进 PC；不成立，PC 就保持原来已经加一的值。</p>
-<p>　　循环也不过如此——把 PC 改回一个较小的地址，程序就绕了回来。<strong>重复并不是指令天生会做的事，而是跳转把 PC 反复指回开头造成的。</strong></p>
-<p>　　还记得那些状态标志吗？它们在这里终于发挥作用：ALU 只负责产生 Z，而跳转指令负责根据 Z 选择下一条路。运算和判断，就此接上了。</p>
-<h3 id="谁完成这些小动作"><a class="header" href="#谁完成这些小动作">谁完成这些小动作</a></h3>
-<p>　　PC 会指出地址，但“读取指令”“PC 加一”“执行”“写回”这些控制信号，仍然要有人发出。下一章，我们造出那个按时钟逐步发号施令的部件。</p>
+<p>　　最后一行是新添的。约定 <code>1111 00000000</code> 表示停机（<code>HALT</code>）。否则写完答案，机器还会兴冲冲地把后面那格也拿来当指令。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/程序计数器PC保存下一次取指的地址.png" alt="PC 保存下一次取指的地址：8 位程序计数器 PC 专记下次取指地址，取指时 PC 指向地址 0 读回 LOAD A, 地址20（0001 00010100）后 PC 加 1 变成 1；执行时按指令低 8 位另访地址 20 读出数值 3 送进 A，PC 保持 1 不动；地址 0~4 依次是 LOAD A, 地址20、LOAD B, 地址21、ADD R,A,B、STORE 地址22,R、HALT（1111 00000000），停机后不再取指"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/程序计数器PC保存下一次取指的地址.png" alt="PC 保存下一次取指的地址：8 位程序计数器 PC 专记下次取指地址，取指时 PC 指向地址 0 读回 LOAD A, 地址20（0001 00010100）后 PC 加 1 变成 1；执行时按指令低 8 位另访地址 20 读出数值 3 送进 A，PC 保持 1 不动；地址 0~4 依次是 LOAD A, 地址20、LOAD B, 地址21、ADD R,A,B、STORE 地址22,R、HALT（1111 00000000），停机后不再取指"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　一个循环结束后，若机器忘了把 PC 改回循环开头，会发生什么？</p>
+<p>　　假如沿用每格 8 位的存储器，一条指令拆成两格放，第一条从地址 0 开始，第三条从哪里开始？</p>
 </blockquote>
+<h3 id="想再算一遍"><a class="header" href="#想再算一遍">想再算一遍</a></h3>
+<p>　　执行完地址 3 的指令，答案已经写进了第 22 格。接下来要是想再算一遍，就得从地址 0 重新取指。可照刚才的规则，取完地址 4 的指令，<code>PC</code> 会顺着走到 5。怎么让下一次取指回到 0？</p>
+<p>　　把地址 4 的 <code>HALT</code> 换成 <code>JMP 0</code>。我们约定高 4 位 <code>0101</code> 表示“把低 8 位写进 <code>PC</code>”，低 8 位就填要去的地址 <code>00000000</code>。跟着这条指令走一遍。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>走到哪一步</th><th>机器做什么</th><th>这一步结束时的 PC</th></tr>
+</thead>
+<tbody>
+<tr><td>取指</td><td>从地址 4 取回 <code>JMP 0</code>，照常把 <code>PC</code> 加 1</td><td>5</td></tr>
+<tr><td>执行</td><td>把指令低 8 位里的目标地址 0 写进 <code>PC</code></td><td>0</td></tr>
+<tr><td>再次取指</td><td>从地址 0 取回 <code>LOAD A, [20]</code>，再把 <code>PC</code> 加 1</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　下次取指用的是执行之后留下的 <code>PC</code>，所以机器会去地址 0。这样改写下一次取指的地址，叫 <strong>跳转</strong>（jump）。机器接着做完地址 0 到 3 的指令，又会遇到同一条 <code>JMP 0</code>，于是又从头算一遍。只要两个加数一直是 3 和 5，它每轮都会算出 8。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/跳转怎样改写下一次取指的地址.png" alt="跳转怎样改写下一次取指的地址：把地址 4 的 HALT 换成 JMP 0（0101 00000000）；取指时按 PC=4 取回 JMP 0，照常把 PC 加 1 变成 5；执行时把低 8 位的目标地址 0 写进 PC，覆盖 5，留下 PC=0；再次取指按执行后的 PC=0 取回 LOAD A, 地址20，PC 变 1，接着顺序走完 0~4 又遇同一条 JMP 0，只要加数还是 3 和 5，每轮都算出 8"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/跳转怎样改写下一次取指的地址.png" alt="跳转怎样改写下一次取指的地址：把地址 4 的 HALT 换成 JMP 0（0101 00000000）；取指时按 PC=4 取回 JMP 0，照常把 PC 加 1 变成 5；执行时把低 8 位的目标地址 0 写进 PC，覆盖 5，留下 PC=0；再次取指按执行后的 PC=0 取回 LOAD A, 地址20，PC 变 1，接着顺序走完 0~4 又遇同一条 JMP 0，只要加数还是 3 和 5，每轮都算出 8"></span></label></p>
+<p>　　现在给机器定一个停下来的条件。和为 0 时就停，否则再算一遍。还记得 ALU 上那盏零标志灯吗？地址 2 的加法算完时，除了把和存进 <code>R</code>，我们还用一只触发器把当时的零标志 <code>Z</code> 存下来。和为 0 时存下 <code>1</code>，和为 8 时存下 <code>0</code>。在下一次加法之前，这只触发器一直留着上一次的值。</p>
+<p>　　地址 3 原来是写回答案的指令，这里改放 <code>JZ 5</code>，专门用它来检查刚存下的 <code>Z</code>。约定高 4 位 <code>0110</code> 表示“如果 <code>Z = 1</code>，就把低 8 位里的地址写进 <code>PC</code>”。地址 4 仍放 <code>JMP 0</code>，地址 5 放 <code>HALT</code>。这样，跳到 5 就会停下来。</p>
+<p>　　先用原来的 <code>3 + 5</code> 走一遍。取完地址 3 的 <code>JZ 5</code>，<code>PC</code> 照常加到 4。执行时看到 <code>Z = 0</code>，就让 <code>PC</code> 保持 4。接下来机器从地址 4 取回 <code>JMP 0</code>，又回到开头。 <strong>条件跳转在执行时才检查标志，条件不成立，就沿着取指时留下的顺序地址继续。</strong></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/条件跳转JZ5与零标志Z.png" alt="条件跳转 JZ 5 与零标志 Z：地址 2 的 ADD 算完时把零标志 Z 用触发器存下来（和为 0 存 1，和为 8 存 0）；把地址 3 换成 JZ 5（0110 00000101）、地址 4 放 JMP 0（0101 00000000）、地址 5 放 HALT；用原来的 3+5 走一遍，加法得 8 使 Z=0，取完 JZ 5 后 PC 加到 4，执行时查到 Z=0 就不改写 PC，PC 保持 4，接下来从地址 4 取回 JMP 0；只有 Z=1 时才把低 8 位的 5 写进 PC 去停机"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter29/条件跳转JZ5与零标志Z.png" alt="条件跳转 JZ 5 与零标志 Z：地址 2 的 ADD 算完时把零标志 Z 用触发器存下来（和为 0 存 1，和为 8 存 0）；把地址 3 换成 JZ 5（0110 00000101）、地址 4 放 JMP 0（0101 00000000）、地址 5 放 HALT；用原来的 3+5 走一遍，加法得 8 使 Z=0，取完 JZ 5 后 PC 加到 4，执行时查到 Z=0 就不改写 PC，PC 保持 4，接下来从地址 4 取回 JMP 0；只有 Z=1 时才把低 8 位的 5 写进 PC 去停机"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　“PC 加一”只是顺序取下一条指令的简化说法。如果一条指令占两个存储单元，PC 还应该只加一吗？</p>
+<p>　　沿用刚才的程序，把地址 20 和 21 里的两个加数都换成 0。从 <code>PC = 0</code> 开始，机器会依次去哪些地址取指？</p>
 </blockquote>
+<p>　　回头看第一行，还有个小麻烦。我们把存储器地址从 0 拨到 20，出口马上就要换成 3。刚才那条告诉我们“读到 <code>A</code>”的指令，靠什么留住？</p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>程序是有顺序的一串指令</li>
-<li>PC 保存下一条指令地址</li>
-<li>顺序执行、条件跳转与循环都通过改变 PC 实现</li>
+<li>取指地址和读写数据用的地址可以轮流送到同一个地址口</li>
+<li>本机取完一条指令，PC 先加 1，执行跳转时可以覆盖它</li>
+<li>条件跳转要用运算时保存的标志，停机后不再取指</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -302,9 +312,9 @@
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　PC 会继续指向循环之后的指令，循环只执行一次就离开了。这样本该重复的工作只剩下一遍，结果多半是错的。可见循环的正确性，依赖于每轮结束都把 PC 送回开头。</p>
+<p>　　第一条占 0、1，第二条占 2、3，第三条从 4 开始。按格编址时，每完整取一条，顺序地址前进两格。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　不应该。PC 要指向“下一条指令的地址”，所以应该加上“当前指令占用的单元数”，而不是固定加一。前面为了简单，假设每条指令只占一个单元，才写成加一。真实机器里，这个增量由指令长度决定。</p>
+<p>　　依次是 0、1、2、3、5。加法留下 <code>Z = 1</code>，执行 <code>JZ 5</code> 时把已经变成 4 的 <code>PC</code> 改成 5，跳过了 <code>JMP 0</code>。这个改动也把原来写答案的指令换掉了。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
