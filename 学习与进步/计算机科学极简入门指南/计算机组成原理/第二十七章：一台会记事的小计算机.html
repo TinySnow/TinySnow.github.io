@@ -243,51 +243,79 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>把运算器、寄存器和存储器接起来，机器就能读取、计算、写回</li>
-<li>数据通路决定数据怎么走，控制信号决定何时开门</li>
-<li>目前仍需人逐步拨动控制线</li>
+<li>一个读口可以分两次取数，寄存器留下先读到的数</li>
+<li>结果写到哪里，由写入时的地址决定</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　我们已经拥有两大块：一块会算（运算器），一块会记（存储器）。这一章，把它们接起来。</p>
-<pre><code class="language-text">存储器 ──&gt; 输入寄存器 ──&gt; ALU ──&gt; 结果寄存器
-  ▲                                  │
-  └──────────────────────────────────┘
-</code></pre>
-<p>　　再加上地址线和几个控制开关，这台机器就能完成三种基本动作：</p>
-<ol>
-<li>从指定地址读一个数进寄存器</li>
-<li>让 ALU 对寄存器里的数做运算</li>
-<li>把结果写回指定地址</li>
-</ol>
-<p>　　你会发现，它已经具备了现代计算机最核心的循环雏形：<strong>取数、计算、存回。</strong></p>
-<h3 id="算一次-3--5"><a class="header" href="#算一次-3--5">算一次 <code>3 + 5</code></a></h3>
-<p>　　假设地址 20 保存 3，地址 21 保存 5，我们想把结果写到地址 22：</p>
-<ol>
-<li>地址设为 20，发出读信号，把 3 收进寄存器 A</li>
-<li>地址设为 21，发出读信号，把 5 收进寄存器 B</li>
-<li>ALU 控制码设为加法，把 8 收进结果寄存器</li>
-<li>地址设为 22，发出写信号，把 8 写进存储器</li>
-</ol>
-<p>　　每一步都由时钟边沿整齐地完成。机器已经能读、算、写，而且结果不会在下一步消失——这正是我们折腾了这么多章想要的东西。</p>
-<h3 id="还站着一个忙碌的人"><a class="header" href="#还站着一个忙碌的人">还站着一个忙碌的人</a></h3>
-<p>　　可别急着庆祝。这四步，全靠人在外面拨地址、切控制码、按时钟。换一道题，人又要把这一套重新安排一遍。我们虽然没有亲手做加法，却成了专职指挥员。</p>
-<p>　　问题来了：能不能把“先读 20，再读 21，然后相加，最后写 22”这件事本身，也<strong>编码成数据</strong>，一并放进存储器，让机器自己照着做？</p>
-<p>　　只要这件事成立，人就从每一步的指挥者，退回到“写好一串命令、按一下开始”的角色。这，就是程序。</p>
-<p>　　下一章，我们先发明机器能听懂的第一句话。</p>
+<p>　　上一章结束的时候，我们把 3 存在了地址 20，把 5 存在了地址 21。现在来算 <code>3 + 5</code>。</p>
+<p>　　加法器有两个入口，正好一个接 3，一个接 5。可再看看存储器，它对外只有一个数据出口。先把这组线分成两路，分别接到加法器的两个入口，试试看。</p>
+<p>　　把地址拨到 20，存储器里的多路选择器就把第 20 格的 3 送到出口。顺着线往下看，左边一路送过去的是 3，右边一路送过去的也是 3。加法器算出了 <code>3 + 3 = 6</code>。</p>
+<p>　　好，第一个 3 有了。现在把地址拨到 21，把第二个数 5 送进来。</p>
+<p>　　<code>5 + 5 = 10</code>。</p>
+<p>　　咦，刚才送到第一个入口的 3 呢？</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>拨到的地址</th><th>第 20 格里存着</th><th>第 21 格里存着</th><th>存储器出口</th><th>加法器左边的入口</th><th>加法器右边的入口</th></tr>
+</thead>
+<tbody>
+<tr><td>20</td><td>3</td><td>5</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>21</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　3 还好好地待在第 20 格里。拨到 21，多路选择器就改送第 21 格的 5。可我们只拨了一次地址，怎么连左边也跟着换了？</p>
+<p>　　因为 <strong>把一组线分成两路，只能把同一个数送到两个地方。</strong> 存储器的出口一换，两路跟着一起换。哪怕先让 3 在加法器的入口待上半个小时，一换地址，它照样留不住。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/一个读口分两路为什么不行.png" alt="一个读口分两路为什么不行：上一章把 3 存在地址 20、5 存在地址 21；把存储器唯一的读出口分成两路接加法器两个入口，地址 20 时两路都是 3，得 3+3=6，地址 21 时两路都是 5，得 5+5=10；分线只能把同一个数送到两个地方，出口一换两路跟着一起换"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/一个读口分两路为什么不行.png" alt="一个读口分两路为什么不行：上一章把 3 存在地址 20、5 存在地址 21；把存储器唯一的读出口分成两路接加法器两个入口，地址 20 时两路都是 3，得 3+3=6，地址 21 时两路都是 5，得 5+5=10；分线只能把同一个数送到两个地方，出口一换两路跟着一起换"></span></label></p>
+<h3 id="先把-3-留下来"><a class="header" href="#先把-3-留下来">先把 3 留下来</a></h3>
+<p>　　我们想要的是，去读 5 的时候，左边还能用刚才读到的 3。要把一个数留到下一拍，前面做过什么零件？</p>
+<p>　　寄存器。给 ALU 的两个入口各加一个，左边叫 <code>A</code>，右边叫 <code>B</code>。两只寄存器的入口仍然接在存储器的同一个出口上，但各有各的写使能。先把它们都清零，再拨一次地址。</p>
+<p>　　第一拍，地址拨到 20。两只寄存器的入口都有 3，只打开 <code>A</code> 的写使能。上升沿一到，<code>A</code> 记下 3，<code>B</code> 里还是 0。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/给两个入口各加一只寄存器.png" alt="给两个入口各加一只寄存器：在 ALU 两个入口各加 8 位寄存器 A、B，入口都接存储器同一个读出口 Q，但写使能 WE_A、WE_B 各管各的；先清零，第一拍地址 20 时只打开 WE_A，上升沿让 A 收下 3，B 保持 0"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/给两个入口各加一只寄存器.png" alt="给两个入口各加一只寄存器：在 ALU 两个入口各加 8 位寄存器 A、B，入口都接存储器同一个读出口 Q，但写使能 WE_A、WE_B 各管各的；先清零，第一拍地址 20 时只打开 WE_A，上升沿让 A 收下 3，B 保持 0"></span></label></p>
+<p>　　关掉 <code>A</code> 的写使能，把地址拨到 21。 <strong>先别按时钟，看看 <code>A</code> 的两头。</strong></p>
+<p>　　入口已经是 5 了，因为它接着存储器的出口。出口却还是 3，因为上一个上升沿存进去的是 3。加法器左边接的，恰好是 <code>A</code> 的出口。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/换地址时A的两头不一样.png" alt="换地址时 A 的两头不一样：关掉 WE_A 并把地址拨到 21，先别按时钟，A 的入口 D 随存储器出口立刻变成 5，出口 Q 却还留着上一个上升沿收下的 3；加法器左边接的是 A 的出口，下一拍只需打开 WE_B 收下 5"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/换地址时A的两头不一样.png" alt="换地址时 A 的两头不一样：关掉 WE_A 并把地址拨到 21，先别按时钟，A 的入口 D 随存储器出口立刻变成 5，出口 Q 却还留着上一个上升沿收下的 3；加法器左边接的是 A 的出口，下一拍只需打开 WE_B 收下 5"></span></label></p>
+<p>　　第二拍只打开 <code>B</code> 的写使能。上升沿一到，<code>B</code> 收下 5，<code>A</code> 仍然留着 3。这回，两个入口终于能同时拿到两个不同的数了。</p>
+<p>　　<code>3 + 5 = 8</code>。</p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　在上述四步中，如果第 4 步误把地址设为 21，会发生什么？运算结果本身是否仍然正确？</p>
+<p>　　第二次读数时忘了关 <code>A</code> 的写使能，两只寄存器都写入。最后会得到几？</p>
 </blockquote>
+<h3 id="把-8-送回去"><a class="header" href="#把-8-送回去">把 8 送回去</a></h3>
+<p>　　给 ALU 的出口也配一个寄存器 <code>R</code>，把 <code>R</code> 的输出接回存储器的写入端。下面的地址都用十进制写。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>拍次</th><th>地址</th><th>这一拍做什么</th><th>上升沿写进哪里</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>20</td><td>读出 3</td><td><code>A ← 3</code></td></tr>
+<tr><td>2</td><td>21</td><td>读出 5</td><td><code>B ← 5</code></td></tr>
+<tr><td>3</td><td>无关</td><td>ALU 选 <code>00</code>，算 <code>3 + 5</code></td><td><code>R ← 8</code></td></tr>
+<tr><td>4</td><td>22</td><td>把 <code>R</code> 送到存储器入口</td><td><code>[22] ← 8</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/小计算机的完整数据通路.png" alt="小计算机的完整数据通路：地址选中存储器的一格，8 位读出口 Q 同时接到寄存器 A、B 的入口；A、B 各有写使能 WE_A、WE_B，出口接 ALU（选择 00）；ALU 出口接寄存器 R（写使能 WE_R），R 的输出绕回存储器的写入口 D，由总写使能 W 控制写入，存储器、A、B、R 共用时钟 CLK"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/小计算机的完整数据通路.png" alt="小计算机的完整数据通路：地址选中存储器的一格，8 位读出口 Q 同时接到寄存器 A、B 的入口；A、B 各有写使能 WE_A、WE_B，出口接 ALU（选择 00）；ALU 出口接寄存器 R（写使能 WE_R），R 的输出绕回存储器的写入口 D，由总写使能 W 控制写入，存储器、A、B、R 共用时钟 CLK"></span></label></p>
+<p>　　以后用方括号表示某个地址里的内容。<code>22</code> 是地址，<code>[22]</code> 现在是 8。每行只打开最后一列所列部件的写使能。</p>
+<p>　　为什么还要第四拍？第三拍的上升沿到来之前，ALU 出口已经是 8，可存储器入口接的是 <code>R</code> 的出口。那时 <code>R</code> 里还是上一次的结果。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/四拍把8写回22.png" alt="四拍算出 3+5 并把 8 存回 22：第 1 拍地址 20 只开 WE_A，A←3；第 2 拍地址 21 只开 WE_B，B←5；第 3 拍 ALU 选 00 算 3+5=8，只开 WE_R，R←8；第 4 拍地址 22 只开 W，把 8 写进地址 22；第三拍不能直接写存储器，因为存储器入口接的是 R 的出口，那时 R 里还是旧值"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/四拍把8写回22.png" alt="四拍算出 3+5 并把 8 存回 22：第 1 拍地址 20 只开 WE_A，A←3；第 2 拍地址 21 只开 WE_B，B←5；第 3 拍 ALU 选 00 算 3+5=8，只开 WE_R，R←8；第 4 拍地址 22 只开 W，把 8 写进地址 22；第三拍不能直接写存储器，因为存储器入口接的是 R 的出口，那时 R 里还是旧值"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/四拍算出3加5并存回22.gif" alt="四拍算出 3+5 并存回 22 的动画：每拍只打开一个写使能，A、B、R 和地址 22 里的内容在同一时钟下逐拍更新，第四拍才把 R 里的 8 经写入口 D 存进地址 22"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/四拍算出3加5并存回22.gif" alt="四拍算出 3+5 并存回 22 的动画：每拍只打开一个写使能，A、B、R 和地址 22 里的内容在同一时钟下逐拍更新，第四拍才把 R 里的 8 经写入口 D 存进地址 22"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　这台小计算机已经能读、算、写，为什么还不能算“一台真正的计算机”？它还缺哪样东西？</p>
+<p>　　假如第四拍把地址拨成 21，接着原样再算一遍，第二遍 <code>R</code> 里有几？</p>
 </blockquote>
+<h3 id="还得留一个人拨开关"><a class="header" href="#还得留一个人拨开关">还得留一个人拨开关</a></h3>
+<p>　　上次用状态机让电路自己加完三个数。这四步当然也能照办，把 20、21、22 接成固定值就行。</p>
+<p>　　可明天要算 <code>[36] + [37]</code>，后天又要把答案写回 36。每换一道题都得改线，早年拿着线缆给计算机换题目的人，恐怕看得很眼熟。</p>
+<p>　　不妨把表里的每一行也写成一个数。换题目的时候，改掉存储器里的几个数，线就不用再动了。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/还得留一个人拨开关.png" alt="还得留一个人拨开关：把 20、21、22 接成固定值只能算地址 20 加地址 21 这一题，明天算地址 36 加地址 37 并把结果写回 36 就得改线；把表里的每一行也写成一个数放进存储器，换题目时只改存储器里的几个数，线就不用再动"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter27/还得留一个人拨开关.png" alt="还得留一个人拨开关：把 20、21、22 接成固定值只能算地址 20 加地址 21 这一题，明天算地址 36 加地址 37 并把结果写回 36 就得改线；把表里的每一行也写成一个数放进存储器，换题目时只改存储器里的几个数，线就不用再动"></span></label></p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>运算器与存储器通过寄存器和数据通路配合</li>
-<li>一次计算可拆成读取、运算与写回</li>
-<li>机器目前仍依赖人工发出控制信号</li>
+<li>分开控制两个输入寄存器的写使能，可以复用一个读口</li>
+<li>同一上升沿采样时，下游寄存器读到上游的旧值</li>
+<li>固定的操作顺序可以交给状态机，常换的地址可以另存起来</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -296,9 +324,9 @@
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　ALU 算出的 8 仍然正确，但它会覆盖地址 21 原来的 5，而地址 22 不会得到结果。<strong>数据正确，不代表送达的位置正确。</strong></p>
+<p>　　上升沿过后，<code>A</code> 和 <code>B</code> 都是 5，加起来是 10。可以先去查写使能，没必要拆开加法器。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　因为每一步还需要人手动发出控制信号，机器自己不会安排“下一步做什么”。它缺的是“把操作步骤也存起来、自动执行”的能力，也就是程序与自动控制。等程序能存在存储器里、由控制器自动读取和执行，它才真正变成计算机。</p>
+<p>　　第一遍把 8 写进了地址 21，覆盖了 5。第二遍读到 3 和 8，算出 11。两遍加法都算对了，错在第一次保存的位置。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
