@@ -243,71 +243,64 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>指令是机器能执行的一条命令</li>
-<li>操作码说明做什么，操作数说明对谁做</li>
-<li>指令也是一串比特，因此可以和普通数据一起存放</li>
+<li>操作码规定机器做什么，操作数可以由指令给出，也可以事先约定</li>
+<li>一串比特送去译码可以当指令，送去运算也可以当数</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　上一章那位忙碌的人类指挥员，嘴里念叨着：“读地址 20”“读地址 21”“做加法”“写到地址 22”。要让机器自己工作，第一步就是把这些话翻译成机器能处理的固定格式——一串比特。</p>
-<p>　　这样的一句机器能听懂的话，叫作<strong>指令</strong>（instruction）。</p>
-<h3 id="一句话的两部分"><a class="header" href="#一句话的两部分">一句话的两部分</a></h3>
-<p>　　一条指令至少要回答两个问题：</p>
-<ul>
-<li>做什么：<strong>操作码</strong>（opcode）</li>
-<li>对谁做：<strong>操作数</strong>（operand）</li>
-</ul>
-<p>　　这其实和日常说话很像：“把盐递给我”里，“递”是动作，“盐”是对象。机器语言也遵循同样的套路，只是把动作和对象都编码成了数字。</p>
-<p>　　例如，给极简机器约定这样一张表：</p>
+<p>　　“把地址 20 里的数读到 <code>A</code>。”</p>
+<p>　　这句话里有个现成的数，20。剩下的“读到 <code>A</code>”怎么办？</p>
+<p>　　前面给 ALU 的加、减、与、或编过号。现在照葫芦画瓢，给上一章那张表里的动作也编个号。</p>
+<h3 id="一格能装下吗"><a class="header" href="#一格能装下吗">一格能装下吗</a></h3>
+<p>　　四个动作至少要 2 位。地址从 0 到 255，得用 8 位。光这两项加起来就要 10 位，刚做好的存储器每格只能放 8 位。麻烦了。</p>
+<p>　　可以分两格放。为了以后取一次就能拿全，我们选另一个办法，给每格再添 4 位。以后这台小机器用 <strong>8 位地址，每格 12 位</strong>。运算仍用 8 位，存普通数时高 4 位补 0，取数时只拿低 8 位。</p>
+<p>　　高 4 位用来给动作编号，叫 <strong>操作码</strong>（opcode）。这样还能给以后要加的动作留些空位。低 8 位先用来写地址。合起来，这 12 位就是一条 <strong>指令</strong>（instruction）。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/每格12位高4位操作码低8位地址.png" alt="每格 12 位：4 个动作至少要 2 位、地址 0~255 要 8 位，合计 10 位装不进原来的 8 位一格；给每格再添 4 位后，高 4 位是操作码，低 8 位先写地址，例如 0001 00010100 选“读到 A”并指向地址 20；存普通数时高 4 位补 0，取数只拿低 8 位"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/每格12位高4位操作码低8位地址.png" alt="每格 12 位：4 个动作至少要 2 位、地址 0~255 要 8 位，合计 10 位装不进原来的 8 位一格；给每格再添 4 位后，高 4 位是操作码，低 8 位先写地址，例如 0001 00010100 选“读到 A”并指向地址 20；存普通数时高 4 位补 0，取数只拿低 8 位"></span></label></p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: center">操作码</th><th style="text-align: left">含义</th></tr>
+<tr><th>想做的事</th><th>高 4 位</th><th>低 8 位</th><th>写给人看的简记</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: center"><code>0001</code></td><td style="text-align: left">把某地址的数据读入寄存器 A</td></tr>
-<tr><td style="text-align: center"><code>0010</code></td><td style="text-align: left">把某地址的数据读入寄存器 B</td></tr>
-<tr><td style="text-align: center"><code>0011</code></td><td style="text-align: left">A 与 B 相加，结果放进结果寄存器</td></tr>
-<tr><td style="text-align: center"><code>0100</code></td><td style="text-align: left">把结果写到某地址</td></tr>
+<tr><td>把 <code>[20]</code> 读到 <code>A</code></td><td><code>0001</code></td><td><code>00010100</code></td><td><code>LOAD A, [20]</code></td></tr>
+<tr><td>把 <code>[21]</code> 读到 <code>B</code></td><td><code>0010</code></td><td><code>00010101</code></td><td><code>LOAD B, [21]</code></td></tr>
+<tr><td>把两数的和存到 <code>R</code></td><td><code>0011</code></td><td><code>00000000</code></td><td><code>ADD R, A, B</code></td></tr>
+<tr><td>把 <code>R</code> 写到地址 22</td><td><code>0100</code></td><td><code>00010110</code></td><td><code>STORE [22], R</code></td></tr>
 </tbody>
 </table>
 </div>
-<p>　　若后面 8 位用来写地址，那么：</p>
-<pre><code class="language-text">0001 00010100
-</code></pre>
-<p>　　就可以表示“把地址 20 的数据读入 A”。前 4 位是操作码，后 8 位是操作数。拆开来读，意思清清楚楚。</p>
-<h3 id="编号本身没有魔法"><a class="header" href="#编号本身没有魔法">编号本身没有魔法</a></h3>
-<p>　　为什么 <code>0001</code> 表示读取，而不是加法？没有为什么，这不过是设计者的约定。</p>
-<p>　　这就像字符编码里约定 65 表示字母 A。数字 65 本身并没有“A 性”，只是因为收发双方用了同一张表，它才代表 A。机器世界里的约定，只要你我都照同一张表解释，就成立。</p>
-<p>　　所有可用指令，以及它们的编码规则，合起来叫作<strong>指令集</strong>（instruction set）。一台机器全部的本事，就写在这张表里。</p>
-<h3 id="指令也是数据"><a class="header" href="#指令也是数据">指令也是数据</a></h3>
-<p>　　指令写成比特以后，外表和数字没有任何区别。它一样可以被存入、读取和搬运。</p>
-<p>　　真正的不同只在于<strong>谁来解释它</strong>：控制器把这串比特当作命令来执行，ALU 则把另一串比特当作数值来计算。同一堆比特，进了不同的部件，就活成了不同的东西。</p>
-<h3 id="从哪里取操作数"><a class="header" href="#从哪里取操作数">从哪里取操作数</a></h3>
-<p>　　“对谁做”里的那个“谁”，通常不是直接写在指令里的数，而是一个<strong>地址</strong>。那么，这个地址怎样变成真正的数据？这就引出了<strong>寻址方式</strong>（addressing mode）。</p>
-<p>　　常见的几种：</p>
-<ul>
-<li><strong>立即寻址</strong>：操作数就是指令里直接给出的那个数</li>
-<li><strong>直接寻址</strong>：指令里给的是数据所在的地址</li>
-<li><strong>间接寻址</strong>：指令里给的是一个地址，那个地址里才存着真正的目标地址</li>
-<li><strong>寄存器寻址</strong>：操作数就放在某个寄存器里</li>
-<li><strong>变址／基址寻址</strong>：地址由“基址 ＋ 偏移”算出来，特别适合访问数组和结构体</li>
-</ul>
-<p>　　寻址方式越丰富，一条指令能表达的意思就越多，程序也能写得更紧凑。它是后面理解汇编语言、以及编译后端怎样生成取数指令的基础。</p>
-<p>　　现在，我们可以把许多条指令依次放进存储器了。可机器执行完第一条以后，怎么知道第二条在哪？下一章，我们给它一根始终指向“下一条指令”的手指。</p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　同一串比特为什么既可能是数字，也可能是指令？机器靠什么决定怎样解释它？</p>
+<p>　　第三行明明用了三个寄存器，怎么低 8 位全是 0？</p>
 </blockquote>
+<p>　　参加运算的数叫 <strong>操作数</strong>（operand）。指令可以写明去哪儿找它，像第三行这样事先约好的也叫隐含操作数。一台机器能执行的指令和相应的规则，合称 <strong>指令集</strong>（instruction set）。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/四条指令的编码与操作数来源.png" alt="四条指令的 12 位编码与操作数来源：LOAD A, 地址20 的 0001 00010100、LOAD B, 地址21 的 0010 00010101、STORE 地址22, R 的 0100 00010110 都在低 8 位写地址；ADD R, A, B 的 0011 00000000 低 8 位空着统一填 0，A、B、R 三个操作数由操作码 0011 事先约定，称为隐含操作数；全部指令与规则合称指令集"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/四条指令的编码与操作数来源.png" alt="四条指令的 12 位编码与操作数来源：LOAD A, 地址20 的 0001 00010100、LOAD B, 地址21 的 0010 00010101、STORE 地址22, R 的 0100 00010110 都在低 8 位写地址；ADD R, A, B 的 0011 00000000 低 8 位空着统一填 0，A、B、R 三个操作数由操作码 0011 事先约定，称为隐含操作数；全部指令与规则合称指令集"></span></label></p>
+<h3 id="取-20还是取-3"><a class="header" href="#取-20还是取-3">取 20，还是取 3</a></h3>
+<p>　　假设 <code>[20] = 3</code>，<code>[3] = 9</code>。指令里同样写着 20，设计时可以有几种约定。</p>
+<ul>
+<li>
+<p>直接拿 20 这个数，得到 20，叫 <strong>立即寻址</strong>。</p>
+</li>
+<li>
+<p>去地址 20 读一次，得到 3，叫 <strong>直接寻址</strong>。</p>
+</li>
+<li>
+<p>再把读出的 3 当地址，去地址 3 读一次，得到 9，叫 <strong>间接寻址</strong>。</p>
+</li>
+</ul>
+<p>　　这些找操作数的办法叫 <strong>寻址方式</strong>。还可以直接指定寄存器，或把寄存器里的起始地址加上偏移量再去读。比如从 20 开始排一列数，偏移 1 就读 21。上表两条取数指令都只支持直接寻址，想换约定还得让电路认得新编码。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/同样写着20的三种寻址方式.png" alt="同样写着 20，三种寻址方式拿到什么：设地址 20 里是 3、地址 3 里是 9，立即寻址直接拿 20 得 20；直接寻址把 20 当地址读地址 20 得 3；间接寻址再把 3 当地址读地址 3 得 9；此外还有直接指定寄存器、起始地址加偏移量（从 20 偏移 1 读 21），换方式需电路认识新编码"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/同样写着20的三种寻址方式.png" alt="同样写着 20，三种寻址方式拿到什么：设地址 20 里是 3、地址 3 里是 9，立即寻址直接拿 20 得 20；直接寻址把 20 当地址读地址 20 得 3；间接寻址再把 3 当地址读地址 3 得 9；此外还有直接指定寄存器、起始地址加偏移量（从 20 偏移 1 读 21），换方式需电路认识新编码"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　如果两台机器用了不同的指令集，同一段程序能在它们上面直接运行吗？为什么？</p>
+<p>　　把 <code>0001 00010100</code> 当普通数据读到 <code>B</code>，会不会顺便去地址 20 取回 3？</p>
 </blockquote>
+<p>　　还记得讲字符编码时，<code>0100 0001</code> 到底代表 65 还是字母 <code>A</code> 吗？现在又多了一种读法。把这张表的四行依次放到地址 0、1、2、3，接下来的问题就是，读完第 0 格，谁去拨第 1 格？</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/同一串比特的两种读法.png" alt="同一串比特，送去不同的地方就读成不同的东西：0001 00010100 的高 4 位送进操作码识别电路时是「LOAD A, 地址20」，低 8 位 20 才被当作地址去读存储器；只把低 8 位送到 B 时它只是普通数 20，不会顺便去地址 20 取回 3；类比字符编码 0100 0001 当数是 65、当字符是 A；四行指令放进地址 0~3 后，下一章需要有人指出下一条指令在哪"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter28/同一串比特的两种读法.png" alt="同一串比特，送去不同的地方就读成不同的东西：0001 00010100 的高 4 位送进操作码识别电路时是「LOAD A, 地址20」，低 8 位 20 才被当作地址去读存储器；只把低 8 位送到 B 时它只是普通数 20，不会顺便去地址 20 取回 3；类比字符编码 0100 0001 当数是 65、当字符是 A；四行指令放进地址 0~3 后，下一章需要有人指出下一条指令在哪"></span></label></p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>指令由操作码和操作数组成</li>
-<li>指令集规定机器能听懂哪些编码</li>
-<li>指令与普通数据在存储器里都是比特</li>
+<li>本机一条指令占一格，高 4 位选择动作，低 8 位按动作解释</li>
+<li>操作数的位置可以隐含在操作码里</li>
+<li>寻址方式决定怎样从指令给出的信息找到操作数</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -316,9 +309,9 @@
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　比特本身没有自带含义。它来自哪个位置、被送到哪个部件，决定了它的解释方式：进入指令寄存器并交给控制器时被当作命令，进入运算器时则可能被当作数字。所以“含义”是使用方式赋予的，而不是比特自带的。</p>
+<p>　　我们约定 <code>0011</code> 就用 <code>A</code> 和 <code>B</code> 相加，写到 <code>R</code>。三个寄存器都定死了，低 8 位空着，统一填 0。这样也就没法单凭这条指令把和改存到 <code>B</code>。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　通常不能。指令集是机器与程序之间的约定，操作码的编号、指令的格式都可能不同。同一串比特在另一台机器上，可能被解释成完全不同的指令，甚至根本没有对应含义。这正是软件兼容性问题的根源。</p>
+<p>　　不会。取数据只把低 8 位送到 <code>B</code>，得到 20。要执行这条指令，得把高 4 位交给识别操作码的电路。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
