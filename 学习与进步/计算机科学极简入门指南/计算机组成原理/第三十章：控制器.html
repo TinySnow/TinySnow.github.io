@@ -243,46 +243,107 @@
 </ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>控制器按时钟节拍发出控制信号</li>
-<li>一条指令要经历取指、译码和执行</li>
-<li>控制器本质上是一台管理步骤的状态机</li>
+<li>指令寄存器在换地址时留住当前指令</li>
+<li>控制器根据当前步骤、操作码和标志，决定哪些线接通、哪些寄存器写入</li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　程序已经写好，PC 也指向了第一条指令。可存储器不会自己去读，寄存器和 ALU 也不会主动行动——它们都只是安静地待着，等别人告诉自己该做什么。</p>
-<p>　　我们还缺一个指挥员。这个指挥员叫作<strong>控制器</strong>（control unit）。</p>
-<h3 id="把一句话拆成动作"><a class="header" href="#把一句话拆成动作">把一句话拆成动作</a></h3>
-<p>　　以“读取地址 20 到 A”这条指令为例。控制器不会把整句话一口气喊出去，而是把它拆成一拍一拍的细小信号：</p>
-<ol>
-<li>把 PC 的值送到存储器地址线</li>
-<li>读取指令，把它收进指令寄存器 IR；同时让 PC 加一</li>
-<li>识别操作码，取出其中的地址 20</li>
-<li>用地址 20 再读一次存储器，把数据写入 A</li>
-</ol>
-<p>　　前两步叫<strong>取指</strong>，第 3 步叫<strong>译码</strong>，第 4 步叫<strong>执行</strong>。你可能会问：为什么不能一步到位？因为读出“地址 20”这件事本身，也要等前一步把指令取回来、识别出来才谈得上。一步依赖一步，所以必须分拍。</p>
-<p>　　还有一点很关键：不同指令的取指过程完全相同，执行阶段则各走各的路。这为后面复用控制器留了伏笔。</p>
-<h3 id="控制器也是状态机"><a class="header" href="#控制器也是状态机">控制器也是状态机</a></h3>
-<p>　　控制器要记住自己目前走到哪了——是“取指第 1 拍”，还是“译码”，还是“执行”。这听起来是不是很耳熟？没错，它正是前面讲过的状态机：</p>
-<pre><code class="language-text">当前步骤 + 操作码 + 状态标志
-              ↓
-     本拍控制信号 + 下一步骤
-</code></pre>
-<p>　　执行完成后，状态回到取指，开始处理下一条指令。只要时钟不停，这个循环就不停。</p>
-<p>　　所以，我们不必为控制器再添一套陌生的零件。保存步骤的是寄存器，判断下一步的是组合逻辑，推动步骤前进的仍是时钟——全是我们已经造过的东西。<strong>复杂如控制器，也只是熟悉零件的重新组合。</strong></p>
-<p>　　指挥员到位了，下一章把它与运算器和寄存器装进同一个盒子。</p>
+<p>　　还是上一章那条 <code>LOAD A, [20]</code>。存储器的地址拨到 0，出口是 <code>0001 00010100</code>。照着指令把地址拨到 20，出口就换成了 3。</p>
+<p>　　3 是读出来了。可刚才告诉我们“把它送进 <code>A</code>”的那几位呢？</p>
+<h3 id="先把指令扣下来"><a class="header" href="#先把指令扣下来">先把指令扣下来</a></h3>
+<p>　　上回去读 5，怕丢了先读出来的 3，我们用 <code>A</code> 把 3 存了下来。这回也一样，趁地址还没换，先把整条指令存下来。</p>
+<p>　　一条指令有 12 位。拿 12 只触发器并排接成一个寄存器，叫 <strong>指令寄存器</strong>（IR，Instruction Register）。存储器出口的 12 根线全接到 <code>IR</code> 的入口，低 8 根照旧接到 <code>A</code> 和 <code>B</code> 的入口。到底谁收，得看谁的写使能开着。</p>
+<p>　　刚才用到的两个地址也都有地方放了。0 在 <code>PC</code> 里，20 就写在指令的低 8 位里。给存储器的地址口接一个二选一的多路选择器，一路接 <code>PC</code>，一路接 <code>IR</code> 的低 8 位。我们先用手拨一遍。</p>
+<p>　　<strong>第一拍，取指。</strong> 选 <code>PC</code>，存储器送出第 0 格的指令。打开 <code>IR</code> 的写使能，<code>A</code> 和 <code>B</code> 的都关着。第一个上升沿一到，<code>IR</code> 收下 <code>0001 00010100</code>，<code>PC</code> 同时从 0 加到 1。</p>
+<p>　　<strong>第二拍，执行。</strong> 先关掉 <code>IR</code> 的写使能，让 <code>PC</code> 也保持不动。把选择器拨到另一路，<code>IR</code> 的低 8 位 <code>00010100</code> 就送到了存储器的地址口。这个二进制数正是十进制的 20。等存储器读出 3，<code>IR</code> 的入口也跟着换成了 3，出口却还留着整条指令。</p>
+<p>　　看 <code>IR</code> 出口的高 4 位，<code>0001</code>，该打开 <code>A</code> 的写使能。第二个上升沿一到，<code>A</code> 就收下了 3。</p>
+<p>　　认出 <code>0001</code> 代表“读到 <code>A</code>”，这一步叫 <strong>译码</strong>。还记得存储器里按地址选中一格的译码器吗？把它的输入换成操作码，就能按编号选中一个动作。只要 <code>IR</code> 的输出一变，译码器就跟着算。它和存储器读数可以同时进行，所以我们给第二拍留足时间，译码就不用单占一拍了。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/指令寄存器IR与地址二选一.png" alt="指令寄存器 IR 的接线：存储器出口 Q 的 12 根线全接到 12 位指令寄存器 IR 的入口 D，低 8 位同时接到寄存器 A 和 B 的入口 D；存储器地址口前加地址二选一，一路接 PC、一路接 IR 的低 8 位，选择端先用手拨；第一拍取指选 PC 读地址 0，WE_IR 开、WE_A 和 WE_B 关，第一个上升沿 IR 收下 0001 00010100、PC 从 0 加到 1；第二拍执行 WE_IR 关掉，二选一改选 IR 低 8 位 00010100（地址 20）读出 3，操作码译码器认出高 4 位 0001 是读到 A，手拨打开 WE_A，第二个上升沿 A 收下 3；换地址后 IR 入口变成 3，出口仍留着整条指令"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/指令寄存器IR与地址二选一.png" alt="指令寄存器 IR 的接线：存储器出口 Q 的 12 根线全接到 12 位指令寄存器 IR 的入口 D，低 8 位同时接到寄存器 A 和 B 的入口 D；存储器地址口前加地址二选一，一路接 PC、一路接 IR 的低 8 位，选择端先用手拨；第一拍取指选 PC 读地址 0，WE_IR 开、WE_A 和 WE_B 关，第一个上升沿 IR 收下 0001 00010100、PC 从 0 加到 1；第二拍执行 WE_IR 关掉，二选一改选 IR 低 8 位 00010100（地址 20）读出 3，操作码译码器认出高 4 位 0001 是读到 A，手拨打开 WE_A，第二个上升沿 A 收下 3；换地址后 IR 入口变成 3，出口仍留着整条指令"></span></label></p>
 <p><strong>思考题 1</strong></p>
 <blockquote>
-<p>　　为什么不同指令可以共用取指阶段，却要在执行阶段走不同的控制步骤？</p>
+<p>　　执行时忘记切换地址来源，选择器仍然选 <code>PC</code>。<code>A</code> 里会装进几？</p>
 </blockquote>
+<h3 id="这一拍该拨到哪边"><a class="header" href="#这一拍该拨到哪边">这一拍该拨到哪边</a></h3>
+<p>　　现在换你来拨选择器。我只告诉你 <code>PC</code> 里是 1，<code>IR</code> 里是 <code>LOAD A, [20]</code>。你知道该拨到哪边吗？</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>什么时候看</th><th>PC</th><th>IR</th><th>接下来该选哪一路</th></tr>
+</thead>
+<tbody>
+<tr><td>刚取完这条指令</td><td>1</td><td><code>LOAD A, [20]</code></td><td>选 <code>IR</code> 的低 8 位，去地址 20 读数</td></tr>
+<tr><td>刚执行完这条指令</td><td>1</td><td><code>LOAD A, [20]</code></td><td>选 <code>PC</code>，去地址 1 取下一条指令</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　嗯？前后看了两次，<code>PC</code> 没变，<code>IR</code> 也没变，偏偏要拨到不同的地方。刚才我们自己拨的时候，怎么就没弄混呢？</p>
+<p>　　我们记得上一步干了什么，电路可不记得。要让电路自己拨， <strong>还要再腾个地方出来，用来记住这一拍该做什么。</strong></p>
+<p>　　先只管取指和执行。用一只触发器就够了，存 <code>0</code> 表示取指，存 <code>1</code> 表示执行。把它的输出接到选择器的选择端，约定 <code>0</code> 选 <code>PC</code>，<code>1</code> 选 <code>IR</code> 的低 8 位。</p>
+<p>　　从输出端再分一根线出来，经过一个非门，接回触发器的输入端。开头清零，输出是 <code>0</code>，输入就是 <code>1</code>。第一个上升沿一到，输出变成 <code>1</code>，输入又变回 <code>0</code>。这样，每来一个上升沿，选择器就自动换一边。</p>
+<p>　　碰上 <code>HALT</code> 呢？执行完它，下一拍又轮到取指了。只要时钟还在走，这台机器就停不下来。</p>
+<p>　　我们想让时钟照走，机器却停在原地。那就再给“停机”编一个号。一只触发器只有 <code>0</code>、<code>1</code> 两种取值，三个编号放不下。添上第二只，就有 <code>00</code>、<code>01</code>、<code>10</code>、<code>11</code> 四种组合了。这两只触发器合起来，就是前面让累加器自己加完 2、3、4 时用过的 <strong>状态寄存器</strong>。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/从一只触发器到两只触发器.png" alt="记住这一拍：刚取完和刚执行完 LOAD A, 地址 20 时，PC 都是 1、IR 都是同一条指令，但前者要选 IR 低 8 位去地址 20 读数，后者要选 PC 去地址 1 取下一条指令；只用一只 D 触发器时 Q 接选择端（0 选 PC、1 选 IR 低 8 位），Q 经非门接回 D，每个上升沿翻转，在取指和执行之间交替；执行完 HALT 需要停在停机，一位只有 0、1 装不下三个编号，于是添上第二只触发器，两只并排成 2 位状态寄存器，有 00、01、10、11 四种组合"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/从一只触发器到两只触发器.png" alt="记住这一拍：刚取完和刚执行完 LOAD A, 地址 20 时，PC 都是 1、IR 都是同一条指令，但前者要选 IR 低 8 位去地址 20 读数，后者要选 PC 去地址 1 取下一条指令；只用一只 D 触发器时 Q 接选择端（0 选 PC、1 选 IR 低 8 位），Q 经非门接回 D，每个上升沿翻转，在取指和执行之间交替；执行完 HALT 需要停在停机，一位只有 0、1 装不下三个编号，于是添上第二只触发器，两只并排成 2 位状态寄存器，有 00、01、10、11 四种组合"></span></label></p>
+<h3 id="谁来换掉这两位"><a class="header" href="#谁来换掉这两位">谁来换掉这两位</a></h3>
+<p>　　让原来那只触发器存低位，新添的那只存高位。约好 <code>00</code> 表示取指，<code>01</code> 表示执行，<code>10</code> 表示停机，<code>11</code> 暂时空着。开头把两位都清零，第一拍就从取指开始。</p>
+<p>　　低位还能一直取反吗？停在 <code>10</code> 时，低位得一直是 <code>0</code>，可那个非门偏要送个 <code>1</code> 回来。拆掉刚才接回去的那根线，照老办法，先列一张状态表。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>当前状态</th><th>这一拍看什么</th><th>下一个上升沿写入的状态</th></tr>
+</thead>
+<tbody>
+<tr><td><code>00</code> 取指</td><td>取回哪条指令都一样</td><td><code>01</code> 执行</td></tr>
+<tr><td><code>01</code> 执行</td><td>执行的是 <code>LOAD</code>、<code>ADD</code>、<code>STORE</code>、<code>JMP</code> 或 <code>JZ</code></td><td><code>00</code> 取指</td></tr>
+<tr><td><code>01</code> 执行</td><td>执行的是 <code>HALT</code></td><td><code>10</code> 停机</td></tr>
+<tr><td><code>10</code> 停机</td><td>时钟继续走</td><td><code>10</code> 停机</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　表里怎么连跳转指令执行完也回到 <code>00</code>？想想上一章的 <code>JZ 5</code>。假如 <code>Z = 1</code>，执行完它，<code>PC</code> 里是 5，状态寄存器里是 <code>00</code>。合起来读，恰好是“去地址 5 取指”。所以下一步也是取指，也是 <code>00</code>。</p>
+<p>　　把状态寄存器的两个输出送进一个译码器。编号是 <code>00</code>，“正在取指”那根线就为 1。换成 <code>01</code>，轮到“正在执行”那根线为 1。<code>10</code> 则选中“停机”那根线。</p>
+<p>　　看表的最后一列。低位什么时候是 1？只有第一行。把“正在取指”那根线直接接到低位触发器的输入端就行了。</p>
+<p>　　高位呢？最后两行。把“正在执行”和操作码译码器送来的 <code>HALT</code> 信号接到一个与门上。再把与门的输出和“停机”那根线接到一个或门上，送进高位触发器。这样，执行 <code>HALT</code> 时能进入停机，进去了就一直保持 <code>10</code>。</p>
+<p>　　两只触发器跟 <code>IR</code>、<code>PC</code> 共用一个时钟。刚才第一个上升沿，<code>IR</code> 记下指令，状态寄存器同时记下 <code>01</code>。第二个上升沿，<code>A</code> 记下 3，状态寄存器同时又回到 <code>00</code>。两次看到的 <code>PC</code> 都是 1，<code>IR</code> 里也还是同一条指令，选择器却已经跟着低位从 <code>1</code> 换回了 <code>0</code>。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/状态寄存器与下一状态逻辑.png" alt="状态寄存器与下一状态逻辑：状态寄存器两只触发器的 Q₁ Q₀ 送进状态译码器，译出正在取指、正在执行、停机三根线，三根线直接接到下方下一状态逻辑；低位 D 直接接正在取指，高位 D 由（正在执行 与 HALT）再或上停机得到，HALT 由操作码译码器认出 IR 高 4 位 1111 后输出；状态表 00 取指到 01 执行，01 执行非 HALT 回 00、执行 HALT 到 10 停机，10 停机保持 10，11 空着；两只触发器与 IR、PC 共用时钟"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/状态寄存器与下一状态逻辑.png" alt="状态寄存器与下一状态逻辑：状态寄存器两只触发器的 Q₁ Q₀ 送进状态译码器，译出正在取指、正在执行、停机三根线，三根线直接接到下方下一状态逻辑；低位 D 直接接正在取指，高位 D 由（正在执行 与 HALT）再或上停机得到，HALT 由操作码译码器认出 IR 高 4 位 1111 后输出；状态表 00 取指到 01 执行，01 执行非 HALT 回 00、执行 HALT 到 10 停机，10 停机保持 10，11 空着；两只触发器与 IR、PC 共用时钟"></span></label></p>
+<h3 id="把手松开"><a class="header" href="#把手松开">把手松开</a></h3>
+<p>　　选择器会自己拨了。<code>A</code> 的写使能呢？</p>
+<p>　　刚取完 <code>LOAD A, [20]</code>，操作码译码器上代表 <code>0001</code> 的那根线是 1。执行完了，<code>IR</code> 还没换，这根线仍然是 1。要让 <code>A</code> 只在执行那一拍收下 3，拿它和“正在执行”那根线接进一个与门，出口接到 <code>A</code> 的写使能端就行了。</p>
+<p>　　把其余开关也列出来。取指时，光凭“正在取指”这一根线，就能打开 <code>IR</code> 的写使能。执行 <code>JZ</code> 时，还得多看一眼上次加法留下的零标志 <code>Z</code>。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>当前状态</th><th>操作码译出来的指令</th><th>这一拍允许的动作</th></tr>
+</thead>
+<tbody>
+<tr><td><code>00</code> 取指</td><td>任意</td><td>选 <code>PC</code>，把指令写进 <code>IR</code>，<code>PC</code> 加 1</td></tr>
+<tr><td><code>01</code> 执行</td><td><code>LOAD</code></td><td>选 <code>IR</code> 的低 8 位作地址，读数写进 <code>A</code> 或 <code>B</code></td></tr>
+<tr><td><code>01</code> 执行</td><td><code>ADD</code></td><td>ALU 选加法，把和写进 <code>R</code>，记下零标志</td></tr>
+<tr><td><code>01</code> 执行</td><td><code>STORE</code></td><td>选 <code>IR</code> 的低 8 位作地址，把 <code>R</code> 的值写进存储器</td></tr>
+<tr><td><code>01</code> 执行</td><td><code>JMP</code></td><td>把 <code>IR</code> 的低 8 位写进 <code>PC</code></td></tr>
+<tr><td><code>01</code> 执行</td><td><code>JZ</code></td><td>只有 <code>Z = 1</code> 时才把 <code>IR</code> 的低 8 位写进 <code>PC</code></td></tr>
+<tr><td><code>01</code> 执行</td><td><code>HALT</code></td><td>只让状态寄存器转到停机</td></tr>
+<tr><td><code>10</code> 停机</td><td>任意</td><td>保持原值，停止取指</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　把刚接好的状态机、操作码译码器和产生这些控制信号的门电路装在一起，就是 <strong>控制器</strong>（CU，Control Unit）。</p>
+<p>　　对照下图看，① 认出“正在执行”，② 认出“读到 <code>A</code>”，刚才接的那个与门就在 ③ 里。图里画出了从 ② 回到 ① 的 <code>HALT</code> 线，状态机要靠它决定要不要停机。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/控制器CU的内部结构.png" alt="控制器 CU 的内部结构：把状态机、操作码译码器和控制信号门电路装进一个盒子；① 步骤状态机由状态寄存器和状态译码器认出正在取指、正在执行、停机，并标出下一状态逻辑；② 操作码译码器把 IR 高 4 位译成 0001 LOAD A 至 1111 HALT 等操作码线，认出读到 A；③ 控制信号形成里，正在执行与 0001 经与门得到 A 的写使能 WE_A，JZ 再与零标志 Z 相与；② 的绿色 HALT 线送回 ① 用于决定停机；外部输入为时钟 CLK、IR 高 4 位与零标志 Z，右侧接出地址二选一选择线、PC 加 1 或跳转、IR/A/B/R 写使能、ALU 选择与存储器写使能 W"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/控制器CU的内部结构.png" alt="控制器 CU 的内部结构：把状态机、操作码译码器和控制信号门电路装进一个盒子；① 步骤状态机由状态寄存器和状态译码器认出正在取指、正在执行、停机，并标出下一状态逻辑；② 操作码译码器把 IR 高 4 位译成 0001 LOAD A 至 1111 HALT 等操作码线，认出读到 A；③ 控制信号形成里，正在执行与 0001 经与门得到 A 的写使能 WE_A，JZ 再与零标志 Z 相与；② 的绿色 HALT 线送回 ① 用于决定停机；外部输入为时钟 CLK、IR 高 4 位与零标志 Z，右侧接出地址二选一选择线、PC 加 1 或跳转、IR/A/B/R 写使能、ALU 选择与存储器写使能 W"></span></label></p>
+<p>　　再来接存储器的写使能。沿用上一章最开始的程序，地址 3 放着 <code>STORE [22], R</code>，地址 4 放着 <code>HALT</code>。两个数已经加完，<code>R</code> 里是 8。</p>
+<p>　　取回 <code>STORE [22], R</code> 以后，<code>IR</code> 的低 8 位给出地址 22。要把 <code>R</code> 里的 8 写进去，还得打开存储器的总写使能 <code>W</code>。</p>
+<p>　　下图中绿色那根线来自操作码译码器。<code>IR</code> 的高 4 位是 <code>0100</code>，所以这根线输出 1。蓝色那根线来自状态机。当前编号是 <code>01</code>，正在执行，它也输出 1。把这两根线接到与门上，出口接 <code>W</code>。上升沿一到，8 就写进了第 22 格。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/STORE写使能的与门接法.png" alt="再给存储器接写使能：以地址 3 的 STORE 地址 22, R（0100 00010110）为例，IR 高 4 位 0100 送进操作码译码器，绿色那根 0100 线输出 1；步骤状态机当前编号 01 正在执行，蓝色那根线输出 1；两路经与门相与后打开存储器总写使能 W（Write Enable，写使能），把 R 里的 8 写进地址 22；其余控制线如地址选择、IR 写使能、WE_A/WE_B/WE_R、ALU 选择与 PC 写入照此接好"><span class="img-wrapper"><img src="https://raw.githubusercontent.com/TinySnow/computer-science-guide-resources/master/computer-science-guide/content/计算机组成原理/chapter30/STORE写使能的与门接法.png" alt="再给存储器接写使能：以地址 3 的 STORE 地址 22, R（0100 00010110）为例，IR 高 4 位 0100 送进操作码译码器，绿色那根 0100 线输出 1；步骤状态机当前编号 01 正在执行，蓝色那根线输出 1；两路经与门相与后打开存储器总写使能 W（Write Enable，写使能），把 R 里的 8 写进地址 22；其余控制线如地址选择、IR 写使能、WE_A/WE_B/WE_R、ALU 选择与 PC 写入照此接好"></span></label></p>
 <p><strong>思考题 2</strong></p>
 <blockquote>
-<p>　　控制器和前面用过的状态机，在结构上是同一类东西。那么“指令”和“状态机的状态”有什么相似之处？</p>
+<p>　　要是省掉这个与门，把绿色那根线直接接到 <code>W</code>，下一拍去地址 4 取 <code>HALT</code> 时，会把什么数写进哪一格？</p>
 </blockquote>
+<p>　　下一章，我们找一条执行时用不着读写存储器的指令，看看控制器是怎么让 <code>R</code> 收下这个 8 的。</p>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>取指、译码与执行</li>
-<li>指令寄存器 IR 保存当前指令</li>
-<li>控制器是产生控制信号的状态机</li>
+<li>PC 留下次取指的地址，IR 留正在处理的指令</li>
+<li>本机把译码放在执行拍内，一条基本指令用两拍</li>
+<li>两只触发器组成状态寄存器，记下这一拍是取指、执行还是停机</li>
+<li>把执行状态与操作码译码结果相与，可以限制写入时机</li>
 </ul>
 <h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
 <ol>
@@ -291,9 +352,9 @@
 </ol>
 <h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
 <h4 id="思考题-1"><a class="header" href="#思考题-1">思考题 1</a></h4>
-<p>　　所有指令都要先按 PC 从存储器取回并识别，这一步对谁都一样，所以可以共用；而操作码不同，后面要打开的寄存器、要用的 ALU 功能、要写回的位置都不同，执行步骤自然各走各的。</p>
+<p>　　这时 <code>PC = 1</code>，读到的是下一条指令 <code>0010 00010101</code>。<code>A</code> 只收低 8 位，得到 21。连地址 21 里的 5 都没读到。</p>
 <h4 id="思考题-2"><a class="header" href="#思考题-2">思考题 2</a></h4>
-<p>　　本质上相似。指令的操作码决定了“接下来要做哪种动作”，状态机的状态也决定了“这一拍要做什么”。两者都是用一个编号来索引一套固定的动作。可以说，控制器就是把“指令”翻译成了“状态跳转”。</p>
+<p>　　会把 8 写进第 4 格，覆盖原来的 <code>HALT</code>。这时状态已经回到 <code>00</code>，选择器选的是 <code>PC</code>，地址是 4。可要等到这一拍结束，<code>IR</code> 才会换掉上一条 <code>STORE</code>。少了与门，绿色那根线就会让 <code>W</code> 一直开到这个上升沿。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
