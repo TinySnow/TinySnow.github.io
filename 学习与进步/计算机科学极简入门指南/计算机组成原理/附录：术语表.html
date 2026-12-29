@@ -235,51 +235,82 @@
                     <div class="sidetoc"><nav class="pagetoc"></nav></div>
                     <main>
                         <h1 id="术语表"><a class="header" href="#术语表">术语表</a></h1>
+<h2 id="复习"><a class="header" href="#复习">复习</a></h2>
+<ul>
+<li>输入输出系统：I/O 接口连接外设，支持查询、中断和 DMA</li>
+<li>中断系统：外设可主动通知 CPU，CPU 保存现场后处理再恢复</li>
+<li>第一次呼吸：把 CPU、存储器、总线和外设合起来，让完整计算机自动运行</li>
+</ul>
 <h2 id="tldr"><a class="header" href="#tldr">TL;DR</a></h2>
 <ul>
-<li>本章不再增加新零件</li>
-<li>遇到忘记的名词，可以按建造顺序回来查找</li>
+<li>点术语可以回到讲它的那一章</li>
+<li>查这台小机器的操作码、状态编号和设备地址，可以直接看<a href="#整机速查">整机速查</a></li>
 </ul>
 <h2 id="正文"><a class="header" href="#正文">正文</a></h2>
-<p>　　机器已经跑起来了。最后把一路用过的名字收进工具箱，方便以后回来翻找。</p>
+<p>　　忘了 <code>PC</code> 和 <code>IR</code> 各记什么，可以从“存储器与指令”找起。想知道地址 240 为什么能点亮灯，翻到“总线与输入输出”。</p>
+<p>　　<a href="#数据与编码">数据与编码</a> · <a href="#逻辑门与运算">逻辑门与运算</a> · <a href="#记忆与节拍">记忆与节拍</a> · <a href="#存储器与指令">存储器与指令</a> · <a href="#缓存与流水线">缓存与流水线</a> · <a href="#总线与输入输出">总线与输入输出</a> · <a href="#中断与整机">中断与整机</a></p>
 <h3 id="数据与编码"><a class="header" href="#数据与编码">数据与编码</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">术语</th><th style="text-align: left">一句话解释</th></tr>
+<tr><th>术语</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">bit（比特）</td><td style="text-align: left">一个二进制位，只能是 0 或 1</td></tr>
-<tr><td style="text-align: left">Byte（字节）</td><td style="text-align: left">8 个比特，常写作大写 B</td></tr>
-<tr><td style="text-align: left">二进制</td><td style="text-align: left">只使用 0 和 1、逢 2 进 1 的计数法</td></tr>
-<tr><td style="text-align: left">编码</td><td style="text-align: left">约定一串比特应当怎样解释</td></tr>
-<tr><td style="text-align: left">原码</td><td style="text-align: left">用一位表示正负，其余位表示绝对值</td></tr>
-<tr><td style="text-align: left">反码</td><td style="text-align: left">负数的原码保留符号位，其余位取反</td></tr>
-<tr><td style="text-align: left">补码</td><td style="text-align: left">负数取反加一，使加减法可以共用加法器</td></tr>
-<tr><td style="text-align: left">浮点数</td><td style="text-align: left">用符号、阶码和尾数近似表示很大或很小的数</td></tr>
-<tr><td style="text-align: left">ASCII / Unicode</td><td style="text-align: left">给字符编号的两套约定，Unicode 覆盖的文字更多</td></tr>
-<tr><td style="text-align: left">UTF-8</td><td style="text-align: left">Unicode 的一种变长存储方式</td></tr>
+<tr><td><a href="./第一章：计算机的历史.html">存储程序</a></td><td>把要做的事也编成数，放进存储器，换程序就能换任务。</td></tr>
+<tr><td><a href="./第二章：计算机的构成.html">冯·诺依曼体系结构</a></td><td>指令和数据共用存储器，处理器按指令完成运算和输入输出。</td></tr>
+<tr><td><a href="./第三章：计算机的数据表示.html">二进制</a></td><td>只用 0 和 1，逢二进一。<code>101</code> 表示十进制的 5。</td></tr>
+<tr><td><a href="./第三章：计算机的数据表示.html">位权</a></td><td>一个位置上的 1 代表多大。二进制整数从右往左依次是 1、2、4、8……</td></tr>
+<tr><td><a href="./第三章：计算机的数据表示.html">八进制与十六进制</a></td><td>一位八进制数对应 3 个二进制位，一位十六进制数对应 4 个。</td></tr>
+<tr><td><a href="./第四章：数据的大小与单位.html">比特（bit，b）</a></td><td>一个二进制位，取值为 0 或 1。</td></tr>
+<tr><td><a href="./第四章：数据的大小与单位.html">字节（byte，B）</a></td><td>8 个比特。机器的一格有多宽要看设计，本机一格有 12 位。</td></tr>
+<tr><td><a href="./第四章：数据的大小与单位.html">字与半字</a></td><td>字的位数看机器的约定。用 32 位作一字时，半字就是 16 位。</td></tr>
+<tr><td><a href="./第四章：数据的大小与单位.html">kB</a></td><td>与 KiB 1 kB 是 1000 B，1 KiB 是 1024 B。MB 和 MiB 再分别乘 1000 和 1024。</td></tr>
+<tr><td><a href="./第五章：文字与编码.html">字符编码</a></td><td>约定怎样用一串比特表示字符。</td></tr>
+<tr><td><a href="./第五章：文字与编码.html">ASCII</a></td><td>用 7 位给一组字符和控制符编号，大写字母 <code>A</code> 的编号是 65。</td></tr>
+<tr><td><a href="./第五章：文字与编码.html">Unicode</a></td><td>与码点 Unicode 给字符分配编号，这种编号叫码点。比如“中”对应 <code>U+4E2D</code>。</td></tr>
+<tr><td><a href="./第五章：文字与编码.html">UTF-8</a></td><td>用 1 到 4 个字节表示一个可编码的 Unicode 码点。“中”占 3 个字节。</td></tr>
+<tr><td><a href="./第六章：小数与浮点数（进阶）.html">定点数</a></td><td>预先约好小数点的位置，例如总把最右边 4 位当作小数部分。</td></tr>
+<tr><td><a href="./第六章：小数与浮点数（进阶）.html">浮点数</a></td><td>用符号、有效数字和指数表示数。位数有限，像十进制的 0.1 就得在二进制里取近似值。</td></tr>
+<tr><td><a href="./第六章：小数与浮点数（进阶）.html">阶码与尾数</a></td><td>阶码记录指数的信息，尾数记录有效数字的信息。指数决定小数点相当于挪了多远。</td></tr>
+<tr><td><a href="./第六章：小数与浮点数（进阶）.html">IEEE</a></td><td>754 规定浮点数怎样表示、运算和舍入的一套标准。</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="逻辑与运算"><a class="header" href="#逻辑与运算">逻辑与运算</a></h3>
+<h3 id="逻辑门与运算"><a class="header" href="#逻辑门与运算">逻辑门与运算</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">术语</th><th style="text-align: left">一句话解释</th></tr>
+<tr><th>术语</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">逻辑门</td><td style="text-align: left">根据 0、1 输入产生 0、1 输出的基本电路</td></tr>
-<tr><td style="text-align: left">与、或、非</td><td style="text-align: left">全 1 才为 1、有 1 就为 1、把输入取反</td></tr>
-<tr><td style="text-align: left">异或</td><td style="text-align: left">两个输入不同时输出 1</td></tr>
-<tr><td style="text-align: left">真值表</td><td style="text-align: left">列出所有输入组合及对应输出</td></tr>
-<tr><td style="text-align: left">多路选择器</td><td style="text-align: left">根据选择信号，从多路输入中放行一路</td></tr>
-<tr><td style="text-align: left">译码器</td><td style="text-align: left">把二进制编号展开成“选中某一路”的信号</td></tr>
-<tr><td style="text-align: left">半加器</td><td style="text-align: left">把两个一位数相加，输出和与进位</td></tr>
-<tr><td style="text-align: left">全加器</td><td style="text-align: left">在半加器基础上再接收低位进位</td></tr>
-<tr><td style="text-align: left">ALU</td><td style="text-align: left">根据控制码完成算术或逻辑运算的部件</td></tr>
-<tr><td style="text-align: left">数据通路</td><td style="text-align: left">数据在寄存器、ALU、存储器之间经过的路线</td></tr>
-<tr><td style="text-align: left">Z / N / C / V</td><td style="text-align: left">零、负数、无符号进位、有符号溢出标志</td></tr>
+<tr><td><a href="./第七章：简单逻辑门.html">逻辑门</a></td><td>按规定的逻辑关系，把输入电平变成输出电平的电路。</td></tr>
+<tr><td><a href="./第七章：简单逻辑门.html">与、或、非</a></td><td>与门要全为 1 才输出 1，或门有一个 1 就输出 1，非门把输入翻转。</td></tr>
+<tr><td><a href="./第七章：简单逻辑门.html">与非、或非</a></td><td>与门的结果取反得到与非（NAND），或门的结果取反得到或非（NOR）。</td></tr>
+<tr><td><a href="./第八章：从真值表到逻辑表达式.html">真值表</a></td><td>列出每一种输入组合和对应的输出。</td></tr>
+<tr><td><a href="./第八章：从真值表到逻辑表达式.html">布尔表达式</a></td><td>把逻辑关系写成式子。本册中 <code>AB</code> 表示与，<code>A + B</code> 表示或，<code>A̅</code> 表示非。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">异或与同或</a></td><td>两个输入不同时异或（XOR）为 1，相同时同或（XNOR）为 1。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">多路选择器（MUX）</a></td><td>用选择线上的编号决定哪一路输入送到出口。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">解复用器（DEMUX）</a></td><td>用编号指定把一路输入送到哪个出口。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">译码器</a></td><td>把二进制编号变成一组选择信号。使能时，选中的那根线有效。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">比较器</a></td><td>判断两个数是否相等，也可以设计成能比较大小。</td></tr>
+<tr><td><a href="./第九章：常见复杂逻辑门.html">奇偶校验器</a></td><td>检查一组比特里 1 的个数是奇数还是偶数。</td></tr>
+<tr><td><a href="./第十章：半加器.html">半加器</a></td><td>把两个一位数相加，异或门算本位的和，与门算进位。</td></tr>
+<tr><td><a href="./第十一章：全加器.html">全加器</a></td><td>再把低位送来的进位 <code>Cin</code> 加进去，输出本位的和与给高位的进位 <code>Cout</code>。</td></tr>
+<tr><td><a href="./第十一章：全加器.html">行波进位加法器（RCA）</a></td><td>也叫串行进位加法器。低位的进位输出接到高一位的进位输入。</td></tr>
+<tr><td><a href="./第十二章：有符号数与原码.html">无符号数与有符号数</a></td><td>同一串比特可以有不同读法。<code>1111</code> 按无符号数读是 15，按 4 位有符号补码读是 −1。</td></tr>
+<tr><td><a href="./第十二章：有符号数与原码.html">原码</a></td><td>最高位是符号位，其余位写绝对值。正零和负零各有一种写法。</td></tr>
+<tr><td><a href="./第十二章：有符号数与原码.html">反码</a></td><td>非负数沿用原码，负数保留原码的符号位，其余位逐位取反。</td></tr>
+<tr><td><a href="./第十二章：有符号数与原码.html">回卷进位</a></td><td>反码相加时，把最高位外的进位加回最低位。</td></tr>
+<tr><td><a href="./第十三章：补码.html">补码</a></td><td>在固定位宽内，非负数按通常的二进制写，负数用它的反码加 1。4 位补码的范围是 −8 到 7。</td></tr>
+<tr><td><a href="./第十四章：减法器.html">减法器</a></td><td>算 <code>A − B</code> 时把 <code>B</code> 各位取反，再让加法器算 <code>A + ~B + 1</code>，保留约定位数。</td></tr>
+<tr><td><a href="./第十五章：算术逻辑单元.html">算术逻辑单元（ALU）</a></td><td>接收操作数，根据控制码选出加、减、按位与、按位或等运算的结果。</td></tr>
+<tr><td><a href="./第十五章：算术逻辑单元.html">控制码</a></td><td>送给部件的选择信号。本机的 ALU 用 <code>00</code> 选加法，指令里表示加法的操作码则是 <code>0011</code>。</td></tr>
+<tr><td><a href="./第十六章：ALU状态标志.html">状态标志</a></td><td>描述这次运算结果的几个比特。后面的指令要用时，得先把它们存下来。</td></tr>
+<tr><td><a href="./第十六章：ALU状态标志.html">零标志（Z）</a></td><td>保留下来的结果各位全为 0 时，<code>Z = 1</code>。</td></tr>
+<tr><td><a href="./第十六章：ALU状态标志.html">负数标志（N）</a></td><td>取结果的最高位。按有符号补码读时，这一位表示正负。</td></tr>
+<tr><td><a href="./第十六章：ALU状态标志.html">进位标志（C）</a></td><td>无符号加法从最高位再向外进了一位时，<code>C = 1</code>。</td></tr>
+<tr><td><a href="./第十六章：ALU状态标志.html">溢出标志（V）</a></td><td>按有符号数计算，数学结果超出当前位宽能表示的范围时，<code>V = 1</code>。</td></tr>
+<tr><td><a href="./第十七章：运算器总装.html">运算器</a></td><td>把操作数送到 ALU，按控制信号完成运算并给出结果和标志的部件。</td></tr>
 </tbody>
 </table>
 </div>
@@ -287,68 +318,208 @@
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">术语</th><th style="text-align: left">一句话解释</th></tr>
+<tr><th>术语</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">反馈</td><td style="text-align: left">把电路输出送回输入，让过去影响现在</td></tr>
-<tr><td style="text-align: left">锁存器</td><td style="text-align: left">在使能期间可写入并维持一个比特的电路</td></tr>
-<tr><td style="text-align: left">触发器</td><td style="text-align: left">在指定时钟边沿采样并保存一个比特的电路</td></tr>
-<tr><td style="text-align: left">时钟</td><td style="text-align: left">让各部件按统一节拍交接数据的周期信号</td></tr>
-<tr><td style="text-align: left">时序图</td><td style="text-align: left">把多根信号随时间的变化画在同一横轴上</td></tr>
-<tr><td style="text-align: left">寄存器</td><td style="text-align: left">多只触发器并排组成的高速多位存储</td></tr>
-<tr><td style="text-align: left">累加器</td><td style="text-align: left">保存当前运算结果、供下一轮继续使用的寄存器</td></tr>
-<tr><td style="text-align: left">状态机</td><td style="text-align: left">根据当前状态和输入决定动作与下一状态的电路</td></tr>
-<tr><td style="text-align: left">地址</td><td style="text-align: left">给某个存储位置分配的编号</td></tr>
-<tr><td style="text-align: left">RAM</td><td style="text-align: left">可按地址反复读写、通常断电丢失内容的存储器</td></tr>
-<tr><td style="text-align: left">ROM</td><td style="text-align: left">用来保存不希望在日常运行中随意改变的内容</td></tr>
+<tr><td><a href="./第十八章：让电路记住一个比特.html">反馈</a></td><td>把输出沿着电路送回输入，让先前的结果影响后面的动作。</td></tr>
+<tr><td><a href="./第十八章：让电路记住一个比特.html">SR 锁存器</a></td><td>用置位、复位信号把一个比特改成 1 或 0，也能让它保持。</td></tr>
+<tr><td><a href="./第十八章：让电路记住一个比特.html">D 锁存器</a></td><td>使能有效时，输出跟随数据输入，关上后保持最后的值。这叫电平敏感。</td></tr>
+<tr><td><a href="./第十九章：给电路一个共同节拍.html">时钟（CLK）</a></td><td>周期性变化的信号，用来约定各部件交接数据的时刻。</td></tr>
+<tr><td><a href="./第十九章：给电路一个共同节拍.html">上升沿与下降沿</a></td><td>从低电平跳到高电平是上升沿，反过来是下降沿。</td></tr>
+<tr><td><a href="./第十九章：给电路一个共同节拍.html">时钟周期与频率</a></td><td>相邻两个上升沿之间隔一个周期，也就是一拍。每秒有几个周期，频率就是多少赫兹。</td></tr>
+<tr><td><a href="./第十九章：给电路一个共同节拍.html">时序图</a></td><td>把几根信号画在同一条时间轴上，看边沿前后的值。</td></tr>
+<tr><td><a href="./第十九章：给电路一个共同节拍.html">建立时间与保持时间</a></td><td>采样边沿之前和之后，输入分别需要保持稳定的最短时间。</td></tr>
+<tr><td><a href="./第二十章：触发器.html">D 触发器（flip-flop）</a></td><td>在指定边沿更新一位，其余时间保持。这叫边沿敏感。本册用 D 触发器，<code>D</code> 是输入，<code>Q</code> 是输出。</td></tr>
+<tr><td><a href="./第二十章：触发器.html">主从结构</a></td><td>让两级锁存器轮流打开，先由主锁存器收下输入，再交给从锁存器。</td></tr>
+<tr><td><a href="./第二十章：触发器.html">穿透</a></td><td>两级锁存器同时打开，变化可能在一拍里接连传过好几级。</td></tr>
+<tr><td><a href="./第二十一章：寄存器.html">寄存器（register）</a></td><td>多只触发器共用时钟，一起存下一个多位数。</td></tr>
+<tr><td><a href="./第二十一章：寄存器.html">写使能（WE）</a></td><td>决定到达时钟边沿时，寄存器收下新数还是保持旧数。</td></tr>
+<tr><td><a href="./第二十二章：累加器.html">累加器</a></td><td>把保存的和送回加法器，下次接着加。</td></tr>
+<tr><td><a href="./第二十二章：累加器.html">组合逻辑</a></td><td>信号稳定后，输出由当前输入决定。加法器就是一例。</td></tr>
+<tr><td><a href="./第二十二章：累加器.html">时序逻辑</a></td><td>电路记得以前的状态，同样的输入也可能得到不同的结果。</td></tr>
+<tr><td><a href="./第二十三章：状态机.html">状态寄存器</a></td><td>存当前步骤的编号。下一状态逻辑算出下个边沿要存的编号。</td></tr>
+<tr><td><a href="./第二十三章：状态机.html">有限状态机（FSM）</a></td><td>用有限个状态安排步骤，根据当前状态和输入决定动作及下一状态。</td></tr>
+<tr><td><a href="./第二十四章：乘法器.html">移位器</a></td><td>把各位挪到新的位置。对无符号数，左移一位补 0 且不丢有效位，相当于乘 2。</td></tr>
+<tr><td><a href="./第二十四章：乘法器.html">乘法器</a></td><td>本册逐位看乘数，遇到 1 就把移到相应位置的被乘数加进来。</td></tr>
+<tr><td><a href="./第二十五章：除法器.html">除法器</a></td><td>本册每次带下一位，试减一次非零除数，决定一位商和新的余数。</td></tr>
+<tr><td><a href="./第二十五章：除法器.html">试减</a></td><td>在本册的无符号除法里，够减就留差、商写 1，不够减就留试减前的数、商写 0。</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="程序与处理器"><a class="header" href="#程序与处理器">程序与处理器</a></h3>
+<h3 id="存储器与指令"><a class="header" href="#存储器与指令">存储器与指令</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">术语</th><th style="text-align: left">一句话解释</th></tr>
+<tr><th>术语</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">指令</td><td style="text-align: left">机器能够执行的一条编码命令</td></tr>
-<tr><td style="text-align: left">操作码</td><td style="text-align: left">指令中说明“做什么”的部分</td></tr>
-<tr><td style="text-align: left">操作数</td><td style="text-align: left">指令中说明“对谁做”的部分</td></tr>
-<tr><td style="text-align: left">指令集</td><td style="text-align: left">一台机器支持的指令及其编码规则</td></tr>
-<tr><td style="text-align: left">程序</td><td style="text-align: left">按一定顺序排列的一串指令</td></tr>
-<tr><td style="text-align: left">PC</td><td style="text-align: left">保存下一条指令地址的程序计数器</td></tr>
-<tr><td style="text-align: left">IR</td><td style="text-align: left">保存当前指令的指令寄存器</td></tr>
-<tr><td style="text-align: left">控制器</td><td style="text-align: left">按节拍发出控制信号的状态机</td></tr>
-<tr><td style="text-align: left">CPU</td><td style="text-align: left">由运算器、寄存器组和控制器等组成的中央处理器</td></tr>
-<tr><td style="text-align: left">流水线</td><td style="text-align: left">让多条指令同时处在不同执行阶段的技术</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">存储器（memory）</a></td><td>把很多能存数的单元排在一起，按地址读出或写入其中一格。</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">地址（address）</a></td><td>给存储位置编的号。8 根地址线能区分 256 个位置，编号从 0 到 255。</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">地址译码器</a></td><td>根据地址选中一格或一个部件。选中后能否写入，还得看写使能。</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">随机存取</a></td><td>可以按地址直接找某一格，不必先经过它前面的每一格。</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">随机存取存储器（RAM）</a></td><td>可以按地址读写，常用作主存的 RAM 断电后会丢失内容。</td></tr>
+<tr><td><a href="./第二十六章：从寄存器到存储器.html">只读存储器（ROM）</a></td><td>正常工作时主要供读取，断电后仍保留内容，可用来存开机所需的指令。</td></tr>
+<tr><td><a href="./第二十七章：一台会记事的小计算机.html">方括号</a></td><td><code>22</code> 表示地址，<code>[22]</code> 表示第 22 格的内容。</td></tr>
+<tr><td><a href="./第二十七章：一台会记事的小计算机.html"><code>A</code>、<code>B</code>、<code>R</code></a></td><td>本机的三个 8 位寄存器。<code>A</code> 和 <code>B</code> 存加数，<code>R</code> 存运算结果。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">指令（instruction）</a></td><td>机器按约定能执行的一条命令。本机每条指令占一格，共 12 位。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">操作码（opcode）</a></td><td>指令中给动作编号的部分。本机用高 4 位。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">操作数（operand）</a></td><td>操作要用的数或对象。<code>ADD</code> 用到的寄存器事先约好，属于隐含操作数。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">指令集</a></td><td>一台机器支持哪些指令，以及各条指令怎样编码、做什么。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">寻址方式</a></td><td>指令约定怎样找到操作数。下面三行假设 <code>[20] = 3</code>，<code>[3] = 9</code>。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">立即寻址</a></td><td>指令里直接给出数。写着 20，就用 20。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">直接寻址</a></td><td>指令里给出地址。写着 20，就取 <code>[20]</code>，得到 3。</td></tr>
+<tr><td><a href="./第二十八章：指令系统基础.html">间接寻址</a></td><td>先取出地址，再按这个地址取数。从 20 找到 3，再从 3 找到 9。</td></tr>
+<tr><td><a href="./第二十九章：程序与程序计数器.html">程序（program）</a></td><td>按照一定次序安排好、让机器完成任务的一组指令。</td></tr>
+<tr><td><a href="./第二十九章：程序与程序计数器.html">程序计数器（PC）</a></td><td>记住下次到哪里取指。本机取完一条先加 1，执行跳转时可以改写它。</td></tr>
+<tr><td><a href="./第二十九章：程序与程序计数器.html">跳转与循环</a></td><td>跳转会改写下一次取指的地址。跳回前面，反复执行一段指令，就形成了循环。</td></tr>
+<tr><td><a href="./第三十章：控制器.html">指令寄存器（IR）</a></td><td>暂存取回的整条指令。主存改送数据时，操作码和地址还在。</td></tr>
+<tr><td><a href="./第三十章：控制器.html">取指、译码、执行</a></td><td>按 <code>PC</code> 取回指令，认出操作码，再完成规定的动作。本机把译码放在执行拍内。</td></tr>
+<tr><td><a href="./第三十章：控制器.html">控制器（CU）</a></td><td>依据当前步骤、操作码和需要的标志，控制选择线和各部件的写使能。</td></tr>
+<tr><td><a href="./第三十一章：中央处理器.html">中央处理器（CPU）</a></td><td>本机把运算器、寄存器和控制器等装在一起，按程序处理数据。</td></tr>
+<tr><td><a href="./第三十一章：中央处理器.html">主存（内存）</a></td><td>存放运行中的程序和数据。本机主存接在 CPU 外面。</td></tr>
+<tr><td><a href="./第三十一章：中央处理器.html">数据通路</a></td><td>数据经过的部件和连线，例如从 <code>A</code>、<code>B</code> 经 ALU 到 <code>R</code> 的路。</td></tr>
+<tr><td><a href="./第三十一章：中央处理器.html">控制通路</a></td><td>决定选哪一路、何时写入的电路和连线，例如控制器通到 <code>R</code> 写使能端的线。</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="存储与外界"><a class="header" href="#存储与外界">存储与外界</a></h3>
+<h3 id="缓存与流水线"><a class="header" href="#缓存与流水线">缓存与流水线</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">术语</th><th style="text-align: left">一句话解释</th></tr>
+<tr><th>术语</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left">存储层次</td><td style="text-align: left">从少而快到多而慢排列的多级存储</td></tr>
-<tr><td style="text-align: left">缓存</td><td style="text-align: left">保存近期可能再用数据的快速小容量存储</td></tr>
-<tr><td style="text-align: left">命中 / 缺失</td><td style="text-align: left">所需数据在缓存中找到 / 没有找到</td></tr>
-<tr><td style="text-align: left">总线</td><td style="text-align: left">多个部件共享的一组通信线路</td></tr>
-<tr><td style="text-align: left">I/O</td><td style="text-align: left">计算机与外部世界之间的输入和输出</td></tr>
-<tr><td style="text-align: left">I/O 接口</td><td style="text-align: left">在总线与具体设备之间缓冲和转换的部件</td></tr>
-<tr><td style="text-align: left">DMA</td><td style="text-align: left">让设备与主存直接批量传输数据的机制</td></tr>
-<tr><td style="text-align: left">中断</td><td style="text-align: left">让 CPU 暂停当前程序、先处理某个事件的机制</td></tr>
-<tr><td style="text-align: left">中断向量表</td><td style="text-align: left">从中断编号找到处理程序入口的表</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">存储层次</a></td><td>在速度、容量和成本之间取舍，把寄存器、缓存、主存、硬盘等分层使用。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">缓存（cache）</a></td><td>留下部分主存内容的副本，下次读取时有机会更快拿到。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">块</a></td><td>一起搬进缓存的一组内容。补充里的例子每块两格，从偶数地址开始。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">标记（tag）</a></td><td>用来认出缓存里这块内容来自哪一段地址的编号。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">有效位</a></td><td>记着这一份内容能否使用。刚清零的缓存即使标记相同也不能直接用。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">命中、缺失与命中率</a></td><td>要找的内容在缓存里且有效叫命中，否则叫缺失。命中次数除以查找次数就是命中率。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">时间局部性</a></td><td>刚用过的内容，很快又用到。例如循环里反复读取同一个加数。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">空间局部性</a></td><td>刚读过一个位置，接着又读附近的位置。例如先读 20 再读 21。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">替换</a></td><td>腾出一个旧块的位置，放进新块。旧块里还没写回的改动要先保存。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">写直达</a></td><td>每次写都把新值送往主存，缓存中已有的副本也一起更新。</td></tr>
+<tr><td><a href="./补充：缓存与存储层次.html">写回与脏位</a></td><td>先改缓存，用脏位记住还没写回的改动，换出时再把改过的块送回主存。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">指令流水线</a></td><td>让多条指令在同一拍里各做不同的一步，用级间寄存器交接结果。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">延迟</a></td><td>一条指令从开始到完成花的时间。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">吞吐量</a></td><td>单位时间里完成的指令条数。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">CPI</a></td><td>执行程序花的总拍数除以执行完的指令条数，表示每条指令平均花几拍。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">结构冒险</a></td><td>几步工作要同时用同一个部件，部件却忙不过来。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">数据冒险</a></td><td>后一条要用的数据还没准备好，照原计划读会拿错值。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">转发</a></td><td>把刚得到的结果直接送给需要它的运算部件，省去等寄存器写回的时间。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">控制冒险</a></td><td>下一条该取哪里的指令还没确定，提前取回来的指令可能要作废。</td></tr>
+<tr><td><a href="./补充：指令流水线技术.html">分支预测</a></td><td>先猜接下来往哪儿走，沿着猜的方向取指，猜错了再改正。</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="总线与输入输出"><a class="header" href="#总线与输入输出">总线与输入输出</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>术语</th><th>含义</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="./第三十二章：计算机总线.html">总线（bus）</a></td><td>多个部件共用的通信线路和使用规矩。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">地址总线</a></td><td>送要访问的位置。本机用 8 根线。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">数据总线</a></td><td>送指令或数据。本机用 12 根线，读和写时方向相反。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">控制总线</a></td><td>传递读、写等控制信号。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">高阻态</a></td><td>输出端近似断开，让别的部件使用这根线。主动输出 0 仍然在用线。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">三态缓冲器</a></td><td>能输出 0、输出 1，也能让输出端进入高阻态。</td></tr>
+<tr><td><a href="./第三十二章：计算机总线.html">总线仲裁</a></td><td>几个部件都能发起传送时，决定这一回由谁使用总线。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">外设</a></td><td>键盘、显示器等与计算机交换信息的外部设备。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">输入输出（I/O）</a></td><td>从外部读进信息叫输入，把信息送给外部叫输出。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">输入输出接口</a></td><td>让外设和计算机交换信息的电路，里面可以有译码器、寄存器和输出开关。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">存储器映射输入输出</a></td><td>给设备寄存器分配地址，CPU 用读写主存的指令访问它们。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">输出寄存器</a></td><td>记住上次写给设备的数。总线已经换了内容，灯还亮着。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">就绪位</a></td><td>本机用一个比特记住有没有尚未读走的按键编号，读走编号才清零。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">查询（polling）</a></td><td>CPU 主动反复查看设备的状态，决定什么时候读写。</td></tr>
+<tr><td><a href="./第三十三章：输入输出系统.html">直接存储器访问（DMA）</a></td><td>CPU 安排好传送，由专门的控制器在设备和主存之间搬数据。</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="中断与整机"><a class="header" href="#中断与整机">中断与整机</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>术语</th><th>含义</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="./第三十四章：中断系统.html">中断（interrupt）</a></td><td>CPU 响应请求，暂时放下原程序去处理一件事，处理完再回来。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">中断请求</a></td><td>本机把键盘的就绪位接给 CPU，按键编号被读走之前，请求一直有效。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">中断处理程序</a></td><td>响应请求后执行的那段程序。本机用地址 100 作为键盘处理程序的入口。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">返回地址</a></td><td>处理完中断后，原程序该从哪里继续取指。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">现场（context）</a></td><td>原程序接着运行所需、途中又可能被改动的信息。读按键的例子备份了 <code>A</code> 和 <code>PC</code>。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">中断向量表</a></td><td>根据中断编号查找处理程序入口地址的表。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">优先级</a></td><td>有多个请求等待时，用来决定先响应哪一个的次序。</td></tr>
+<tr><td><a href="./第三十四章：中断系统.html">中断嵌套</a></td><td>一次中断还没处理完，又响应另一次中断。每一层都得留好自己的现场。</td></tr>
+<tr><td><a href="./第三十五章：第一次呼吸.html">复位</a></td><td>让指定部件回到约定的起点。本机从 <code>PC = 0</code> 开始取指，主存里装好的程序保留。</td></tr>
+<tr><td><a href="./第三十五章：第一次呼吸.html">停机</a></td><td>本机执行 <code>HALT</code> 后停止取指。时钟还可以继续走，输出寄存器保持原值。</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="整机速查"><a class="header" href="#整机速查">整机速查</a></h3>
+<p>　　以下编号只适用于本册搭的这台机器。一条指令占一格，高 4 位是操作码。表里用 <code>n</code> 表示写在低 8 位里的地址，没有用到地址时低 8 位填 0。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>高 4 位</th><th>指令</th><th>执行时做什么</th></tr>
+</thead>
+<tbody>
+<tr><td><code>0001</code></td><td><code>LOAD A, [n]</code></td><td>读地址 <code>n</code>，把低 8 位送进 <code>A</code></td></tr>
+<tr><td><code>0010</code></td><td><code>LOAD B, [n]</code></td><td>读地址 <code>n</code>，把低 8 位送进 <code>B</code></td></tr>
+<tr><td><code>0011</code></td><td><code>ADD R, A, B</code></td><td>把 <code>A + B</code> 的低 8 位存进 <code>R</code>，更新 <code>Z</code></td></tr>
+<tr><td><code>0100</code></td><td><code>STORE [n], R</code></td><td>把 <code>R</code> 高位补 0，写到地址 <code>n</code></td></tr>
+<tr><td><code>0101</code></td><td><code>JMP n</code></td><td>把 <code>n</code> 写进 <code>PC</code></td></tr>
+<tr><td><code>0110</code></td><td><code>JZ n</code></td><td>只有 <code>Z = 1</code> 才把 <code>n</code> 写进 <code>PC</code></td></tr>
+<tr><td><code>0111</code></td><td><code>IRET</code></td><td>恢复备份里的 <code>A</code> 和 <code>PC</code>，重新允许响应中断</td></tr>
+<tr><td><code>1111</code></td><td><code>HALT</code></td><td>进入停机状态</td></tr>
+</tbody>
+</table>
+</div>
+<p>　　下面是控制器里两只触发器记的步骤编号。拿 <code>HALT</code> 举例，<code>1111</code> 写在指令里，执行完以后，状态寄存器里才会出现 <code>10</code>。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>状态编号</th><th>这一拍做什么</th></tr>
+</thead>
+<tbody>
+<tr><td><code>00</code></td><td>取指。把指令存入 <code>IR</code>，<code>PC</code> 加 1</td></tr>
+<tr><td><code>01</code></td><td>执行。根据操作码和需要的标志发出控制信号</td></tr>
+<tr><td><code>10</code></td><td>停机。保持原值，不再取指</td></tr>
+<tr><td><code>11</code></td><td>接入中断以后用来保存现场，转到处理程序入口</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>设备地址</th><th>方向</th><th>用途</th></tr>
+</thead>
+<tbody>
+<tr><td>240</td><td>写</td><td>把低 4 位写进灯的输出寄存器</td></tr>
+<tr><td>241</td><td>读</td><td>取走键盘的按键编号，清掉就绪位</td></tr>
+<tr><td>242</td><td>读</td><td>查看就绪位，1 表示有按键等着读</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>思考题</strong></p>
+<blockquote>
+<p>　　看到 <code>0100 11110000</code>，怎样从上面三张表查出它在哪一拍改动哪一个部件？</p>
+</blockquote>
 <h2 id="小结"><a class="header" href="#小结">小结</a></h2>
 <h3 id="知识点"><a class="header" href="#知识点">知识点</a></h3>
 <ul>
-<li>从数据、逻辑门、记忆到整机的核心术语</li>
-<li>名词之间的顺序也是整台计算机的建造顺序</li>
+<li>看指令的高 4 位认动作，看控制器的状态编号认步骤</li>
+<li>访问外设时，地址和读写信号一起决定哪个接口响应</li>
 </ul>
+<h3 id="参考资料"><a class="header" href="#参考资料">参考资料</a></h3>
+<ol>
+<li><a href="./第二十八章：指令系统基础.html">指令系统基础</a>：指令各位的含义</li>
+<li><a href="./第三十章：控制器.html">控制器</a>：步骤编号和控制线的接法</li>
+<li><a href="./第三十五章：第一次呼吸.html">第一次呼吸</a>：完整程序和逐拍记录</li>
+</ol>
+<h3 id="思考题答案仅供参考"><a class="header" href="#思考题答案仅供参考">思考题答案（仅供参考）</a></h3>
+<p>　　高 4 位 <code>0100</code> 对应 <code>STORE</code>，低 8 位 <code>11110000</code> 是地址 240。取指时 <code>00</code> 只让 <code>IR</code> 收下指令、<code>PC</code> 加 1。等到执行拍 <code>01</code>，CPU 才往 240 写数，灯的输出寄存器在这一拍的上升沿收下 <code>R</code> 的低 4 位。</p>
 <h2 id="协议"><a class="header" href="#协议">协议</a></h2>
 <p>　　本作品采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。</p>
 <h2 id="封面图"><a class="header" href="#封面图">封面图</a></h2>
