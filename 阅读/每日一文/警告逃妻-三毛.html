@@ -1,0 +1,408 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>警告逃妻 - 三毛 - 微雪博客</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="南国微雪的博客">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <!-- <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css"> -->
+        <!--  -->
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/customized/style-062644ea.css">
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <!-- Baidu Site Analytics -->
+        <meta name="baidu-site-verification" content="code-he9gAvXT8G" />
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9324YLFBW"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-P9324YLFBW');
+        </script>
+
+        <!-- Doc Search：UI 用 DocSearch 默认外观（按钮 + 弹窗）
+             查询清洗与「优先搜按词属性」都在 theme/customized/search.js 里，走官方
+             transformSearchClient 注入，不碰它的外观 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3.9.0/dist/style.css" />
+        <link rel="preconnect" href="https://GX9RTL51BH-dsn.algolia.net" crossorigin />
+        
+
+        <!-- Provide site root to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-5b018d1a.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <div id="docsearch" style="align-self: center;"></div>
+                    </div>
+
+                    <h1 class="menu-title">微雪博客</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/TinySnow/TinySnow.github.io" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    // Get viewed page store
+                    var viewed_key = 'mdbook-viewed';
+                    var viewed_map = {};
+                    try {
+                        var viewed_storage = localStorage.getItem(viewed_key);
+                        if (viewed_storage) {
+                            viewed_map = JSON.parse(viewed_storage)
+                        }
+                    } catch (e) { }
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                        
+                        // Apply viewed style
+                        if (viewed_map[link.pathname]) {
+                            link.classList.add('md-viewed')
+                        }
+                    }); 
+                    // Mark viewed after 30s
+                    setTimeout(function() {
+                        viewed_map[location.pathname] = 1;
+                        localStorage.setItem(viewed_key, JSON.stringify(viewed_map));
+                    }, 30000)
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <!-- Page table of contents -->
+                    <div class="sidetoc"><nav class="pagetoc"></nav></div>
+                    <main>
+                        <h1 id="警告逃妻"><a class="header" href="#警告逃妻">警告逃妻</a></h1>
+<p><em>三毛</em></p>
+<p>　　荷西的太太三毛，有一日在她丈夫去打鱼的时候，突然思念着久别了的家人，于是她自作主张的收拾了行李，想回家去拜见父母。同时，预备强迫给她的丈夫一个意想不到的惊喜和假期。</p>
+<p>　　等她开始大逃亡时，她的丈夫才如梦初醒似的开车追了出去。</p>
+<p>　　那时三毛去意已坚，拎着小包袱，不肯回头。荷西泪洒机场，而三毛摸摸他的胡子，微微一笑，飘然上了大铁鸟，飞回千山万水外的故乡来。</p>
+<p>　　对付这样的一个妻子，荷西当然羞于登报警告。以他的个性，亦不必再去追究。放她逃之夭夭，对做丈夫的来说亦未尝不是一件乐事。</p>
+<p>　　但是反过来一想，家中碗盘堆积如山，被单枕头无人洗换，平日三毛唠叨不胜其烦，今日人去楼空，灯火不兴，死寂一片，又觉怅然若失。</p>
+<p>　　左思右想，三毛这个人物，有了固然麻烦甚多，缺了却好似老觉得自己少了一块肋骨，走路坐卧都不是滋味，说不出有多难过。</p>
+<p>　　在三毛进入父母家中不到两日，荷西贴着花花绿绿邮票的信已经轻轻的埋伏在她家信箱里。</p>
+<p>　　“咦，警告逃妻的信那么快就来了！”三毛在家刚拿到信就想撕开；再一看，信封上写的是妈妈名字，原来警告书还是发给监护人岳母的哪。</p>
+<p>　　“孩儿写信来了，请大人过目。”双手奉上交给妈妈。妈妈笑咪咪的接过信来，说：“好孩子。”</p>
+<p>　　“他这信我如何看法？是横是直？”又问。</p>
+<p>　　“是横，拿来给译。”三毛接过信来大声诵读。</p>
+<p>　　“亲爱的岳母大人：三毛逃回你们身边去了，我事先实在不知道她会有如此疯狂的举动。我十分舍不得她，追去机场时，她抱住机门不肯下来。我知道你们是爱她的，可是这个小女人无论到了哪里，别人都会被吵得不能安宁，我情愿自己守着她，也不肯岳父母因为她的返家而吃苦。请原谅我，三毛的逃亡，是我没有守好她。今日她在家中，想来正胡闹得一塌糊涂，请包容她一点，等下星期我再写信骗她回到我身边来，也好减轻你们的辛劳。</p>
+<p>　　三毛走时，别的东西都没有带走，她划玻璃用的钻石丢在抽屉里，只带走了她每日服用的药片和几盒针药。妈妈想来知道，三毛这半年来闹得不像话，不但开车跟别人去撞，还一直喜欢住医院开刀；从那时候起，医生就请她天天吃药，三毛吃得麻烦透了，一直吵着要吃一点饭，我不给她吃，也是为了她的健康！</p>
+<p>　　谢天谢地，她走了我细细一查，总算该吃的药都包走了。请母亲明白，她带了药，并不一定会吃，如果她吃了，又会不改她的坏习惯，一口气将三日份的药一次服下去，我真怕她这么乱来，请妈妈看牢她。</p>
+<p>　　近年来三毛得了很重的健忘症，也请妈妈常常告诉她，我叫荷西，是你的半子，是她的丈夫，请每天她洗完澡要睡时，就提醒她三次，这样我才好骗她回来。</p>
+<p>　　谢谢妈妈，千言万句不能表达我对你的抱歉，希望三毛不要给你们太多麻烦。我原以为我还可以忍受她几年，不想她自己逃亡了，请多包涵这个管不住的妻子，请接受我的感激。</p>
+<p>　　你们的儿子荷西上”</p>
+<p>　　三毛一口气译完了信，静静的将信折起来，口里说着：“来骗！来骗！看你骗得回我。”</p>
+<p>　　此时她的母亲却慈爱的看了她一眼，对她说：“不要发健忘症，他是荷西，是你的丈夫，住一阵就回去呢！”“那得看他如何骗回逃妻了。”抿嘴笑笑，顺手抓了一把药片到口里去嚼。</p>
+<p>　　以后荷西警告逃妻的信源源不绝的流入三毛父亲家的信箱里，想将这只脱线的风筝收回非洲去。</p>
+<p>　　“三毛：对于你此次的大逃亡，我难过极了。知道你要飞三天才能抵达台北，我日日夜夜不能安睡，天天听着广播，怕有飞机失事的消息传来。你以前曾经对我说，我每次单独去沙漠上班时，你等我上了飞机。总要听一天的广播，没有坏消息才能去睡。当时我觉得你莫名其妙，现在换了你在飞机上，我才明白了这种疼痛和牵挂。</p>
+<p>　　我很想叫你回到我身边来，但是你下决心回家一次也很久了，我不能太自私，请你在台湾尽情的说你自己的语言，尽量享受家庭的温暖。我们婚后所缺乏的东西，想来你在台湾可以得到补偿，请小住一阵就回到我的身边来，我从今天起就等待你。荷西”</p>
+<p>　　“三毛：你的信最快要九天才能寄到非洲（如果你写了的话）。今天是你走了的第二天，我想你还在瑞士等飞机，我十分想念你。你走了以后我还没有吃过东西，邻居路德送来一块蛋糕，是昨天晚上，我到现在还没有吃，要等你平安抵达的信来了才能下咽。</p>
+<p>　　你回去看到父母兄弟姐姐们，就可以回来了，不要逗留太久，快快回来啊！荷西”</p>
+<p>　　“三毛：这是你每天该服的药名和时间，我现在做了一张表，请按着表去服用。你一向健忘，收到这信，请你再麻烦妈妈，每日要她提醒你看看这份备忘录。红色的符号是你打针的日子，针药你只带去一个月的，我希望你第二个月已经回非洲来了。如果不回来，我马上去找医生开方再寄上给你。</p>
+<p>　　今天是你走的第三日，想来已经到家了。我其实也很喜欢跟你一起回去，只是你不跟我商量，自己跑掉了，留下我在此吃苦。请问候父母亲大人，不要在家麻烦他们太久，快快回来啊！荷西”</p>
+<p>　　“三毛：今天收到父亲由台北打来的电报，说你平安抵达了，我非常欣慰。确定你的确是在台北，我才放心了。我一直怕你中途在印度下机，自个儿转去喀什米尔放羊，谢谢你没有做出那样的事情来。我现在很饿，要去煮饭了。谢谢你的父母亲这样的明白我，给我发电报，请替我感谢他们。荷西”</p>
+<p>　　“三毛：今天终于收到你的来信了，我喜得在信箱里给邮差留下了二十五块钱的小帐。打开信来一看，你写得潦草不堪，还夹了很多中文字，这令我十分苦恼，我不知找谁去译信。</p>
+<p>　　今天卡尔从他花园里跨到我们家来，他用力拍着我的臂膀对我说：‘恭喜你，你自由了，这太太终于解决掉了，女人是一种十分麻烦的动物。’我听见卡尔这样讲，真恨不得打碎他的脸。这个人单身汉做惯了，那里明白我的福气。我今天买了两打鸡蛋，学你用白水煮煮，但是不及你做出来的好吃。</p>
+<p>　　我十分想念你，没有你的日子，安静极了，也寂寞不堪，快回来吧！荷西”</p>
+<p>　　“三毛：你实在是一个难弄的人，你说我写的信都是骗你回非洲的手段，这真是冤枉了我。我早知道对待你这样的人甜言蜜语是没有用的，但是我写的只是我心里想说的话，没有不诚实的地方，也不是假话，请不要多心。我想请你回来也是为了给父母好休息一阵，当然我也极想念你，请度假满四十天就回来吧，不要这样拒绝我。</p>
+<p>　　今天我又捉到一只金丝雀，我们现在一共有三只了。家里来了一只小老鼠，我天天喂它乳酪吃。日子漫长得好似永远没有你再回来的信息。我今天打扫了全家的房子，花园的草也拔了。</p>
+<p>　　现在每餐改吃荷包蛋了。</p>
+<p>　　来信啊！荷西”</p>
+<p>　　“三毛：今天邻居加里在海边死了，他跛着去海边是昨天中午的事情，今天我发现他死在岩石上。现在要去叫警察找瑞士领事馆的领事，马上把他的家封起来。</p>
+<p>　　三毛，世界上的事情多么不能预料啊！你上个月还在跟老加里跳舞，他现在却静静的死了。我今天十分的悲伤，整日呆呆的不知做什么才好，后日加里下葬我们都会去。快回来吧！我希望把有生之年的时间都静静的跟你分享。短短的人生，我们不要再分开了啊！快快回来啊！我想念你！荷西”</p>
+<p>　　“三毛：你说人老了是会死的，这是自然的现象，要我接受这个事实，不要悲哀。但是我还是请你快快回来，因为在你那方面，每日与父母兄弟在一起，日子当然过得飞快。在非洲只有我一个人，每日想念着你；拿个比方来说，在你现在的情形，时光于你是‘天上一日’，于我却是——‘世上千年’啊，我马上要老了。</p>
+<p>　　你问我说你回非洲来对我有什么好处，我实在说不上来，但是我诚意的请你回来。我不知道怎么表达我对你的感情，相信你是明白我的，决定了回来的日期吗？荷西”</p>
+<p>　　“三毛：许久没有你的来信了，我天天在苦等着。可能你正在横贯公路上旅行，但是旅行的地方也应该可以寄张明信片来啊！没有你的消息真令人坐立不安。</p>
+<p>　　我整夜无法入睡。荷西”</p>
+<p>　　“三毛：你八成是玩疯了，还是又发了健忘症，不然是哪里邮局在罢工，为什么那么久没有你的消息？你要叫我急死吗？我想念你！荷西”</p>
+<p>　　“三毛：昨天打电话给你是打直接叫人的长途电话，结果你不在家，我算算时差，已经是台湾时间十一点半了，你仍不在，我只有挂掉了。三毛，许多日子没有你丝毫音讯，是发生了什么事吗？我昨天彻夜不能睡。</p>
+<p>　　快来信啊！荷西”</p>
+<p>　　“三毛：你鬼画符一样的短条子是什么意思？</p>
+<p>　　‘台湾很好’是什么意思？</p>
+<p>　　你想再住下去吗？</p>
+<p>　　你忘了这里有你的丈夫吗？</p>
+<p>　　你要我怎么求你？你以前种的花都开了，又都谢了，你还没有回来的消息。荷西”</p>
+<p>　　荷西来了数十封警告逃妻快回家的信。三毛置之不理。游山玩水，不亦乐乎。将非洲放在心里，却不怎么去理会那块地方，当然更不想很快回去。荷西是百分之百的好丈夫，不会演出叛舰喋血的事件，这一点三毛十分的放心，因此也不去注意他了。</p>
+<p>　　“三毛：你走了不知道有多久了，昨天卡尔来劝我出去走走，我跟他一起进城去。卡尔在城里有很多朋友，都是十分可亲的女孩子们，我们喝了一点啤酒，看了一场表演才回来，那是已是夜深了。</p>
+<p>　　单身汉的日子其实也没有什么不好，尤其夜间回家无人罗嗦，真是奇特的经验卡尔说他一辈子不结婚，我现在才明白了一点点道理。</p>
+<p>　　许久没有你的来信了，想来在金门。我祝你假期愉快。荷西”</p>
+<p>　　“三毛：想不到这一次你的信那么快就来了，跟卡尔去喝酒又不是什么了不得的事，何况我只喝了一小瓶。</p>
+<p>　　北欧女孩们是亲切和气的，你不是以前也夸她们吗？谢谢你的来信！真是意外极了。荷西”</p>
+<p>　　“三毛：我告诉你一个好消息，邻居卡洛那天在油漆屋子，我过去帮忙她，现在她自动要教我英文，我已经开始去学，我非常喜欢英文。卡洛有时候也留我吃饭，你知道，一个人吃饭是十分乏味的。卡洛是你走后搬来的英国女孩。</p>
+<p>　　你如果仍想在台湾住一阵，我原则上是同意的，我还可以忍耐几个月。</p>
+<p>　　昨天去打网球，天热起来了。荷西”</p>
+<p>　　“三毛：你实在是误会我了，卡洛肯教我英文是完全善意的，我们不能恩将仇报；你说卡洛是坏女人，我觉得完全是没有根据的冤枉。她十分和善，菜也做得可口，不是坏女人。再说，你怎么知道我跟卡洛去打网球？我上次没有说啊！我在此很好，你慢慢回来吧！荷西”</p>
+<p>　　“三毛：加里死了以后，他以前的房子现在要出租，房东答应租给我们，比我们现在的家大，只多付一千块钱，所以我明天搬家了。</p>
+<p>　　不要担心我不会做家事，现在卡洛在帮着挂窗帘，你不必急着回来。</p>
+<p>　　最近你的来信很多，是怎么回事？荷西”</p>
+<p>　　“三毛：你实在是个没有良心的小女人，你写给卡洛的信我没有拆就转给她了。她说你在信上将她骂得狗血淋头，她十二分的委屈。你说你的新家不要她来做窗帘，可是她是诚心诚意的在帮助我，一如她布置自己的家一般热心，你怎么可以如此小家气？</p>
+<p>　　男女之间当然有友谊存在。你说卡洛是邻家的女儿，每一张‘花花公子’里的裸体照片的美女，都像邻家的女儿，所以我不可再见卡洛，你的推论十分荒谬。</p>
+<p>　　昨日去山顶餐厅吃晚饭，十分享受。</p>
+<p>　　你呢？在做什么？荷西”</p>
+<p>　　“三毛：你一次写十封信来未免太过分也太浪费你父亲的邮票了，我不知道你在吵闹什么，我这儿十分平静的在过日子。</p>
+<p>　　新家布置得差不多了，只是花草还要买来种，卡洛说种一排仙人掌在窗口可以防小偷，我看中了一些爬藤的植物，现在还没有决定。如果花店买不到，我们可能会去山上挖些花草，同时去露营。荷西”</p>
+<p>　　“三毛：你说要打碎卡洛的头，令我大吃一惊，她是一个极聪明的女孩子，你不能打她的头。再说，你为什么不感激一个代你照顾丈夫的人？</p>
+<p>　　我们上山不过是去找野花草回来种。不要大惊小怪。</p>
+<p>　　你说加里是你的朋友，现在我住在他的房子里，他的鬼魂会帮忙你看守着我。</p>
+<p>　　这真是怪谈又一章，我没有做对不起你的事，更奇怪的是，何必想出鬼魂来吓我。</p>
+<p>　　卡洛根本不怕鬼，她叫我告诉你。</p>
+<p>　　你好吗？荷西”</p>
+<p>　　“三毛：我并没有注意到我在上封信里将卡洛和我讲成——‘我们’，我想你是太多心了，所以看得比较清楚，这也不是什么大不了的死罪，我无需做任何解释。</p>
+<p>　　你最近来信很多，令我有点不耐烦。你在做什么我全然不知，但我在做什么都细细向你报告，这是不公平的。我很好。你好吗？荷西”</p>
+<p>　　“三毛：你如果不想写信，我是可以谅解的，下星期我出发去岛的北端度假一周，你就是来信，我也不会收到。</p>
+<p>　　天气热了，是游泳的好日子。卡洛说台湾有好些个海水浴场，我想她是书上看到的，我们在此过得很好，你也去游泳了吗？荷西”</p>
+<p>　　“三毛：我旅行回来，就看到你的电报，你突然决定飞回来，令我惊喜交织。为什么以前苦苦的哀求你，你都不理不睬，而现在又情愿跑回来了？</p>
+<p>　　无论如何我是太高兴了，几乎要狂叫起来。这几十天来，每天吃鸡蛋已经快吃疯了，你又没有什么同情心，对我的情况置之不理。我当然知道，要一个逃亡的妻子回到家里来不是件简单的事；更何况你逃亡的动机不是生气出走，而是回家去游玩，这就更无回头的希望了，因为听说台湾很好玩。</p>
+<p>　　我在你出走时就想用爱心来感动你，也许你会流着泪回到我的怀里来，再做我唠叨的妻子。但是我用的方法错误，你几乎把我忘了，更不看重我的信。</p>
+<p>　　那天卡尔来看我，他对我说，你们中国的孔夫子说过，这世界上凡是小人和女人都是难养的，你对他们好，他们会瞧不起你，你疏远他们，他们又会怨个不停。</p>
+<p>　　我听见卡尔这样说，再细想，你果然就是孔夫子说的那种人，所以我假造出邻居卡洛的故事来，无非是想用激将法，将你激回来。现在证明十分有效，我真是喜不自胜。</p>
+<p>　　唯一令我担心的是你也许不肯相信我这封信上的解释，以为我真的被卡洛在照顾着，又跟她一同去度假了。其实哪有什么叫卡洛的人啊！</p>
+<p>　　我是不得已用这种方法骗你回来的，这的确不是君子做的事情，但是不用这种法子，你是不肯理睬我的啊！你在电报上说，要回来跟我拚命，欢迎你来。</p>
+<p>　　新家窗帘未上，花草未种，一切等你回来经营。请转告岳父母大人，我已经完成使命，将你骗回来了。万一你相信了我以上所说的都是真的，可能又不肯回非洲来，因为我点破了自己的谎言，于是你又放心下来，不来拚命了。</p>
+<p>　　如果真是如此，也没有什么不好，因为我和卡洛正要同去潜水哪！</p>
+<p>　　你是回来还是不回来？</p>
+<p>　　拥抱你，你忠实的丈夫荷西”</p>
+
+                        <script src="https://giscus.app/client.js"
+                            data-repo="TinySnow/TinySnow.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzNTAxOTA3Mjc="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFN98h84CTDEp"
+                            data-mapping="pathname"
+                            data-strict="0"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="preferred_color_scheme"
+                            data-lang="zh-CN"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../阅读/每日一文/每日一文.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../阅读/每日一文/普雷布尔先生灭妻记-詹姆斯·瑟伯.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../阅读/每日一文/每日一文.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../阅读/每日一文/普雷布尔先生灭妻记-詹姆斯·瑟伯.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-a0b12cfe.js"></script>
+
+
+        <script type="text/javascript" charset="utf-8">
+        var pagePath = "阅读/每日一文/警告逃妻-三毛.md"
+        </script>
+
+
+        <!-- DocSearch：必须在 additional-js（theme/customized/search.js）之前同步加载 -->
+        <script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3.9.0/dist/umd/index.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../assets/custom-d0d8e44b.js"></script>
+        <script src="../../theme/customized/search-5b2be913.js"></script>
+
+
+    </div>
+    </body>
+</html>
